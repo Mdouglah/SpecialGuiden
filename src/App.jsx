@@ -1,5 +1,7 @@
-import { useState, useRef, useEffect } from "react";
+import { Fragment, useState, useRef, useEffect } from "react";
 import { NorvayFooter } from "./NorvayBar.jsx";
+import { HjalpRad, HjalpRuta } from "./Hjalpruta.jsx";
+import { tecknPaFara } from "./fara.js";
 import Markdown, { tillText } from "./Markdown.jsx";
 
 // ─── LGRSÄR22 KURSPLANKOPPLINGAR ─────────────────────────────────────────────
@@ -680,14 +682,30 @@ function ChattLage({ onBack }) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const chatEndRef = useRef(null);
+  // Hjälprutan står efter meddelandet med det här numret (-1 = överst, null = visas inte)
+  const [hjalpEfter, setHjalpEfter] = useState(null);
+  const [hjalpFokus, setHjalpFokus] = useState(0);
+  const hjalpRef = useRef(null);
 
-  useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, loading]);
+  useEffect(() => {
+    // Är hjälprutan ny ska den synas, inte rullas bort när AI-svaret kommer
+    const nyRuta = hjalpEfter !== null && (hjalpEfter === -1 ? messages.length === 0 : hjalpEfter >= messages.length - 2);
+    if (nyRuta) hjalpRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    else chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, loading, hjalpEfter, hjalpFokus]);
+
+  function visaHjalp() {
+    setHjalpEfter(messages.length - 1);
+    setHjalpFokus(n => n + 1);
+  }
 
   async function sendMessage(text) {
     if (!text.trim() || loading) return;
     const userMsg = { role: "user", content: text };
     const newMessages = [...messages, userMsg];
     setMessages(newMessages);
+    // Visas direkt, innan AI:n har svarat och även om den inte svarar
+    if (tecknPaFara(text)) { setHjalpEfter(newMessages.length - 1); setHjalpFokus(0); }
     setInput("");
     setLoading(true);
     try {
@@ -699,6 +717,8 @@ function ChattLage({ onBack }) {
       });
       const data = await response.json();
       const reply = data.content?.[0]?.text || data.error || "Något gick fel. Försök igen.";
+      // Nämner AI:n 112 har den sett något som orden missade: visa rutan före svaret
+      if (/\b112\b/.test(reply)) setHjalpEfter(newMessages.length - 1);
       setMessages(prev => [...prev, { role: "assistant", content: reply }]);
     } catch {
       setMessages(prev => [...prev, { role: "assistant", content: "Kunde inte ansluta. Kontrollera internetanslutningen." }]);
@@ -719,7 +739,7 @@ function ChattLage({ onBack }) {
           <div style={{ color: "var(--sg-chatt-dampad-2)", fontSize: ".68rem" }}>Chattläge · Lgrsär22 ·Anpassad grundskola · IF</div>
         </div>
         {messages.length > 0 && (
-          <button onClick={() => setMessages([])} style={{ background: "var(--sg-vit-a07)", border: "1px solid var(--sg-vit-a12)", borderRadius: 7, padding: ".3rem .8rem", color: "var(--sg-chatt-dampad)", cursor: "pointer", fontFamily: "inherit", fontSize: ".72rem" }}>Rensa</button>
+          <button onClick={() => { setMessages([]); setHjalpEfter(null); }} style={{ background: "var(--sg-vit-a07)", border: "1px solid var(--sg-vit-a12)", borderRadius: 7, padding: ".3rem .8rem", color: "var(--sg-chatt-dampad)", cursor: "pointer", fontFamily: "inherit", fontSize: ".72rem" }}>Rensa</button>
         )}
         {messages.some(m => m.role === "assistant") && (
           <button onClick={() => window.print()} style={{ background: "linear-gradient(135deg,var(--sg-lila),var(--sg-lila-mork))", border: "none", borderRadius: 7, padding: ".3rem .8rem", color: "var(--sg-vit)", cursor: "pointer", fontFamily: "inherit", fontSize: ".72rem", fontWeight: 600 }}>🖨️ Skriv ut</button>
@@ -729,6 +749,7 @@ function ChattLage({ onBack }) {
       {/* Meddelanden */}
       <div style={{ flex: 1, overflowY: "auto", padding: "1.2rem", maxWidth: 720, width: "100%", margin: "0 auto", boxSizing: "border-box" }}>
 
+        {hjalpEfter === -1 && <div ref={hjalpRef}><HjalpRuta fokus={hjalpFokus} /></div>}
         {messages.length === 0 && (
           <div className="sgfi" style={{ textAlign: "center", padding: "2rem .5rem" }}>
             <div style={{ width: 76, height: 76, borderRadius: "50%", background: "linear-gradient(135deg,var(--sg-chattgron-a20),var(--sg-gron-a10))", border: "1px solid var(--sg-chattgron-a30)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1.2rem", fontSize: "2.2rem", boxShadow: "0 4px 20px var(--sg-chattgron-a20)" }}>♿</div>
@@ -745,13 +766,14 @@ function ChattLage({ onBack }) {
               ))}
             </div>
             <div style={{ padding: ".8rem 1.2rem", background: "var(--sg-vit-a03)", border: "1px solid var(--sg-vit-a07)", borderRadius: 12, fontSize: ".74rem", color: "var(--sg-chatt-dampad-4)", maxWidth: 520, margin: "0 auto" }}>
-              💡 Tips: Beskriv gärna elevens nivå och eventuella diagnoser – ju mer info desto bättre svar
+              💡 Tips: Beskriv gärna elevens nivå och behov – men skriv aldrig elevens namn
             </div>
           </div>
         )}
 
         {messages.map((msg, i) => (
-          <div key={i} className="sgfi" style={{ marginBottom: "1.1rem", display: "flex", flexDirection: "column", alignItems: msg.role === "user" ? "flex-end" : "flex-start" }}>
+          <Fragment key={i}>
+          <div className="sgfi" style={{ marginBottom: "1.1rem", display: "flex", flexDirection: "column", alignItems: msg.role === "user" ? "flex-end" : "flex-start" }}>
             {msg.role === "user" ? (
               <div style={{ background: "linear-gradient(135deg,var(--sg-chattgron-a25),var(--sg-gron-a15))", border: "1px solid var(--sg-chattgron-a30)", color: "var(--sg-gron-ljus)", borderRadius: "18px 18px 4px 18px", padding: ".75rem 1.1rem", maxWidth: "82%", fontSize: ".86rem", lineHeight: 1.65 }}>
                 {msg.content}
@@ -773,6 +795,8 @@ function ChattLage({ onBack }) {
               </div>
             )}
           </div>
+          {hjalpEfter === i && <div ref={hjalpRef}><HjalpRuta fokus={hjalpFokus} /></div>}
+          </Fragment>
         ))}
 
         {loading && (
@@ -791,6 +815,7 @@ function ChattLage({ onBack }) {
 
       {/* Input */}
       <div style={{ background: "linear-gradient(135deg,var(--sg-vit-a04),var(--sg-vit-a02))", borderTop: "1px solid var(--sg-chattgron-a15)", padding: ".9rem 1.2rem", flexShrink: 0, boxShadow: "0 -2px 20px var(--sg-svart-a30)" }}>
+        <HjalpRad onVisa={visaHjalp} />
         <div style={{ maxWidth: 720, margin: "0 auto", display: "flex", gap: ".6rem", alignItems: "flex-end" }}>
           <textarea
             value={input}
