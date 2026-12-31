@@ -540,7 +540,7 @@ function GuidatLage({ onBack }) {
             <p style={{ color: "var(--sg-text-dampad)", fontSize: ".83rem", marginBottom: "1.2rem", lineHeight: 1.6 }}>
               Många elever med IF har även andra diagnoser. Välj de som stämmer – genomgången kompletteras med ett anpassningskort. Steget är frivilligt.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: ".55rem", marginBottom: "1.3rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,230px),1fr))", gap: ".55rem", marginBottom: "1.3rem" }}>
               {NPF_PROFILER.map(profil => {
                 const vald = npfProfiler.includes(profil.id);
                 return (
@@ -692,10 +692,10 @@ export default function SpecialGuiden() {
         </p>
 
         <div style={{ display: "grid", marginBottom: "1rem" }}>
-          <button onClick={() => setMode("guide")} style={{ background: "var(--sg-kort)", color: "var(--sg-t-gron-mork)", border: "2px solid var(--sg-gron-kant)", borderRadius: 16, padding: "1.5rem .9rem", cursor: "pointer", fontFamily: "var(--sg-font)", boxShadow: "0 4px 20px var(--sg-gronmork-a08)" }}>
+          <button onClick={() => setMode("guide")} style={{ background: "linear-gradient(135deg,var(--sg-gron-mork),var(--sg-gron))", color: "var(--sg-vit)", border: "none", borderRadius: 16, padding: "1.5rem .9rem", cursor: "pointer", fontFamily: "var(--sg-font)", boxShadow: "0 4px 20px var(--sg-gronmork-a25)" }}>
             <div style={{ fontSize: "1.7rem", marginBottom: ".35rem" }}>📋</div>
             <div style={{ fontSize: ".95rem", fontWeight: 700, marginBottom: ".2rem" }}>Guidat läge</div>
-            <div style={{ fontSize: ".72rem", color: "var(--sg-text-dampad)" }}>Välj ämne, moment och nivåer steg för steg</div>
+            <div style={{ fontSize: ".72rem" }}>Välj ämne, moment och nivåer steg för steg</div>
           </button>
         </div>
 

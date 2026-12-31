@@ -96,6 +96,8 @@
         --sg-t-indigo: var(--sg-indigo); --sg-t-gra: var(--sg-gra); --sg-t-gra-2: var(--sg-gra-2);
       }
       /* ===== Nattläge (samma grundfärger som Norvays mörka läge) ===== */
+      /* Bara på skärmen: utskriften använder alltid de ljusa färgerna */
+      @media screen {
       :root[data-theme="dark"] {
         color-scheme: dark;
         --n-bg: #0f2a24; --n-surface: #163731; --n-ink: #ece7da; --n-ink-soft: #a9bdb5; --n-line: rgba(236,231,218,0.14);
@@ -119,9 +121,9 @@
       :root[data-theme="dark"] #root h1 em { color: #e3a58f; }
       :root[data-theme="dark"] input, :root[data-theme="dark"] textarea, :root[data-theme="dark"] select { color-scheme: dark; }
       :root[data-theme="dark"] input { background: #12302a; color: #ece7da; }
+      }
       @media print {
         .sg-hjalp { display: none !important; }
-        :root[data-theme="dark"] { --n-bg: #ffffff; --sg-kort: #ffffff; --sg-text: #123f37; --sg-text-2: #123f37; --sg-text-dampad: #4f6b63; --sg-niva-andel: 100%; }
       }
       /* Gemensam sidfot */
       .norvay-footer { padding: 0 0 8px; }
