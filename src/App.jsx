@@ -4,35 +4,39 @@ import { HjalpRad, HjalpRuta } from "./Hjalpruta.jsx";
 import { tecknPaFara } from "./fara.js";
 import Markdown, { tillText } from "./Markdown.jsx";
 
-// ─── LGRSÄR22 KURSPLANKOPPLINGAR ─────────────────────────────────────────────
-const LGRSÄR22 = {
-  "Svenska": { kort: "Eleven ska utveckla förmåga att kommunicera i tal och skrift och möta olika typer av texter.", citat: "Lgrsär22, Svenska: 'Undervisningen ska stimulera elevernas intresse för att läsa och skriva och ge dem möjlighet att kommunicera på ett för dem funktionellt sätt.'" },
-  "Matematik": { kort: "Eleven ska utveckla förmåga att använda matematik för att beskriva och lösa problem i vardagen.", citat: "Lgrsär22, Matematik: 'Undervisningen ska bidra till att eleverna utvecklar förståelse för matematik och dess användning i vardagen och i andra skolämnen.'" },
-  "NO": { kort: "Eleven ska utveckla kunskaper om naturen och enkla naturvetenskapliga samband kopplade till vardagen.", citat: "Lgrsär22, NO: 'Undervisningen ska ge eleverna möjlighet att ställa frågor om naturen och människan utifrån egna upplevelser.'" },
-  "SO": { kort: "Eleven ska utveckla kunskaper om samhälle, historia och hur människor lever och samarbetar.", citat: "Lgrsär22, SO: 'Undervisningen ska ge eleverna förutsättningar att utveckla kunskaper om historiska sammanhang och hur samhällen är organiserade.'" },
-  "Biologi": { kort: "Eleven ska utveckla kunskaper om kroppen, naturen och levande organismers livsvillkor.", citat: "Lgrsär22, Biologi: 'Undervisningen ska ge eleverna förutsättningar att söka svar på frågor om naturen och levande varelsers livsvillkor.'" },
-  "Fysik": { kort: "Eleven ska utveckla kunskaper om enkla fysikaliska fenomen och deras betydelse i vardagen.", citat: "Lgrsär22, Fysik: 'Undervisningen ska ge eleverna möjligheter att använda och utveckla kunskaper om fysikaliska fenomen i vardagliga sammanhang.'" },
-  "Kemi": { kort: "Eleven ska utveckla kunskaper om ämnen och material i vardagen och enkla kemiska samband.", citat: "Lgrsär22, Kemi: 'Undervisningen ska ge eleverna förutsättningar att använda kemins begrepp för att beskriva vardagliga företeelser.'" },
-  "Historia": { kort: "Eleven ska utveckla kunskaper om historiska händelser och hur de påverkar vår vardag idag.", citat: "Lgrsär22, Historia: 'Undervisningen ska ge eleverna förutsättningar att tillägna sig en historisk referensram anpassad till deras förutsättningar.'" },
-  "Geografi": { kort: "Eleven ska utveckla kunskaper om platser, natur och hur människor lever på olika ställen i världen.", citat: "Lgrsär22, Geografi: 'Undervisningen ska ge eleverna kunskap om geografiska förhållanden och verktyg för att förstå omvärlden.'" },
-  "Religionskunskap": { kort: "Eleven ska utveckla kunskaper om religioner, traditioner och etiska frågor i vardagen.", citat: "Lgrsär22, Religionskunskap: 'Undervisningen ska ge eleverna förutsättningar att kunna reflektera över etiska och existentiella frågor.'" },
-  "Samhällskunskap": { kort: "Eleven ska utveckla förståelse för hur samhället fungerar och vad demokrati innebär i vardagen.", citat: "Lgrsär22, Samhällskunskap: 'Undervisningen ska ge eleverna verktyg att förstå hur demokratiska processer fungerar och påverkar deras vardag.'" },
-  "Engelska": { kort: "Eleven ska utveckla förmåga att förstå och använda enkla fraser och ord på engelska.", citat: "Lgrsär22, Engelska: 'Undervisningen ska ge eleverna möjlighet att kommunicera på engelska i enkla och för dem välkända situationer.'" },
-  "Bild": { kort: "Eleven ska utveckla förmåga att kommunicera och skapa med bild som verktyg.", citat: "Lgrsär22, Bild: 'Undervisningen ska ge eleverna förutsättningar att utveckla sitt bildspråk och förmåga att kommunicera med bilder.'" },
-  "Musik": { kort: "Eleven ska delta i musicerande och uppleva musik som ett kommunikativt och estetiskt uttryck.", citat: "Lgrsär22, Musik: 'Undervisningen ska ge eleverna möjlighet att uppleva och kommunicera med musik som estetiskt uttryckssätt.'" },
-  "Idrott och hälsa": { kort: "Eleven ska röra sig, delta i lekar och förstå sambandet mellan rörelse och välmående.", citat: "Lgrsär22, Idrott och hälsa: 'Undervisningen ska ge eleverna förutsättningar att röra sig allsidigt och få en förståelse för hur livsstilsval påverkar hälsan.'" },
-  "Slöjd": { kort: "Eleven ska utveckla förmåga att framställa föremål och träna finmotorik och planering.", citat: "Lgrsär22, Slöjd: 'Undervisningen ska ge eleverna möjlighet att arbeta med olika material och tekniker och utveckla sin kreativitet.'" },
-  "Hem- och konsumentkunskap": { kort: "Eleven ska utveckla förmåga att klara vardagliga uppgifter i hemmet och göra enkla val som konsument.", citat: "Lgrsär22, Hem- och konsumentkunskap: 'Undervisningen ska ge eleverna förutsättningar att sköta ett hem och göra välgrundade val i vardagen.'" },
-  "Kommunikation": { kort: "Eleven ska utveckla förmåga att kommunicera med omgivningen med olika verktyg och uttryckssätt.", citat: "Lgrsär22, Ämnesområde Kommunikation: 'Undervisningen ska ge eleverna förutsättningar att kommunicera med sin omgivning och delta i socialt samspel.'" },
-  "Motorik": { kort: "Eleven ska utveckla grov- och finmotorik och förmåga att använda sin kropp i olika situationer.", citat: "Lgrsär22, Ämnesområde Motorik: 'Undervisningen ska ge eleverna möjlighet att utveckla kroppskännedom och motoriska förmågor i meningsfulla sammanhang.'" },
-  "Vardagsaktiviteter": { kort: "Eleven ska utveckla förmåga att klara dagliga rutiner och aktiviteter så självständigt som möjligt.", citat: "Lgrsär22, Ämnesområde Vardagsaktiviteter: 'Undervisningen ska ge eleverna förutsättningar att utföra vardagliga aktiviteter och öka sin självständighet.'" },
-  "Verklighetsuppfattning": { kort: "Eleven ska utveckla förståelse för tid, rum och omvärlden utifrån sina egna förutsättningar.", citat: "Lgrsär22, Ämnesområde Verklighetsuppfattning: 'Undervisningen ska ge eleverna möjlighet att orientera sig i tid och rum och skapa förståelse för omvärlden.'" },
-  "Estetisk verksamhet": { kort: "Eleven ska delta i skapande aktiviteter och uppleva estetiska uttrycksformer som kommunikation.", citat: "Lgrsär22, Ämnesområde Estetisk verksamhet: 'Undervisningen ska ge eleverna möjlighet att uppleva och uttrycka sig genom estetiska uttrycksformer.'" },
+// ─── LGRA22 KURSPLANKOPPLINGAR ───────────────────────────────────────────────
+// kort  = sammanfattning med egna ord.
+// citat = ordagrann text ur läroplanen. Ändra aldrig ett citat utan att jämföra med källan:
+//         Skolverket, "Läroplan för anpassade grundskolan – Lgra22" (pdf13075), kontrollerat 2026-12-30.
+// kalla = var citatet står. Sidnumret är det som är tryckt på sidan.
+const LGRA22 = {
+  "Svenska": { kort: "Eleven ska utveckla förmåga att kommunicera i tal och skrift och möta olika typer av texter.", citat: "Undervisningen ska stimulera elevernas intresse för att läsa och skriva.", kalla: "Kursplanen i svenska, syfte. Lgra22, s. 143." },
+  "Matematik": { kort: "Eleven ska utveckla förmåga att använda matematik för att beskriva och lösa problem i vardagen.", citat: "Undervisningen ska bidra till att eleverna utvecklar tilltro till sin förmåga att använda matematik i vardagslivet.", kalla: "Kursplanen i matematik, syfte. Lgra22, s. 42." },
+  "NO": { kort: "Eleven ska utveckla kunskaper om naturen och enkla naturvetenskapliga samband kopplade till vardagen.", citat: "Undervisningen ska bidra till att eleverna utvecklar kunskaper i biologi, fysik och kemi.", kalla: "Kursplanen i naturorienterande ämnen, syfte. Lgra22, s. 103." },
+  "SO": { kort: "Eleven ska utveckla kunskaper om samhälle, historia och hur människor lever och samarbetar.", citat: "Eleverna ska ges möjligheter att utveckla kunskaper om olika samhällsförhållanden, demokrati och mänskliga rättigheter, religion och livsåskådning samt om geografiska och historiska förhållanden.", kalla: "Kursplanen i samhällsorienterande ämnen, syfte. Lgra22, s. 109." },
+  "Biologi": { kort: "Eleven ska utveckla kunskaper om kroppen, naturen och levande organismers livsvillkor.", citat: "Några av människans organ och organsystem och deras utseende, placering och funktion.", kalla: "Kursplanen i naturorienterande ämnen, centralt innehåll, åk 7–9. Lgra22, s. 106." },
+  "Fysik": { kort: "Eleven ska utveckla kunskaper om enkla fysikaliska fenomen och deras betydelse i vardagen.", citat: "Hur ljus och ljud breder ut sig och kan reflekteras.", kalla: "Kursplanen i naturorienterande ämnen, centralt innehåll, åk 7–9. Lgra22, s. 106." },
+  "Kemi": { kort: "Eleven ska utveckla kunskaper om ämnen och material i vardagen och enkla kemiska samband.", citat: "Vanliga kemikalier i hemmet. Deras användning, hur de är märkta och bör hanteras.", kalla: "Kursplanen i naturorienterande ämnen, centralt innehåll, åk 7–9. Lgra22, s. 106." },
+  "Historia": { kort: "Eleven ska utveckla kunskaper om historiska händelser och hur de påverkar vår vardag idag.", citat: "Människors levnadsvillkor och viktiga händelser i svensk historia från cirka 1900 till nutid, däribland demokratisering och framväxten av välfärdssamhället.", kalla: "Kursplanen i samhällsorienterande ämnen, centralt innehåll, åk 7–9. Lgra22, s. 113." },
+  "Geografi": { kort: "Eleven ska utveckla kunskaper om platser, natur och hur människor lever på olika ställen i världen.", citat: "Namn och läge på geografiska objekt i Sverige, Europa och världen.", kalla: "Kursplanen i samhällsorienterande ämnen, centralt innehåll, åk 7–9. Lgra22, s. 113." },
+  "Religionskunskap": { kort: "Eleven ska utveckla kunskaper om religioner, traditioner och etiska frågor i vardagen.", citat: "Vad religion och livsåskådning kan betyda för människor.", kalla: "Kursplanen i samhällsorienterande ämnen, centralt innehåll, åk 7–9. Lgra22, s. 113." },
+  "Samhällskunskap": { kort: "Eleven ska utveckla förståelse för hur samhället fungerar och vad demokrati innebär i vardagen.", citat: "Var olika beslut fattas samt individers och gruppers möjligheter att påverka beslut och samhällsutveckling.", kalla: "Kursplanen i samhällsorienterande ämnen, centralt innehåll, åk 7–9. Lgra22, s. 113." },
+  "Engelska": { kort: "Eleven ska utveckla förmåga att förstå och använda enkla fraser och ord på engelska.", citat: "Undervisningen ska ge eleverna förutsättningar att utveckla sin flerspråkighet samt tilltro till sin förmåga att använda språket i olika situationer och för skilda syften.", kalla: "Kursplanen i engelska, syfte. Lgra22, s. 27." },
+  "Bild": { kort: "Eleven ska utveckla förmåga att kommunicera och skapa med bild som verktyg.", citat: "Undervisningen ska bidra till att eleverna utvecklar sin kreativitet och sitt intresse för att skapa och kommunicera visuellt.", kalla: "Kursplanen i bild, syfte. Lgra22, s. 22." },
+  "Musik": { kort: "Eleven ska delta i musicerande och uppleva musik som ett kommunikativt och estetiskt uttryck.", citat: "Undervisningen ska ge eleverna förutsättningar att tillägna sig musik som uttrycksform och kommunikationsmedel.", kalla: "Kursplanen i musik, syfte. Lgra22, s. 98." },
+  "Idrott och hälsa": { kort: "Eleven ska röra sig, delta i lekar och förstå sambandet mellan rörelse och välmående.", citat: "Undervisningen ska ge eleverna möjligheter att utveckla kunskaper om hur rörelse påverkar den fysiska förmågan och den fysiska, psykiska och sociala hälsan.", kalla: "Kursplanen i idrott och hälsa, syfte. Lgra22, s. 37." },
+  "Slöjd": { kort: "Eleven ska utveckla förmåga att framställa föremål och träna finmotorik och planering.", citat: "Undervisningen ska även väcka elevernas nyfikenhet och lust att undersöka och experimentera med olika material, hantverkstekniker och uttryck.", kalla: "Kursplanen i slöjd, syfte. Lgra22, s. 138." },
+  "Hem- och konsumentkunskap": { kort: "Eleven ska utveckla förmåga att klara vardagliga uppgifter i hemmet och göra enkla val som konsument.", citat: "I en process där tanke, sinnesupplevelse och handling samverkar ska eleverna ges möjlighet att utveckla kunskaper som rör mat, måltider och praktiskt arbete i hemmet.", kalla: "Kursplanen i hem- och konsumentkunskap, syfte. Lgra22, s. 32." },
+  "Kommunikation": { kort: "Eleven ska utveckla förmåga att kommunicera med omgivningen med olika verktyg och uttryckssätt.", citat: "Undervisningen ska stimulera elevernas intresse för att delta i, ta emot och tolka olika former av kommunikation.", kalla: "Ämnesområdet kommunikation, syfte. Lgra22, s. 171." },
+  "Motorik": { kort: "Eleven ska utveckla grov- och finmotorik och förmåga att använda sin kropp i olika situationer.", citat: "Den ska också bidra till att eleverna utvecklar en god kroppsuppfattning och tilltro till sin egen fysiska förmåga.", kalla: "Ämnesområdet motorik, syfte. Lgra22, s. 176." },
+  "Vardagsaktiviteter": { kort: "Eleven ska utveckla förmåga att klara dagliga rutiner och aktiviteter så självständigt som möjligt.", citat: "Genom en undervisning där tanke, sinnesupplevelse och handling samverkar ska eleverna ges förutsättningar att utveckla sin förmåga att ta initiativ till, planera och genomföra praktiskt arbete som förekommer i ett hem och i vardagsmiljön.", kalla: "Ämnesområdet vardagsaktiviteter, syfte. Lgra22, s. 180." },
+  "Verklighetsuppfattning": { kort: "Eleven ska utveckla förståelse för tid, rum och omvärlden utifrån sina egna förutsättningar.", citat: "På så sätt får eleverna redskap för att undersöka och lösa olika typer av praktiska uppgifter och kunna ordna sina erfarenheter i tid och rum.", kalla: "Ämnesområdet verklighetsuppfattning, syfte. Lgra22, s. 185." },
+  "Estetisk verksamhet": { kort: "Eleven ska delta i skapande aktiviteter och uppleva estetiska uttrycksformer som kommunikation.", citat: "Eleverna ska också ges möjligheter att musicera samt skapa och uppleva musik, för att på så sätt kunna delta i musikaliska sammanhang och uttrycka idéer i musikalisk form.", kalla: "Ämnesområdet estetisk verksamhet, syfte. Lgra22, s. 166." },
 };
 
 // ─── ÄMNESDATA ────────────────────────────────────────────────────────────────
 const AMNEN = {
-  "Ämnen (Lgrsär22)": {
+  "Ämnen (Lgra22)": {
     "Svenska": { "Läsning och förståelse": ["Läsa enkla ord och meningar","Läsförståelse med bildstöd","Läsa och återberätta","Faktatexter på enkel nivå","Lässtrategier med stöd"], "Skrivning och kommunikation": ["Skriva sitt namn","Skriva enkla meningar","Digitalt skrivande","Kommunicera med text och bild","Använda tangentbord och surfplatta"], "Tala och lyssna": ["Berätta om sig själv","Lyssna och följa instruktioner","Samtala i grupp","Använda AKK i samtal","Ställa och svara på frågor"] },
     "Matematik": { "Tal och räkning": ["Räkna 1–10","Räkna 1–20","Addition med konkret material","Subtraktion med konkret material","Pengar och betalning i vardagen"], "Mätning och tid": ["Klockan – hel och halv","Dagar och veckor","Mäta längd med linjal","Väga föremål","Kalender och planering"], "Geometri och mönster": ["Känna igen former","Sortera och kategorisera","Enkla mönster","Rumslig förståelse"] },
     "NO": { "Kropp och hälsa": ["Kroppens delar","Sunda vanor – mat och sömn","Hygien i vardagen","Känslor och välmående","Kroppen vid rörelse"], "Natur och miljö": ["Årstider","Djur och natur nära oss","Väder och klimat","Källsortering och miljö","Vatten och naturresurser"] },
@@ -51,7 +55,7 @@ const AMNEN = {
     "Religionskunskap": { "Traditioner och etik": ["Högtider i olika religioner","Etik och moral i vardagen","Vad tror människor på?","Empati och medmänsklighet"] },
     "Samhällskunskap": { "Samhälle": ["Demokrati – vad är det?","Regler och lagar","Val och röstning enkelt","Samhällsservice"] },
   },
-  "Ämnesområden (Lgrsär22)": {
+  "Ämnesområden (Lgra22)": {
     "Kommunikation": { "AKK och samtal": ["Använda bildstöd i kommunikation","TAKK – tecken som stöd","Digitala kommunikationshjälpmedel","Initiera och avsluta samtal","Turtagning i samtal"], "Läsa och skriva": ["Ordbilder","Läsa med bildstöd","Skriva med stöd","Digitalt kommunicera","Böcker och berättelser"] },
     "Motorik": { "Grovmotorik": ["Gå, springa, hoppa med stöd","Balans och kroppskännedom","Kasta och fånga","Rörelse till musik","Utomhusaktiviteter"], "Finmotorik": ["Klippa med sax","Forma med lera","Pärla och tråda","Använda bestick","Skriva och rita med stöd"] },
     "Vardagsaktiviteter": { "Personlig omsorg": ["På- och avklädning","Hygien – tvätta händer och tänder","Toalettbesök självständigt","Äta och dricka","Kamning och grooming"], "Hem och hushåll": ["Duka och plocka undan","Enkel matlagning","Källsortering","Handla i butik","Använda hushållsmaskiner"] },
@@ -224,7 +228,7 @@ function buildResurser(amne, kapitel) {
       kategori: "📖 Specialpedagogik & läromedel",
       links: [
         { label: `SPSM – Specialpedagogiska skolmyndigheten`, url: `https://www.spsm.se/` },
-        { label: `Skolverket – Lgrsär22`, url: `https://www.skolverket.se/undervisning/grundsarskolan` },
+        { label: `Skolverket – Lgra22`, url: `https://www.skolverket.se/undervisning/anpassade-grundskolan` },
         { label: `Anpassade läromedel – Inläsningstjänst`, url: `https://www.inlasningstjanst.se/` },
       ]
     },
@@ -316,7 +320,7 @@ function ResurserKort({ amne, kapitel }) {
 // ─── BYGG GENOMGÅNG ───────────────────────────────────────────────────────────
 function buildLektion(amnesgrupp, amne, omrade, kapitel, nivaer, v = 0) {
   if (!kapitel || kapitel.trim() === "") kapitel = amne + " – centralt moment";
-  const lgrsarObj = LGRSÄR22[amne] || { kort: `Eleven ska utveckla kunskaper inom ${amne} enligt Lgrsär22.`, citat: `Lgrsär22, ${amne}: 'Undervisningen ska ge eleverna förutsättningar att utveckla kunskaper och förmågor inom ämnet.'` };
+  const lgraObj = LGRA22[amne] || { kort: `Eleven ska utveckla kunskaper inom ${amne}.`, citat: "", kalla: "Läs kursplanen i Lgra22 hos Skolverket." };
   const valdaNivaer = NIVA_LABELS.filter(n => nivaer.includes(n));
 
   const steg = valdaNivaer.map((niva, i) => {
@@ -343,8 +347,9 @@ function buildLektion(amnesgrupp, amne, omrade, kapitel, nivaer, v = 0) {
 
   return {
     meta: { amnesgrupp, amne, omrade, kapitel, nivaer: valdaNivaer },
-    lgrsarKort: lgrsarObj.kort,
-    lgrsarCitat: lgrsarObj.citat,
+    lgraKort: lgraObj.kort,
+    lgraCitat: lgraObj.citat,
+    lgraKalla: lgraObj.kalla,
     forberedelse: FORBEREDELSE_SPECIAL[v % 3],
     steg,
     avslutning: AVSLUTNING_SPECIAL[v % 3],
@@ -358,8 +363,8 @@ function LektionKort({ l, onKopiera, onPrint, kopieradT }) {
   const [aktivSteg, setAktivSteg] = useState(null);
 
   function exportText() {
-    let t = `SPECIALGUIDEN – Lgrsär22\n${"=".repeat(38)}\nÄmne: ${l.meta.amne} | Moment: ${l.meta.kapitel} | Nivåer: ${l.meta.nivaer.join(", ")}\n\n`;
-    t += `📌 LGRSÄR22\n${l.lgrsarKort}\n\n📋 FÖRBEREDELSE\n${l.forberedelse.map((p, i) => `${i + 1}. ${p}`).join("\n")}\n\n`;
+    let t = `SPECIALGUIDEN – Lgra22\n${"=".repeat(38)}\nÄmne: ${l.meta.amne} | Moment: ${l.meta.kapitel} | Nivåer: ${l.meta.nivaer.join(", ")}\n\n`;
+    t += `📌 LGRA22\nMed egna ord: ${l.lgraKort}\n${l.lgraCitat ? `Ur läroplanen: ”${l.lgraCitat}”\n` : ""}${l.lgraKalla}\n\n📋 FÖRBEREDELSE\n${l.forberedelse.map((p, i) => `${i + 1}. ${p}`).join("\n")}\n\n`;
     t += `💬 AKK-TIPS\n${l.akkTips.map((p, i) => `${i + 1}. ${p}`).join("\n")}\n\n📈 GENOMGÅNG\n`;
     l.steg.forEach(s => { t += `\n${s.niva}\n${"─".repeat(20)}\n`; s.moment.forEach((m, i) => t += `${i + 1}. ${m}\n`); t += `❓ ${s.fraga}\n🤝 Stöd: ${s.stod}\n`; });
     t += `\n🔄 AVSLUTNING\n${l.avslutning.map((p, i) => `${i + 1}. ${p}`).join("\n")}\n\n💡 TIPS\n${l.tips.map((p, i) => `${i + 1}. ${p}`).join("\n")}\n`;
@@ -372,23 +377,24 @@ function LektionKort({ l, onKopiera, onPrint, kopieradT }) {
       <div style={{ background: "linear-gradient(135deg,var(--sg-gron-mork),var(--sg-gron))", borderRadius: 14, padding: "1.2rem", color: "var(--sg-vit)", marginBottom: ".7rem", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", top: -15, right: -15, width: 70, height: 70, borderRadius: "50%", background: "var(--sg-vit-a07)" }} />
         <div style={{ display: "flex", flexWrap: "wrap", gap: ".3rem", marginBottom: ".5rem" }}>
-          <span style={{ background: "var(--sg-vit-a18)", borderRadius: 50, padding: ".2rem .65rem", fontSize: ".73rem" }}>Grundsärskola</span>
+          <span style={{ background: "var(--sg-vit-a18)", borderRadius: 50, padding: ".2rem .65rem", fontSize: ".73rem" }}>Anpassad grundskola</span>
           <span style={{ background: "var(--sg-vit-a18)", borderRadius: 50, padding: ".2rem .65rem", fontSize: ".73rem" }}>{l.meta.amne}</span>
-          <span style={{ background: "var(--sg-vit-a22)", borderRadius: 50, padding: ".2rem .65rem", fontSize: ".73rem", fontWeight: 700 }}>Lgrsär22</span>
+          <span style={{ background: "var(--sg-vit-a22)", borderRadius: 50, padding: ".2rem .65rem", fontSize: ".73rem", fontWeight: 700 }}>Lgra22</span>
         </div>
         <h2 style={{ margin: "0 0 .35rem", fontSize: "1.15rem", fontFamily: "var(--sg-font)" }}>{l.meta.kapitel}</h2>
-        <p style={{ margin: 0, fontSize: ".78rem", opacity: .85, lineHeight: 1.5 }}>{l.lgrsarKort}</p>
+        <p style={{ margin: 0, fontSize: ".78rem", opacity: .85, lineHeight: 1.5 }}>Med egna ord: {l.lgraKort}</p>
       </div>
 
-      {/* Lgrsär22 */}
+      {/* Lgra22 */}
       <div style={{ background: "var(--sg-bla-yta)", borderRadius: 12, padding: "1rem 1.1rem", marginBottom: ".7rem", borderLeft: "4px solid var(--sg-bla)" }}>
-        <p style={{ margin: "0 0 .25rem", color: "var(--sg-t-bla)", fontWeight: 700, fontSize: ".78rem" }}>📌 Koppling till Lgrsär22</p>
-        <p style={{ margin: 0, color: "var(--sg-bla-text)", fontSize: ".82rem", lineHeight: 1.6, fontStyle: "italic" }}>{l.lgrsarCitat}</p>
+        <p style={{ margin: "0 0 .25rem", color: "var(--sg-t-bla)", fontWeight: 700, fontSize: ".78rem" }}>📌 Ur läroplanen, Lgra22</p>
+        <p style={{ margin: 0, color: "var(--sg-bla-text)", fontSize: ".82rem", lineHeight: 1.6 }}>{l.lgraCitat && <q lang="sv" style={{ quotes: `"”" "”"` }}>{l.lgraCitat}</q>}</p>
+        <p style={{ margin: ".35rem 0 0", color: "var(--sg-bla-text)", fontSize: ".74rem", lineHeight: 1.5 }}>{l.lgraKalla}</p>
       </div>
 
       {/* Statistik */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: ".45rem", marginBottom: ".65rem" }}>
-        {[["Nivåer", l.meta.nivaer.length], ["Moment", l.steg.length], ["Lgrsär22", "✓"]].map(([lb, v]) => (
+        {[["Nivåer", l.meta.nivaer.length], ["Moment", l.steg.length], ["Lgra22", "✓"]].map(([lb, v]) => (
           <div key={lb} style={{ background: "var(--sg-kort)", borderRadius: 10, padding: ".6rem", textAlign: "center", boxShadow: "0 2px 8px var(--sg-gron-a07)" }}>
             <div style={{ fontSize: "1.3rem", fontWeight: 700, color: "var(--sg-t-gron)" }}>{v}</div>
             <div style={{ fontSize: ".68rem", color: "var(--sg-text-dampad)" }}>{lb}</div>
@@ -520,7 +526,7 @@ function GuidatLage({ onBack }) {
           <span style={{ fontSize: "1.5rem" }}>♿</span>
           <div>
             <div style={{ color: "var(--sg-t-gron-mork)", fontWeight: 700, fontSize: ".95rem" }}>Specialguiden</div>
-            <div style={{ color: "var(--sg-text-dampad)", fontSize: ".72rem" }}>Guidat läge · Lgrsär22 · Anpassad grundskola</div>
+            <div style={{ color: "var(--sg-text-dampad)", fontSize: ".72rem" }}>Guidat läge · Lgra22 · Anpassad grundskola</div>
           </div>
         </div>
 
@@ -568,7 +574,7 @@ function GuidatLage({ onBack }) {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: ".45rem", marginBottom: "1rem" }}>
               {grupper.map(g => (
                 <button key={g} className={`cbtn${amnesgrupp === g ? " on" : ""}`} onClick={() => { setAmnesgrupp(g); setAmne(null); setOmrade(null); setKapitel(null); }}>
-                  {g === "Ämnen (Lgrsär22)" ? "📚 Ämnen" : "🌟 Ämnesområden"}
+                  {g === "Ämnen (Lgra22)" ? "📚 Ämnen" : "🌟 Ämnesområden"}
                   <div style={{ fontSize: ".7rem", color: "var(--sg-text-dampad)", fontWeight: 400, marginTop: "2px" }}>{g.includes("Ämnesområden") ? "Kommunikation, Motorik m.fl." : "Svenska, Matte, NO m.fl."}</div>
                 </button>
               ))}
@@ -652,7 +658,7 @@ const CHATT_EXEMPEL = [
   "Tips på AKK-aktivitet för kommunikationsträning",
   "Hur anpassar jag en lektion om hygien för elev med autism?",
   "Vardagsaktiviteter – handla i affären, tre nivåer",
-  "Vad säger Lgrsär22 om ämnesområdet Kommunikation?",
+  "Vad säger Lgra22 om ämnesområdet Kommunikation?",
 ];
 
 const chattCSS = `
@@ -736,7 +742,7 @@ function ChattLage({ onBack }) {
         <div style={{ width: 38, height: 38, borderRadius: "50%", background: "linear-gradient(135deg,var(--sg-chatt-gron),var(--sg-gron))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.1rem", flexShrink: 0, boxShadow: "0 2px 12px var(--sg-chattgron-a40)" }}>♿</div>
         <div style={{ flex: 1 }}>
           <div style={{ color: "var(--sg-chatt-accent)", fontWeight: 700, fontSize: ".95rem", fontFamily: "'Newsreader',serif", letterSpacing: ".3px" }}>Specialguiden</div>
-          <div style={{ color: "var(--sg-chatt-dampad-2)", fontSize: ".68rem" }}>Chattläge · Lgrsär22 ·Anpassad grundskola · IF</div>
+          <div style={{ color: "var(--sg-chatt-dampad-2)", fontSize: ".68rem" }}>Chattläge · Lgra22 · Anpassad grundskola · IF</div>
         </div>
         {messages.length > 0 && (
           <button onClick={() => { setMessages([]); setHjalpEfter(null); }} style={{ background: "var(--sg-vit-a07)", border: "1px solid var(--sg-vit-a12)", borderRadius: 7, padding: ".3rem .8rem", color: "var(--sg-chatt-dampad)", cursor: "pointer", fontFamily: "inherit", fontSize: ".72rem" }}>Rensa</button>
@@ -755,7 +761,7 @@ function ChattLage({ onBack }) {
             <div style={{ width: 76, height: 76, borderRadius: "50%", background: "linear-gradient(135deg,var(--sg-chattgron-a20),var(--sg-gron-a10))", border: "1px solid var(--sg-chattgron-a30)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1.2rem", fontSize: "2.2rem", boxShadow: "0 4px 20px var(--sg-chattgron-a20)" }}>♿</div>
             <h2 style={{ color: "var(--sg-chatt-accent)", margin: "0 0 .5rem", fontFamily: "'Newsreader',serif", fontSize: "1.4rem" }}>Hej! Vad behöver du?</h2>
             <p style={{ color: "var(--sg-chatt-dampad-3)", fontSize: ".85rem", lineHeight: 1.7, maxWidth: 400, margin: "0 auto 2rem" }}>
-              Jag hjälper dig med Lgrsär22, AKK-strategier, anpassad undervisning och lektionsplanering för elever med IF.
+              Jag hjälper dig med Lgra22, AKK-strategier, anpassad undervisning och lektionsplanering för elever med IF.
             </p>
             <div style={{ display: "grid", gap: ".5rem", textAlign: "left", maxWidth: 520, margin: "0 auto 1.5rem" }}>
               {CHATT_EXEMPEL.map((ex, i) => (
@@ -856,7 +862,7 @@ export default function SpecialGuiden() {
           <div>
             <span style={{ fontSize: "2rem" }}>♿</span>
             <h1 style={{ fontSize: "clamp(2.2rem,8vw,3rem)", color: "var(--sg-text)", margin: ".2rem 0 .3rem", lineHeight: 1.05 }}>Special<em>guiden</em></h1>
-            <p style={{ color: "var(--sg-text-dampad)", margin: 0, fontSize: ".92rem" }}>Anpassad undervisning · Lgrsär22 · Anpassad grundskola</p>
+            <p style={{ color: "var(--sg-text-dampad)", margin: 0, fontSize: ".92rem" }}>Anpassad undervisning · Lgra22 · Anpassad grundskola</p>
           </div>
           <div className="n-motif n-motif--quarter" aria-hidden="true"></div>
         </div>
@@ -880,7 +886,7 @@ export default function SpecialGuiden() {
         <div style={{ background: "var(--sg-kort)", borderRadius: 12, padding: ".9rem 1rem", border: "1px solid var(--sg-gron-ljus)", marginBottom: ".8rem", textAlign: "left" }}>
           <p style={{ margin: "0 0 .4rem", color: "var(--sg-t-gron)", fontSize: ".78rem", fontWeight: 700 }}>🌟 Vad Specialguiden ger dig:</p>
           <ul style={{ margin: 0, paddingLeft: "1.2rem" }}>
-            {["Genomgångar anpassade till Lgrsär22", "Tre nivåer: Tidig, Grundläggande, Utvecklad", "AKK-tips och bildstödstrategier", "NPF-anpassningskort (ADHD, autism, epilepsi m.fl.)", "Resurser från SPSM, Widgit och Dart"].map((item, i) => (
+            {["Genomgångar anpassade till Lgra22", "Tre nivåer: Tidig, Grundläggande, Utvecklad", "AKK-tips och bildstödstrategier", "NPF-anpassningskort (ADHD, autism, epilepsi m.fl.)", "Resurser från SPSM, Widgit och Dart"].map((item, i) => (
               <li key={i} style={{ fontSize: ".78rem", color: "var(--sg-text)", marginBottom: ".2rem", lineHeight: 1.5 }}>{item}</li>
             ))}
           </ul>
@@ -891,7 +897,7 @@ export default function SpecialGuiden() {
           <p style={{ margin: ".2rem 0 0", color: "var(--sg-text-dampad)", fontSize: ".75rem" }}>"Hygien tre nivåer" · "AKK kommunikationsträning" · "Räkna pengar vardagsaktivitet"</p>
         </div>
 
-        <p style={{ color: "var(--sg-text-dampad)", fontSize: ".7rem" }}>av MD · Anpassad grundskola · Lgrsär22</p>
+        <p style={{ color: "var(--sg-text-dampad)", fontSize: ".7rem" }}>av MD · Anpassad grundskola · Lgra22</p>
         <NorvayFooter />
       </div>
     </div>
