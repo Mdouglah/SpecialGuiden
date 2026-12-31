@@ -1,8 +1,6 @@
-import { Fragment, useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { NorvayFooter } from "./NorvayBar.jsx";
 import { HjalpRad, HjalpRuta } from "./Hjalpruta.jsx";
-import { tecknPaFara } from "./fara.js";
-import Markdown, { tillText } from "./Markdown.jsx";
 
 // ─── LGRA22 KURSPLANKOPPLINGAR ───────────────────────────────────────────────
 // kort  = sammanfattning med egna ord.
@@ -530,6 +528,8 @@ function GuidatLage({ onBack }) {
           </div>
         </div>
 
+        <ElevIFara />
+
         {/* NPF-STEG */}
         {!lektion && npfSteg && (
           <div className="fi" style={{ background: "var(--sg-kort)", borderRadius: 18, padding: "1.5rem", boxShadow: "0 4px 20px var(--sg-gron-a08)" }}>
@@ -652,197 +652,19 @@ function GuidatLage({ onBack }) {
   );
 }
 
-// ─── CHATTLÄGE ────────────────────────────────────────────────────────────────
-const CHATT_EXEMPEL = [
-  "Genomgång matematik – räkna till 10, blandad grupp",
-  "Tips på AKK-aktivitet för kommunikationsträning",
-  "Hur anpassar jag en lektion om hygien för elev med autism?",
-  "Vardagsaktiviteter – handla i affären, tre nivåer",
-  "Vad säger Lgra22 om ämnesområdet Kommunikation?",
-];
-
-const chattCSS = `
-  @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/dm-sans-latin-400-normal.woff2") format("woff2"); }
-  @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/dm-sans-latin-500-normal.woff2") format("woff2"); }
-  @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/dm-sans-latin-600-normal.woff2") format("woff2"); }
-  @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/newsreader-latin-400-normal.woff2") format("woff2"); }
-  @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/newsreader-latin-400-italic.woff2") format("woff2"); }
-  @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
-  @keyframes spin { to { transform:rotate(360deg); } }
-  @keyframes sgpulse { 0%,100%{opacity:.3} 50%{opacity:1} }
-  @keyframes sgfi { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
-  .sgfi { animation: sgfi .35s ease; }
-  .sgdot { width:7px; height:7px; border-radius:50%; background:var(--sg-chatt-gron); animation:sgpulse 1.2s ease infinite; }
-  .sg-ex-btn { background:var(--sg-vit-a05); border:1px solid var(--sg-vit-a12); border-radius:12px; padding:.75rem 1rem; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:.83rem; color:var(--sg-chatt-text-2); text-align:left; transition:all .2s; display:flex; align-items:center; gap:.7rem; }
-  .sg-ex-btn:hover { border-color:var(--sg-chattgron-a50); background:var(--sg-chattgron-a10); color:var(--sg-chatt-accent); }
-  .sg-send { border:none; border-radius:12px; padding:.75rem 1.1rem; font-size:1.1rem; font-weight:700; cursor:pointer; transition:all .2s; flex-shrink:0; }
-  .sg-send:not(:disabled):hover { transform:translateY(-1px); box-shadow:0 6px 20px var(--sg-chattgron-a40); }
-  .sg-textarea { border-radius:14px; padding:.75rem 1rem; font-size:.88rem; resize:none; line-height:1.6; box-sizing:border-box; width:100%; outline:none; font-family:'DM Sans',sans-serif; transition:border-color .2s; }
-  .sg-textarea:focus { border-color:var(--sg-chattgron-a60) !important; }
-  .sg-copy-btn { background:var(--sg-vit-a07); border:1px solid var(--sg-vit-a12); border-radius:6px; padding:3px 8px; cursor:pointer; font-size:12px; color:var(--sg-chatt-dampad); font-family:inherit; transition:all .15s; }
-  .sg-copy-btn:hover { background:var(--sg-chattgron-a15); color:var(--sg-chatt-accent); }
-`;
-
-function ChattLage({ onBack }) {
-  const [messages, setMessages] = useState([]);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
-  const chatEndRef = useRef(null);
-  // Hjälprutan står efter meddelandet med det här numret (-1 = överst, null = visas inte)
-  const [hjalpEfter, setHjalpEfter] = useState(null);
-  const [hjalpFokus, setHjalpFokus] = useState(0);
-  const hjalpRef = useRef(null);
-
-  useEffect(() => {
-    // Är hjälprutan ny ska den synas, inte rullas bort när AI-svaret kommer
-    const nyRuta = hjalpEfter !== null && (hjalpEfter === -1 ? messages.length === 0 : hjalpEfter >= messages.length - 2);
-    if (nyRuta) hjalpRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    else chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, loading, hjalpEfter, hjalpFokus]);
-
-  function visaHjalp() {
-    setHjalpEfter(messages.length - 1);
-    setHjalpFokus(n => n + 1);
+// ─── HJÄLP NÄR EN ELEV KAN VARA I FARA ────────────────────────────────────────
+// Raden syns alltid, på startsidan och i alla steg i guidat läge. Hjälprutan öppnas direkt under den.
+function ElevIFara() {
+  const [oppen, setOppen] = useState(false);
+  const ref = useRef(null);
+  function vaxla() {
+    setOppen(!oppen);
+    if (!oppen) requestAnimationFrame(() => ref.current?.scrollIntoView({ block: "start" }));
   }
-
-  async function sendMessage(text) {
-    if (!text.trim() || loading) return;
-    const userMsg = { role: "user", content: text };
-    const newMessages = [...messages, userMsg];
-    setMessages(newMessages);
-    // Visas direkt, innan AI:n har svarat och även om den inte svarar
-    if (tecknPaFara(text)) { setHjalpEfter(newMessages.length - 1); setHjalpFokus(0); }
-    setInput("");
-    setLoading(true);
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        // Systeminstruktionen ligger på servern (api/chat.js)
-        body: JSON.stringify({ messages: newMessages.map(m => ({ role: m.role, content: m.content })) }),
-      });
-      const data = await response.json();
-      const reply = data.content?.[0]?.text || data.error || "Något gick fel. Försök igen.";
-      // Nämner AI:n 112 har den sett något som orden missade: visa rutan före svaret
-      if (/\b112\b/.test(reply)) setHjalpEfter(newMessages.length - 1);
-      setMessages(prev => [...prev, { role: "assistant", content: reply }]);
-    } catch {
-      setMessages(prev => [...prev, { role: "assistant", content: "Kunde inte ansluta. Kontrollera internetanslutningen." }]);
-    }
-    setLoading(false);
-  }
-
   return (
-    <div className="sg-chatt" style={{ height: "calc(100vh - 44px)", background: "linear-gradient(135deg,var(--sg-chatt-bg-1) 0%,var(--sg-chatt-bg-2) 50%,var(--sg-chatt-bg-3) 100%)", fontFamily: "'DM Sans','Segoe UI',sans-serif", display: "flex", flexDirection: "column", color: "var(--sg-chatt-text-ljus)" }}>
-      <style>{chattCSS}</style>
-
-      {/* Header */}
-      <div style={{ background: "linear-gradient(135deg,var(--sg-chattgron-a15),var(--sg-gron-a08))", borderBottom: "1px solid var(--sg-chattgron-a20)", padding: ".9rem 1.2rem", display: "flex", alignItems: "center", gap: ".8rem", flexShrink: 0, boxShadow: "0 2px 20px var(--sg-svart-a40)" }}>
-        <button onClick={onBack} style={{ background: "var(--sg-vit-a08)", border: "1px solid var(--sg-vit-a15)", borderRadius: 8, padding: ".35rem .85rem", color: "var(--sg-chatt-text-2)", cursor: "pointer", fontFamily: "inherit", fontSize: ".78rem" }}>← Hem</button>
-        <div style={{ width: 38, height: 38, borderRadius: "50%", background: "linear-gradient(135deg,var(--sg-chatt-gron),var(--sg-gron))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.1rem", flexShrink: 0, boxShadow: "0 2px 12px var(--sg-chattgron-a40)" }}>♿</div>
-        <div style={{ flex: 1 }}>
-          <div style={{ color: "var(--sg-chatt-accent)", fontWeight: 700, fontSize: ".95rem", fontFamily: "'Newsreader',serif", letterSpacing: ".3px" }}>Specialguiden</div>
-          <div style={{ color: "var(--sg-chatt-dampad-2)", fontSize: ".68rem" }}>Chattläge · Lgra22 · Anpassad grundskola · IF</div>
-        </div>
-        {messages.length > 0 && (
-          <button onClick={() => { setMessages([]); setHjalpEfter(null); }} style={{ background: "var(--sg-vit-a07)", border: "1px solid var(--sg-vit-a12)", borderRadius: 7, padding: ".3rem .8rem", color: "var(--sg-chatt-dampad)", cursor: "pointer", fontFamily: "inherit", fontSize: ".72rem" }}>Rensa</button>
-        )}
-        {messages.some(m => m.role === "assistant") && (
-          <button onClick={() => window.print()} style={{ background: "linear-gradient(135deg,var(--sg-lila),var(--sg-lila-mork))", border: "none", borderRadius: 7, padding: ".3rem .8rem", color: "var(--sg-vit)", cursor: "pointer", fontFamily: "inherit", fontSize: ".72rem", fontWeight: 600 }}>🖨️ Skriv ut</button>
-        )}
-      </div>
-
-      {/* Meddelanden */}
-      <div style={{ flex: 1, overflowY: "auto", padding: "1.2rem", maxWidth: 720, width: "100%", margin: "0 auto", boxSizing: "border-box" }}>
-
-        {hjalpEfter === -1 && <div ref={hjalpRef}><HjalpRuta fokus={hjalpFokus} /></div>}
-        {messages.length === 0 && (
-          <div className="sgfi" style={{ textAlign: "center", padding: "2rem .5rem" }}>
-            <div style={{ width: 76, height: 76, borderRadius: "50%", background: "linear-gradient(135deg,var(--sg-chattgron-a20),var(--sg-gron-a10))", border: "1px solid var(--sg-chattgron-a30)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1.2rem", fontSize: "2.2rem", boxShadow: "0 4px 20px var(--sg-chattgron-a20)" }}>♿</div>
-            <h2 style={{ color: "var(--sg-chatt-accent)", margin: "0 0 .5rem", fontFamily: "'Newsreader',serif", fontSize: "1.4rem" }}>Hej! Vad behöver du?</h2>
-            <p style={{ color: "var(--sg-chatt-dampad-3)", fontSize: ".85rem", lineHeight: 1.7, maxWidth: 400, margin: "0 auto 2rem" }}>
-              Jag hjälper dig med Lgra22, AKK-strategier, anpassad undervisning och lektionsplanering för elever med IF.
-            </p>
-            <div style={{ display: "grid", gap: ".5rem", textAlign: "left", maxWidth: 520, margin: "0 auto 1.5rem" }}>
-              {CHATT_EXEMPEL.map((ex, i) => (
-                <button key={i} className="sg-ex-btn" onClick={() => sendMessage(ex)}>
-                  <span style={{ fontSize: ".95rem", flexShrink: 0, opacity: .7 }}>💬</span>
-                  <span>{ex}</span>
-                </button>
-              ))}
-            </div>
-            <div style={{ padding: ".8rem 1.2rem", background: "var(--sg-vit-a03)", border: "1px solid var(--sg-vit-a07)", borderRadius: 12, fontSize: ".74rem", color: "var(--sg-chatt-dampad-4)", maxWidth: 520, margin: "0 auto" }}>
-              💡 Tips: Beskriv gärna elevens nivå och behov – men skriv aldrig elevens namn
-            </div>
-          </div>
-        )}
-
-        {messages.map((msg, i) => (
-          <Fragment key={i}>
-          <div className="sgfi" style={{ marginBottom: "1.1rem", display: "flex", flexDirection: "column", alignItems: msg.role === "user" ? "flex-end" : "flex-start" }}>
-            {msg.role === "user" ? (
-              <div style={{ background: "linear-gradient(135deg,var(--sg-chattgron-a25),var(--sg-gron-a15))", border: "1px solid var(--sg-chattgron-a30)", color: "var(--sg-gron-ljus)", borderRadius: "18px 18px 4px 18px", padding: ".75rem 1.1rem", maxWidth: "82%", fontSize: ".86rem", lineHeight: 1.65 }}>
-                {msg.content}
-              </div>
-            ) : (
-              <div style={{ width: "100%", maxWidth: "92%" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: ".45rem", marginBottom: ".35rem", justifyContent: "space-between" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: ".45rem" }}>
-                    <div style={{ width: 26, height: 26, borderRadius: "50%", background: "linear-gradient(135deg,var(--sg-chatt-gron),var(--sg-gron))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: ".75rem", flexShrink: 0 }}>♿</div>
-                    <span style={{ color: "var(--sg-chatt-accent)", fontSize: ".72rem", fontWeight: 700, letterSpacing: ".3px" }}>Specialguiden</span>
-                  </div>
-                  <button className="sg-copy-btn"
-                    onClick={() => { navigator.clipboard.writeText(tillText(msg.content)).then(() => { const btn = document.getElementById(`sgcopy-${i}`); if (btn) { btn.textContent = "✅"; setTimeout(() => btn.textContent = "📋", 2000); } }); }}
-                    id={`sgcopy-${i}`}>📋</button>
-                </div>
-                <div style={{ background: "var(--sg-vit-a06)", border: "1px solid var(--sg-vit-a10)", borderRadius: "4px 18px 18px 18px", padding: ".95rem 1.15rem", fontSize: ".86rem", color: "var(--sg-chatt-text)", lineHeight: 1.8, whiteSpace: "pre-wrap", boxShadow: "0 2px 16px var(--sg-svart-a30)" }}>
-                  <Markdown text={msg.content} />
-                </div>
-              </div>
-            )}
-          </div>
-          {hjalpEfter === i && <div ref={hjalpRef}><HjalpRuta fokus={hjalpFokus} /></div>}
-          </Fragment>
-        ))}
-
-        {loading && (
-          <div style={{ display: "flex", alignItems: "flex-start", gap: ".5rem", marginBottom: "1rem" }}>
-            <div style={{ width: 26, height: 26, borderRadius: "50%", background: "linear-gradient(135deg,var(--sg-chatt-gron),var(--sg-gron))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: ".75rem", flexShrink: 0, marginTop: 2 }}>♿</div>
-            <div style={{ background: "var(--sg-vit-a06)", border: "1px solid var(--sg-vit-a10)", borderRadius: "4px 18px 18px 18px", padding: ".75rem 1rem" }}>
-              <div style={{ display: "flex", gap: ".35rem", alignItems: "center" }}>
-                {[0, .2, .4].map((d, i) => <div key={i} className="sgdot" style={{ animationDelay: `${d}s` }} />)}
-                <span style={{ fontSize: ".74rem", color: "var(--sg-chatt-dampad-5)", marginLeft: ".4rem" }}>Tänker…</span>
-              </div>
-            </div>
-          </div>
-        )}
-        <div ref={chatEndRef} />
-      </div>
-
-      {/* Input */}
-      <div style={{ background: "linear-gradient(135deg,var(--sg-vit-a04),var(--sg-vit-a02))", borderTop: "1px solid var(--sg-chattgron-a15)", padding: ".9rem 1.2rem", flexShrink: 0, boxShadow: "0 -2px 20px var(--sg-svart-a30)" }}>
-        <HjalpRad onVisa={visaHjalp} />
-        <div style={{ maxWidth: 720, margin: "0 auto", display: "flex", gap: ".6rem", alignItems: "flex-end" }}>
-          <textarea
-            value={input}
-            onChange={e => setInput(e.target.value)}
-            onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(input); } }}
-            placeholder="T.ex. 'Tips på AKK-aktivitet' eller 'Genomgång hygien tre nivåer'..."
-            rows={2}
-            className="sg-textarea"
-            style={{ background: "var(--sg-vit-a07)", border: "1px solid var(--sg-vit-a13)", color: "var(--sg-chatt-text)" }}
-          />
-          <button
-            onClick={() => sendMessage(input)}
-            disabled={!input.trim() || loading}
-            className="sg-send"
-            style={{ background: !input.trim() || loading ? "var(--sg-chattgron-a12)" : "linear-gradient(135deg,var(--sg-chatt-gron),var(--sg-gron))", color: !input.trim() || loading ? "var(--sg-chatt-dampad-6)" : "var(--sg-vit)" }}>
-            ➤
-          </button>
-        </div>
-        <p style={{ textAlign: "center", color: "var(--sg-chatt-accent)", fontSize: ".75rem", fontWeight: 600, margin: ".5rem 0 0" }}>Skriv inte in elevers namn eller andra personuppgifter.</p>
-        <p style={{ textAlign: "center", color: "var(--sg-chatt-dampad-7)", fontSize: ".65rem", margin: ".4rem 0 0" }}>Enter för att skicka · Shift+Enter för ny rad</p>
-      </div>
+    <div className="sg-hjalp" ref={ref}>
+      <HjalpRad onVisa={vaxla} oppen={oppen} />
+      {oppen && <HjalpRuta fokus={1} />}
     </div>
   );
 }
@@ -850,7 +672,6 @@ function ChattLage({ onBack }) {
 // ─── STARTSIDA ────────────────────────────────────────────────────────────────
 export default function SpecialGuiden() {
   const [mode, setMode] = useState(null);
-  if (mode === "chat") return <ChattLage onBack={() => { setMode(null); window.scrollTo(0, 0); }} />;
   if (mode === "guide") return <GuidatLage onBack={() => { setMode(null); window.scrollTo(0, 0); }} />;
 
   return (
@@ -870,12 +691,7 @@ export default function SpecialGuiden() {
           Elever med IF · Högstadiet · AKK & bildstöd
         </p>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1rem" }}>
-          <button onClick={() => setMode("chat")} style={{ background: "linear-gradient(135deg,var(--sg-gron-mork),var(--sg-gron))", color: "var(--sg-vit)", border: "none", borderRadius: 16, padding: "1.5rem .9rem", cursor: "pointer", fontFamily: "var(--sg-font)", boxShadow: "0 4px 20px var(--sg-gronmork-a25)" }}>
-            <div style={{ fontSize: "1.7rem", marginBottom: ".35rem" }}>💬</div>
-            <div style={{ fontSize: ".95rem", fontWeight: 700, marginBottom: ".2rem" }}>Chattläge</div>
-            <div style={{ fontSize: ".72rem", opacity: .88 }}>Beskriv fritt – få råd och genomgångar direkt</div>
-          </button>
+        <div style={{ display: "grid", marginBottom: "1rem" }}>
           <button onClick={() => setMode("guide")} style={{ background: "var(--sg-kort)", color: "var(--sg-t-gron-mork)", border: "2px solid var(--sg-gron-kant)", borderRadius: 16, padding: "1.5rem .9rem", cursor: "pointer", fontFamily: "var(--sg-font)", boxShadow: "0 4px 20px var(--sg-gronmork-a08)" }}>
             <div style={{ fontSize: "1.7rem", marginBottom: ".35rem" }}>📋</div>
             <div style={{ fontSize: ".95rem", fontWeight: 700, marginBottom: ".2rem" }}>Guidat läge</div>
@@ -883,18 +699,15 @@ export default function SpecialGuiden() {
           </button>
         </div>
 
-        <div style={{ background: "var(--sg-kort)", borderRadius: 12, padding: ".9rem 1rem", border: "1px solid var(--sg-gron-ljus)", marginBottom: ".8rem", textAlign: "left" }}>
+        <ElevIFara />
+
+        <div style={{ background: "var(--sg-kort)", borderRadius: 12, padding: ".9rem 1rem", border: "1px solid var(--sg-gron-ljus)", marginBottom: "1.2rem", textAlign: "left" }}>
           <p style={{ margin: "0 0 .4rem", color: "var(--sg-t-gron)", fontSize: ".78rem", fontWeight: 700 }}>🌟 Vad Specialguiden ger dig:</p>
           <ul style={{ margin: 0, paddingLeft: "1.2rem" }}>
             {["Genomgångar anpassade till Lgra22", "Tre nivåer: Tidig, Grundläggande, Utvecklad", "AKK-tips och bildstödstrategier", "NPF-anpassningskort (ADHD, autism, epilepsi m.fl.)", "Resurser från SPSM, Widgit och Dart"].map((item, i) => (
               <li key={i} style={{ fontSize: ".78rem", color: "var(--sg-text)", marginBottom: ".2rem", lineHeight: 1.5 }}>{item}</li>
             ))}
           </ul>
-        </div>
-
-        <div style={{ background: "var(--sg-kort)", borderRadius: 12, padding: ".7rem 1rem", border: "1px solid var(--sg-gron-ljus)", marginBottom: "1.2rem" }}>
-          <p style={{ margin: 0, color: "var(--sg-t-gron)", fontSize: ".78rem", fontWeight: 700 }}>💬 Prova i chattläget:</p>
-          <p style={{ margin: ".2rem 0 0", color: "var(--sg-text-dampad)", fontSize: ".75rem" }}>"Hygien tre nivåer" · "AKK kommunikationsträning" · "Räkna pengar vardagsaktivitet"</p>
         </div>
 
         <p style={{ color: "var(--sg-text-dampad)", fontSize: ".7rem" }}>av MD · Anpassad grundskola · Lgra22</p>
