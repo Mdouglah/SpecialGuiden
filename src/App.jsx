@@ -408,6 +408,9 @@ const SPARAD_ARSKURS = "specialguiden-arskurs";
 function lasArskurs() { try { const v = localStorage.getItem(SPARAD_ARSKURS); return STADIER.some(s => s.id === v) ? v : null; } catch { return null; } }
 
 // ─── GUIDAT LÄGE ──────────────────────────────────────────────────────────────
+// Moment som inte visas i de här årskurserna
+const DOLDA = { "Relationer och samtycke": "LM", "Kroppen förändras i puberteten": "L" };
+
 function GuidatLage({ onBack, start, arskurs, onArskurs }) {
   const [amnesgrupp, setAmnesgrupp] = useState(start ? Object.keys(AMNEN).find(g => AMNEN[g][start.split("/")[0]]) : null);
   const [amne, setAmne] = useState(start ? start.split("/")[0] : null);
@@ -536,7 +539,7 @@ function GuidatLage({ onBack, start, arskurs, onArskurs }) {
               <h2 style={{ color: "var(--sg-text)", fontSize: "1rem", marginTop: "1rem" }}>Välj moment</h2>
               {!anvandEget && <>
                 <div style={{ display: "grid", gap: ".35rem", maxHeight: 240, overflowY: "auto", paddingRight: 4, marginBottom: ".7rem" }}>
-                  {kapitel_lista.filter(c => { const s = LEKTIONER[`${amne}/${c}`]?.stadium; return !s || s === arskurs; }).map(c => <button key={c} className={`cbtn${kapitel === c && !anvandEget ? " on" : ""}`} onClick={() => { setKapitel(c); setEgetKapitel(""); }}>📖 {c}{harLektion(`${amne}/${c}`) && <span className="fl-marke">Färdig lektion</span>}</button>)}
+                  {kapitel_lista.filter(c => { const s = LEKTIONER[`${amne}/${c}`]?.stadium; return (!s || s === arskurs) && !(DOLDA[c] || "").includes(arskurs || "-"); }).map(c => <button key={c} className={`cbtn${kapitel === c && !anvandEget ? " on" : ""}`} onClick={() => { setKapitel(c); setEgetKapitel(""); }}>📖 {c}{harLektion(`${amne}/${c}`) && <span className="fl-marke">Färdig lektion</span>}</button>)}
                 </div>
                 <button onClick={() => { setAnvandEget(true); setKapitel(null); }} style={{ background: "none", border: "2px dashed var(--sg-gron-kant)", borderRadius: 10, padding: ".6rem 1rem", cursor: "pointer", fontFamily: "var(--sg-font)", fontSize: ".85rem", color: "var(--sg-text-dampad)", width: "100%", textAlign: "center" }}>✏️ Skriv in eget moment</button>
               </>}
