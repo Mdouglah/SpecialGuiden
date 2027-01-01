@@ -7,6 +7,7 @@ import { ELEVBLAD } from "./elevblad.js";
 import { ELEVBLAD_SVENSKA } from "./elevblad-svenska.js";
 import { ELEVBLAD_MATEMATIK } from "./elevblad-matematik.js";
 import { ELEVBLAD_NO } from "./elevblad-no.js";
+import { ELEVBLAD_SO } from "./elevblad-so.js";
 import { ELEVBLAD_YNGRE } from "./elevblad-yngre.js";
 import "./Elevblad.css";
 
@@ -79,7 +80,7 @@ function Observation({ l, nivaer }) {
 const SPAR = ["T", "G", "U"];
 
 // ─── TEXT ATT KOPIERA ─────────────────────────────────────────────────────────
-const HOGSTADIET = { ...ELEVBLAD, ...ELEVBLAD_SVENSKA, ...ELEVBLAD_MATEMATIK, ...ELEVBLAD_NO };
+const HOGSTADIET = { ...ELEVBLAD, ...ELEVBLAD_SVENSKA, ...ELEVBLAD_MATEMATIK, ...ELEVBLAD_NO, ...ELEVBLAD_SO };
 
 function somText(l, amne, nivaer, behov, elev, spar, namn, anpassning) {
   const rad = (t) => t.map(x => `- ${x}`).join("\n");
