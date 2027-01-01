@@ -611,7 +611,7 @@ export default function SpecialGuiden() {
           <div className="n-motif n-motif--quarter" aria-hidden="true"></div>
         </div>
         <p style={{ color: "var(--sg-t-gron)", fontSize: ".8rem", background: "var(--sg-gron-yta)", border: "1px solid var(--sg-gron-ljus)", borderRadius: 20, padding: "4px 14px", display: "inline-block", marginBottom: "2rem", fontWeight: 600 }}>
-          Elever med IF · Högstadiet · AKK & bildstöd
+          För dig som undervisar i anpassad grundskola
         </p>
 
         <div style={{ display: "grid", marginBottom: "1rem" }}>
