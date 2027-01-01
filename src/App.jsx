@@ -4,6 +4,7 @@ import { HjalpRad, HjalpRuta } from "./Hjalpruta.jsx";
 import { BEHOV } from "./behov.js";
 import { LEKTIONER } from "./lektioner.js";
 import { STADIER, forArskurs, passar } from "./arskurser.js";
+import { minuter, rubrik } from "./lag/index.js";
 import Bild from "./Bilder.jsx";
 import FardigLektion, { BehovVal } from "./FardigLektion.jsx";
 
@@ -669,7 +670,7 @@ export default function SpecialGuiden() {
                 {lista.map(m => { const nyckel = `${omr}/${m}`, l = LEKTIONER[nyckel]; return (
                   <button key={nyckel} onClick={() => { setStart(nyckel); setMode("guide"); window.scrollTo(0, 0); }}>
                     <span className="fl-start-bild"><Bild id={l.bild} storlek={36} /></span>
-                    <span><strong>{l.rubrik}</strong><small>{l.minuter} min</small></span>
+                    <span><strong>{rubrik(l, arskurs)}</strong><small>{minuter(l, arskurs)} min</small></span>
                   </button>
                 ); })}
               </details>
