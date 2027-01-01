@@ -32,6 +32,7 @@ function Blad({ b }) {
   );
   if (b.typ === "mall") return <div className="fl-mall">{b.rader.map(t => <div key={t}><strong>{/[?!]$/.test(t) ? t : `${t}:`}</strong><span /></div>)}</div>;
   if (b.typ === "vecka") return <div className="fl-vecka">{DAGAR.map(([id, namn, farg]) => <div key={id}><strong style={{ background: farg, color: ["ons", "fre", "lor"].includes(id) ? "#16332c" : "#fff" }}>{namn}</strong><span /></div>)}</div>;
+  if (b.typ === "lat" && b.antal === 1) return <><p>{b.info}</p><svg className="fl-linjer" viewBox="0 0 180 200" fill="none" stroke="#16332c" strokeWidth="1"><rect x="1" y="1" width="178" height="198" rx="4" /></svg></>;
   if (b.typ === "lat") return <><p>{b.info || `Lägg eller rita ett kort i varje ruta. Spela från 1 till ${b.antal}.`}</p><div className={`fl-lat fl-lat-${[3, 6].includes(b.antal) ? "sex" : b.antal <= 4 ? "stor" : "liten"}`}>{Array.from({ length: b.antal }, (_, i) => <div key={i}>{i + 1}</div>)}</div></>;
   if (b.typ === "linjer") return <svg className="fl-linjer" viewBox="0 0 180 200" fill="none" stroke="#16332c" strokeWidth="2.500" strokeLinecap="round">{[
     "M15 20h150", "M15 50h150", "M15 92l25-20 25 20 25-20 25 20 25-20 25 20", "M15 130c12-28 25-28 37 0s25 28 38 0 25-28 37 0 25 28 38 0", "M45 155a18 18 0 1 0 .1 0M110 155h40v36h-40z"].map(d => <path key={d} d={d} />)}</svg>;

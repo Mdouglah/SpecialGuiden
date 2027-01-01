@@ -291,6 +291,22 @@ const B = {
   tempel: <>{Q(6, 46, 52, 12, 1, "#e9b872")}{P("M14 46l5-12h26l5 12z", "#e08a3c")}{P("M21 34l5-12h12l5 12z", "#e9b872")}{P("M27 22l5-14 5 14z", "#e08a3c")}{P("M27 58V50h10v8z", BRUN)}</>,
   wifi: <><path d="M5 24c16-15 38-15 54 0M14 34c11-10 25-10 36 0M23 44c6-5 12-5 18 0" strokeWidth="5" />{C(32, 53, 4, M)}</>,
   robot: <>{Q(13, 18, 38, 26, 5, GRA)}{C(24, 30, 4, BLA)}{C(40, 30, 4, BLA)}<path d="M26 38h12M32 18V8M13 30H7M51 30h6" strokeWidth="3" />{C(32, 7, 3, ROD)}{Q(19, 46, 26, 13, 3, GUL)}</>,
+  // ── Praktiska och estetiska ämnen
+  nal: <><path d="M10 54L50 14" strokeWidth="5" stroke="#8fa39b" /><ellipse cx="50" cy="14" rx="8" ry="4.500" transform="rotate(-45 50 14)" fill="#fff" /><path d="M51 13c12 6 4 20-6 22s-16 10-4 22" stroke={ROD} strokeWidth="3.400" /></>,
+  tyg: <>{P("M8 12h40l8 8v34H8z", LILA)}<path d="M48 12v8h8M8 26h48M8 40h48M22 12v42M38 12v42" strokeWidth="1.800" /></>,
+  knapp_kl: <>{C(32, 32, 24, BLA)}{C(32, 32, 17, "#fff")}{C(26, 26, 3, M)}{C(38, 26, 3, M)}{C(26, 38, 3, M)}{C(38, 38, 3, M)}</>,
+  nyckelring: <><circle cx="22" cy="18" r="13" strokeWidth="4" stroke="#8fa39b" /><path d="M31 27l5 5" strokeWidth="4" />{P("M33 31l18-4 9 18-18 15-13-12z", ROD)}{C(39, 37, 2.500, "#fff")}</>,
+  sag: <>{P("M4 40L44 18l5 11L9 50z", "#dfe4de")}<path d="M9 50l3-7 4 4 3-7 4 4 3-7 4 4 3-7 4 4 3-7 4 3" strokeWidth="1.800" />{P("M42 14l13-6c6 0 7 20-1 25l-6-2z", BRUN)}{C(51, 20, 3.500, "#fff")}</>,
+  hammare: <><path d="M14 58L38 26" strokeWidth="8" stroke="#8a5a36" />{P("M24 14l20-8 14 12-6 8-8-5-5 9-14-9z", GRA)}</>,
+  sandpapper: <>{Q(6, 34, 52, 20, 2, "#e0b070")}{Q(14, 16, 36, 18, 3, BRUN)}{prick(14, 42, 1.400)}{prick(24, 47, 1.400)}{prick(33, 41, 1.400)}{prick(42, 47, 1.400)}{prick(51, 42, 1.400)}{pil("M4 9h15M45 9h15M53 4l7 5-7 5M11 4L4 9l7 5")}</>,
+  glasogon: <>{P("M6 22h52v13c0 10-20 12-24 2h-4C26 47 6 45 6 35z", "#cfe7f5")}<path d="M6 26L2 20M58 26l4-6M16 28l6-3M42 28l6-3" strokeWidth="3" /></>,
+  megafon: <>{P("M8 26h12L46 10v44L20 38H8z", ROD)}{P("M14 38h10l4 16h-9z", GRA)}<path d="M52 24l8-4M53 32h9M52 40l8 4" strokeWidth="3" /></>,
+  mikrofon: <>{Q(22, 4, 20, 33, 10, GRA)}<path d="M22 15h20M22 23h20M13 28c0 24 38 24 38 0M32 46v11M21 58h22" strokeWidth="3" /></>,
+  dusch: <>{P("M14 26c0-20 36-20 36 0z", GRA)}<path d="M32 11V3M20 34l-2 7M32 34v7M44 34l2 7M17 47l-2 8M32 47v9M47 47l2 8" stroke="#2f6fb0" strokeWidth="3.400" /></>,
+  deo: <>{Q(19, 26, 26, 34, 5, BLA)}{Q(22, 16, 20, 10, 2, "#fff")}{P("M22 16c0-14 20-14 20 0z", "#fff")}<path d="M25 40h14M25 47h9" strokeWidth="2.800" /></>,
+  kylskap: <>{Q(14, 4, 36, 56, 4, "#fff")}<path d="M14 24h36M20 12v7M20 30v11" strokeWidth="3" />{text("4°", 36, 48, 15)}</>,
+  spargris: <>{P("M10 34c0-14 12-20 24-20s22 8 22 20c0 7-4 11-7 13v9h-9v-5H27v5h-9v-9c-3-2-5-4-6-6H5v-9z", "#f2a7c3")}{P("M20 17l-4-9 12 5z", "#f2a7c3")}{prick(20, 30)}<path d="M31 21h12" strokeWidth="4" />{C(37, 8, 6, GUL)}</>,
+  mal_ram: <>{P("M6 52V14h52v38", "#fff")}<path d="M6 52V14h52v38" strokeWidth="4.500" /><path d="M6 27h52M6 40h52M19 14v38M32 14v38M45 14v38" strokeWidth="1.300" />{C(32, 48, 9, ROD)}</>,
 };
 
 // Bilder som ritas av ett värde: "n:7" prickar i tio rutor, "t:abc" text, "k:3.5" klocka (halv fyra), "m:5" mynt, "s:100" sedel

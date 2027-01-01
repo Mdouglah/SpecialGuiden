@@ -18,11 +18,12 @@ import sva from "./lektioner/sva.js";
 import no from "./lektioner/no.js";
 import so from "./lektioner/so.js";
 import teknik from "./lektioner/teknik.js";
+import praktiska from "./lektioner/praktiska.js";
 import delade from "./lektioner/delade.js";
 
 const TIDIG = "Tidig utvecklingsnivå", GRUND = "Grundläggande", UTV = "Utvecklad";
 
-export const LEKTIONER = {
+const EGNA = {
   // ══════════════════════════════════════════════════════════════════════════
   "Vardagsaktiviteter/Handla i butik": {
     id: "handla-i-butik", version: "1.0", datum: "2027-01-01",
@@ -251,5 +252,7 @@ export const LEKTIONER = {
   },
   ...vardag, ...kommunikation, ...motorik, ...verklighet, ...estetisk,
   ...svenska, ...sva, ...matematik, ...engelska,
-  ...no, ...so, ...teknik, ...delade,
+  ...no, ...so, ...teknik, ...praktiska,
 };
+
+export const LEKTIONER = { ...EGNA, ...delade(EGNA) };

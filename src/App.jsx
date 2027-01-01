@@ -71,7 +71,7 @@ const AMNEN = {
 };
 
 // ─── KONSTANTER ───────────────────────────────────────────────────────────────
-const OMRADESBILD = { "Svenska": "bok", "Svenska som andraspråk": "ord", "Matematik": "t:123", "Engelska": "t:ABC", "NO": "planta", "SO": "familj", "Biologi": "hjarta", "Fysik": "lampa", "Kemi": "bubblor", "Teknik": "kugghjul", "Historia": "tidslinje", "Geografi": "jordglob", "Religionskunskap": "ljus", "Samhällskunskap": "rosta", "Kommunikation": "prata", "Motorik": "boll", "Vardagsaktiviteter": "hus", "Verklighetsuppfattning": "klocka", "Estetisk verksamhet": "pensel" };
+const OMRADESBILD = { "Svenska": "bok", "Svenska som andraspråk": "ord", "Matematik": "t:123", "Engelska": "t:ABC", "NO": "planta", "SO": "familj", "Biologi": "hjarta", "Fysik": "lampa", "Kemi": "bubblor", "Teknik": "kugghjul", "Historia": "tidslinje", "Geografi": "jordglob", "Religionskunskap": "ljus", "Samhällskunskap": "rosta", "Bild": "foto", "Musik": "musik", "Idrott och hälsa": "springa", "Slöjd": "sag", "Hem- och konsumentkunskap": "kylskap", "Kommunikation": "prata", "Motorik": "boll", "Vardagsaktiviteter": "hus", "Verklighetsuppfattning": "klocka", "Estetisk verksamhet": "pensel" };
 const OMRADEN = "Ämnesområden (Lgra22)";
 const NIVA_LABELS = ["Tidig utvecklingsnivå", "Grundläggande", "Utvecklad"];
 const NIVA_FARG = ["#6f5f8f", "#a4533c", "#2f6b5a"]; // Norvays lila, terrakotta och gröna (kontrast minst 4,5:1)
