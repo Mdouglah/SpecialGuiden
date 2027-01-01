@@ -6,6 +6,12 @@
 // niva-nycklarna är Tidig utvecklingsnivå, Grundläggande och Utvecklad, som i App.jsx.
 // kort: [bild i Bilder.jsx, ord]. schema: samma, i ordning.
 
+import vardag from "./lektioner/vardag.js";
+import kommunikation from "./lektioner/kommunikation.js";
+import motorik from "./lektioner/motorik.js";
+import verklighet from "./lektioner/verklighet.js";
+import estetisk from "./lektioner/estetisk.js";
+
 const TIDIG = "Tidig utvecklingsnivå", GRUND = "Grundläggande", UTV = "Utvecklad";
 
 export const LEKTIONER = {
@@ -235,4 +241,5 @@ export const LEKTIONER = {
     omda: [["Det blir för högt", "Visa Tyst och vänta. Börja om med bara ett instrument och bygg på."], ["Eleven håller för öronen", "Sluta direkt. Erbjud hörselskydd, en plats längre bort eller rollen som dirigent."], ["Eleven stoppar instrumentet i munnen", "Byt till ett instrument som är stort och helt. Ha något annat att tugga på om eleven behöver det."], ["Alla vill ha samma instrument", "Lägg instrumenten i mitten och byt ett steg åt höger efter varje omgång."]],
     vidare: ["Använd Spela och Tyst som signal i andra lektioner, till exempel när ni ska samlas.", "Låt eleven visa sin låt för hemmet genom att ta med korten.", "Nästa steg: följa en enkel takt, spela till en låt som eleven valt eller göra musik digitalt."],
   },
+  ...vardag, ...kommunikation, ...motorik, ...verklighet, ...estetisk,
 };

@@ -60,13 +60,14 @@ const AMNEN = {
   "Ämnesområden (Lgra22)": {
     "Kommunikation": { "AKK och samtal": ["Använda bildstöd i kommunikation","TAKK – tecken som stöd","Digitala kommunikationshjälpmedel","Initiera och avsluta samtal","Turtagning i samtal"], "Läsa och skriva": ["Ordbilder","Läsa med bildstöd","Skriva med stöd","Digitalt kommunicera","Böcker och berättelser"] },
     "Motorik": { "Grovmotorik": ["Gå, springa, hoppa med stöd","Balans och kroppskännedom","Kasta och fånga","Rörelse till musik","Utomhusaktiviteter"], "Finmotorik": ["Klippa med sax","Forma med lera","Pärla och tråda","Använda bestick","Skriva och rita med stöd"] },
-    "Vardagsaktiviteter": { "Personlig omsorg": ["På- och avklädning","Hygien – tvätta händer och tänder","Toalettbesök självständigt","Äta och dricka","Kamning och grooming"], "Hem och hushåll": ["Duka och plocka undan","Enkel matlagning","Källsortering","Handla i butik","Använda hushållsmaskiner"] },
+    "Vardagsaktiviteter": { "Personlig omsorg": ["På- och avklädning","Hygien – tvätta händer och tänder","Toalettbesök självständigt","Äta och dricka","Sköta håret och utseendet"], "Hem och hushåll": ["Duka och plocka undan","Enkel matlagning","Källsortering","Handla i butik","Använda hushållsmaskiner"] },
     "Verklighetsuppfattning": { "Tid och rum": ["Dygnet – dag och natt","Veckans dagar","Månader och årstider","Orientera sig i skolan","Karta och rum"], "Omvärlden": ["Mitt hem och min skola","Natur och årstider","Högtider och traditioner","Enkla samhällsfunktioner"] },
     "Estetisk verksamhet": { "Bild och form": ["Rita och måla fritt","Skulptera med lera","Collage","Digitalt skapande","Bild och känsla"], "Musik och rörelse": ["Sjunga och rytm","Dans och rörelselek","Spela enkla instrument","Lyssna och uppleva","Musik och välmående"] },
   },
 };
 
 // ─── KONSTANTER ───────────────────────────────────────────────────────────────
+const OMRADESBILD = { "Kommunikation": "prata", "Motorik": "boll", "Vardagsaktiviteter": "hus", "Verklighetsuppfattning": "klocka", "Estetisk verksamhet": "pensel" };
 const OMRADEN = "Ämnesområden (Lgra22)";
 const NIVA_LABELS = ["Tidig utvecklingsnivå", "Grundläggande", "Utvecklad"];
 const NIVA_FARG = ["#6f5f8f", "#a4533c", "#2f6b5a"]; // Norvays lila, terrakotta och gröna (kontrast minst 4,5:1)
@@ -619,12 +620,20 @@ export default function SpecialGuiden() {
 
         <section className="fl-start" aria-labelledby="fl-start-rubrik">
           <h2 id="fl-start-rubrik">Färdiga lektioner</h2>
-          {Object.entries(LEKTIONER).map(([nyckel, l]) => (
-            <button key={nyckel} onClick={() => { setStart(nyckel); setMode("guide"); window.scrollTo(0, 0); }}>
-              <span className="fl-start-bild"><Bild id={l.bild} storlek={44} /></span>
-              <span><strong>{l.rubrik}</strong><small>{nyckel.split("/")[0]} · {l.minuter} min</small></span>
-            </button>
-          ))}
+          {Object.keys(AMNEN[OMRADEN]).map(omr => {
+            const lista = Object.values(AMNEN[OMRADEN][omr]).flat().filter(m => LEKTIONER[`${omr}/${m}`]);
+            return (
+              <details key={omr} name="fl-omraden">
+                <summary><span className="fl-start-bild"><Bild id={OMRADESBILD[omr]} storlek={44} /></span><span><strong>{omr}</strong><small>{lista.length} lektioner</small></span></summary>
+                {lista.map(m => { const nyckel = `${omr}/${m}`, l = LEKTIONER[nyckel]; return (
+                  <button key={nyckel} onClick={() => { setStart(nyckel); setMode("guide"); window.scrollTo(0, 0); }}>
+                    <span className="fl-start-bild"><Bild id={l.bild} storlek={36} /></span>
+                    <span><strong>{l.rubrik}</strong><small>{l.minuter} min</small></span>
+                  </button>
+                ); })}
+              </details>
+            );
+          })}
         </section>
 
         <ElevIFara />
@@ -632,7 +641,7 @@ export default function SpecialGuiden() {
         <div style={{ background: "var(--sg-kort)", borderRadius: 12, padding: ".9rem 1rem", border: "1px solid var(--sg-gron-ljus)", marginBottom: "1.2rem", textAlign: "left" }}>
           <p style={{ margin: "0 0 .4rem", color: "var(--sg-t-gron)", fontSize: ".78rem", fontWeight: 700 }}>🌟 Vad Specialguiden ger dig:</p>
           <ul style={{ margin: 0, paddingLeft: "1.2rem" }}>
-            {["Färdiga lektioner med bildkort att skriva ut", "Genomgångar anpassade till Lgra22", "Tre nivåer: Tidig, Grundläggande, Utvecklad", "AKK-tips och bildstödstrategier", "Anpassningar efter elevernas behov", "Resurser från SPSM, Widgit och Dart"].map((item, i) => (
+            {["49 färdiga lektioner i de fem ämnesområdena, med bildkort att skriva ut", "Genomgångar anpassade till Lgra22", "Tre nivåer: Tidig, Grundläggande, Utvecklad", "AKK-tips och bildstödstrategier", "Anpassningar efter elevernas behov", "Resurser från SPSM, Widgit och Dart"].map((item, i) => (
               <li key={i} style={{ fontSize: ".78rem", color: "var(--sg-text)", marginBottom: ".2rem", lineHeight: 1.5 }}>{item}</li>
             ))}
           </ul>

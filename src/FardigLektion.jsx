@@ -32,7 +32,11 @@ function Blad({ b }) {
   );
   if (b.typ === "mall") return <div className="fl-mall">{b.rader.map(t => <div key={t}><strong>{t}:</strong><span /></div>)}</div>;
   if (b.typ === "vecka") return <div className="fl-vecka">{DAGAR.map(([id, namn, farg]) => <div key={id}><strong style={{ background: farg, color: ["ons", "fre", "lor"].includes(id) ? "#16332c" : "#fff" }}>{namn}</strong><span /></div>)}</div>;
-  if (b.typ === "lat") return <><p>Lägg eller rita ett kort i varje ruta. Spela från 1 till {b.antal}.</p><div className="fl-lat">{Array.from({ length: b.antal }, (_, i) => <div key={i}>{i + 1}</div>)}</div></>;
+  if (b.typ === "lat") return <><p>{b.info || `Lägg eller rita ett kort i varje ruta. Spela från 1 till ${b.antal}.`}</p><div className={`fl-lat fl-lat-${[3, 6].includes(b.antal) ? "sex" : b.antal <= 4 ? "stor" : "liten"}`}>{Array.from({ length: b.antal }, (_, i) => <div key={i}>{i + 1}</div>)}</div></>;
+  if (b.typ === "linjer") return <svg className="fl-linjer" viewBox="0 0 180 200" fill="none" stroke="#16332c" strokeWidth="2.500" strokeLinecap="round">{[
+    "M15 20h150", "M15 50h150", "M15 92l25-20 25 20 25-20 25 20 25-20 25 20", "M15 130c12-28 25-28 37 0s25 28 38 0 25-28 37 0 25 28 38 0", "M45 155a18 18 0 1 0 .1 0M110 155h40v36h-40z"].map(d => <path key={d} d={d} />)}</svg>;
+  if (b.typ === "cirklar") return <><p>Färglägg mönstret. Trä sedan pärlorna i samma ordning.</p><svg className="fl-linjer" viewBox="0 0 180 130" fill="none" stroke="#16332c" strokeWidth="1.500">{[20, 65, 110].map(y => <g key={y}><path d={`M4 ${y}h172`} />{[0, 1, 2, 3, 4, 5, 6, 7].map(x => <circle key={x} cx={17 + x * 21} cy={y} r="9" fill="#fff" />)}</g>)}</svg></>;
+  if (b.typ === "rutnat") return <><p>Rita rummet uppifrån. Börja med dörren. Sätt ett kryss där skatten är.</p><svg className="fl-linjer" viewBox="0 0 180 200" fill="none" stroke="#16332c" strokeWidth=".500">{Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${i * 20} 0v200`} />)}{Array.from({ length: 11 }, (_, i) => <path key={`r${i}`} d={`M0 ${i * 20}h180`} />)}<rect x="1" y="1" width="178" height="198" strokeWidth="2.500" /></svg></>;
   return null;
 }
 
@@ -79,11 +83,11 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
   ];
 
   // Utskrift: bara det valda skrivs ut. Hopfällda delar öppnas först, så att inget saknas på pappret.
-  function skrivUt(vad) { document.documentElement.setAttribute("data-utskrift", vad); window.print(); }
+  function skrivUt(vad) { document.documentElement.setAttribute("data-utskrift", vad); ref.current.querySelector(`[data-blad="${vad}"]`)?.classList.add("fl-skrivs"); window.print(); }
   useEffect(() => {
     let stangda = [];
     const fore = () => { stangda = [...ref.current.querySelectorAll("details:not([open])")]; stangda.forEach(d => { d.open = true; }); };
-    const efter = () => { stangda.forEach(d => { d.open = false; }); document.documentElement.removeAttribute("data-utskrift"); };
+    const efter = () => { stangda.forEach(d => { d.open = false; }); document.documentElement.removeAttribute("data-utskrift"); ref.current?.querySelectorAll(".fl-skrivs").forEach(e => e.classList.remove("fl-skrivs")); };
     window.addEventListener("beforeprint", fore); window.addEventListener("afterprint", efter);
     return () => { window.removeEventListener("beforeprint", fore); window.removeEventListener("afterprint", efter); document.documentElement.removeAttribute("data-utskrift"); };
   }, []);

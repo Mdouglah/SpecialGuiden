@@ -65,6 +65,14 @@
 .fl-start small{font-size:.8rem;color:var(--sg-text-dampad)}
 .fl-start-bild{background:#fff;border-radius:9px;padding:.2rem;display:flex}
 
+.fl-start details{margin-bottom:.5rem}
+.fl-start summary{display:flex;align-items:center;gap:.85rem;list-style:none;background:var(--sg-kort);border:1px solid var(--sg-gron-kant);border-radius:12px;padding:.55rem .9rem .55rem .7rem;cursor:pointer}
+.fl-start summary::-webkit-details-marker{display:none}
+.fl-start summary::after{content:"▾";margin-left:auto;color:var(--sg-t-gron)}
+.fl-start details[open] summary{border-color:var(--sg-t-gron);background:var(--sg-gron-yta);margin-bottom:.45rem}
+.fl-start details[open] summary::after{transform:rotate(180deg)}
+.fl-start details button{margin-left:1rem;width:calc(100% - 1rem)}
+
 .fl-material{scroll-margin-top:1rem}
 .fl-bladrad{border-top:1px solid var(--sg-gron-ljus)}
 .fl-bladhuvud{display:flex;align-items:center;gap:.45rem;padding:.55rem 0}
@@ -102,6 +110,9 @@
 .fl-lat{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
 .fl-lat div{border:1.5px solid #16332c;border-radius:8px;aspect-ratio:1;padding:.4rem;font-weight:600}
 
+.fl-lat-stor{grid-template-columns:repeat(2,1fr)}.fl-lat-sex{grid-template-columns:repeat(3,1fr)}
+.fl-blad .fl-linjer{width:100%;height:auto}
+
 @media (max-width:480px){
   .fl-topp{align-items:flex-start;padding:1rem}.fl-topp-bild svg{width:52px;height:52px}.fl-topp h2{font-size:1.45rem}
   .fl-par{grid-template-columns:1fr;gap:.3rem}
@@ -128,10 +139,7 @@
   :root[data-utskrift]:not([data-utskrift="lektion"]) .fl-lektion{display:none}
   :root[data-utskrift]:not([data-utskrift="lektion"]) .fl-material{display:block;border:0;padding:0}
   .fl-bladrad{border:0}
-  :root[data-utskrift="kort"] [data-blad="kort"],:root[data-utskrift="schema"] [data-blad="schema"],:root[data-utskrift="obs"] [data-blad="obs"],
-  :root[data-utskrift="bildlista"] [data-blad="bildlista"],:root[data-utskrift="tomlista"] [data-blad="tomlista"],:root[data-utskrift="turkort"] [data-blad="turkort"],
-  :root[data-utskrift="fragekort"] [data-blad="fragekort"],:root[data-utskrift="spelregler"] [data-blad="spelregler"],:root[data-utskrift="minvecka"] [data-blad="minvecka"],
-  :root[data-utskrift="packlista"] [data-blad="packlista"],:root[data-utskrift="dirigentkort"] [data-blad="dirigentkort"],:root[data-utskrift="varlat"] [data-blad="varlat"]{display:block}
+  .fl-blad.fl-skrivs,.fl-blad.fl-skrivs.fl-oppen{display:block}
   .fl-blad *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .fl-bladtitel{font-size:20pt!important;margin-bottom:5mm!important}
   .fl-kort{grid-template-columns:repeat(3,1fr);gap:3mm}
@@ -141,6 +149,8 @@
   .fl-stora-4 svg{height:75mm;width:auto;margin:auto}
   .fl-textkort div{min-height:55mm;font-size:20pt;line-height:1.3;break-inside:avoid}
   .fl-lista>div{grid-template-columns:45mm 1fr 16mm}.fl-lista strong{font-size:30pt}.fl-lista i{width:13mm;height:13mm}
+  .fl-lat-stor div{aspect-ratio:auto;height:95mm}.fl-lat-sex div{aspect-ratio:auto;height:95mm}
+  .fl-linjer{max-height:225mm}
   .fl-tabell td{height:18mm}.fl-tabell th{font-size:12pt}.fl-obs-tabell td{height:13mm}.fl-obs-tabell th{font-size:9pt}
   .fl-mall strong{font-size:16pt}.fl-mall span{height:20mm}.fl-mall div{margin-bottom:6mm}
   .fl-vecka div{min-height:28mm;grid-template-columns:42mm 1fr}.fl-vecka strong{font-size:17pt}

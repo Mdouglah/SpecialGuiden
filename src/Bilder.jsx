@@ -22,6 +22,22 @@ const not = (x, y, s = 1) => <g transform={`translate(${x} ${y}) scale(${s})`}><
 const korg = <><path d="M10 30h44l-5 24H15z" fill={G} /><path d="M18 30c0-22 28-22 28 0M22 36l2 13M32 36v13M42 36l-2 13" /></>;
 const ansikte = (mun, f = GUL) => <><circle cx="32" cy="32" r="21" fill={f} /><circle cx="24.5" cy="27" r="2" fill={M} /><circle cx="39.5" cy="27" r="2" fill={M} /><path d={mun} /></>;
 
+// Korta hjälpare för enkla former
+const P = (d, f, w) => <path d={d} fill={f} strokeWidth={w} />;
+const C = (x, y, r, f) => <circle cx={x} cy={y} r={r} fill={f} />;
+const Q = (x, y, w, h, r, f) => <rect x={x} y={y} width={w} height={h} rx={r} fill={f} />;
+const prick = (x, y, r = 2) => <circle cx={x} cy={y} r={r} fill={M} />;
+const figur = (x, y, d) => <>{C(x, y, 7, HUD)}<path d={d} strokeWidth="4" /></>;
+const text = (t, x = 32, y = 41, s = 24, f = M) => <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight="700" fontFamily="'DM Sans',Arial,sans-serif" fill={f} stroke="none">{t}</text>;
+const siffra = (t, f) => <>{C(32, 32, 22, f)}{text(t, 32, 42, 30)}</>;
+const troja = P("M22 10l-16 9 6 13 7-3v26h26V29l7 3 6-13-16-9c-4 7-16 7-20 0z", BLA);
+const mobil = <>{Q(18, 5, 28, 54, 5, "#fff")}{Q(22, 11, 20, 36, 1, BLA)}{prick(32, 53)}</>;
+const droppe = (x, y, s = 1) => <path transform={`translate(${x} ${y}) scale(${s})`} d="M0-10C6-2 9 2 9 7A9 9 0 0 1-9 7C-9 2-6-2 0-10z" fill={BLA} />;
+const trad = (f) => <>{P("M28 60V36h8v24z", BRUN)}{C(32, 24, 19, f)}</>;
+const ansikteB = (f, ogon, mun) => <>{C(32, 32, 22, f)}<path d={ogon} /><path d={mun} /></>;
+const mapp = <>{P("M5 14l18-6 18 6 18-6v42l-18 6-18-6-18 6z", "#f4ecd6")}<path d="M23 8v42M41 14v42" /></>;
+const skyltpil = (d) => <>{Q(6, 10, 52, 44, 6, BLA)}<path d={d} strokeWidth="5" /></>;
+
 const B = {
   mjolk: <><path d="M20 24l5-11h14l5 11v32H20z" fill="#fff" /><path d="M20 24h24M25 13V8h14v5" /><path d="M20 35h24v12H20z" fill={BLA} /></>,
   brod: <><path d="M10 29c-6-12 8-15 22-15s28 3 22 15l-3 2v20H13V31z" fill={BRUN} /><path d="M24 21l-3 6M34 20l-3 6M44 21l-3 6" /></>,
@@ -80,6 +96,119 @@ const B = {
   triangel: <><path d="M43 50H9l21-36 17 29" strokeWidth="4" /><path d="M30 14V5" /><path d="M57 22L41 37" strokeWidth="3.600" /></>,
   klockspel: <><path d="M6 18l52 8M6 50l52-8" strokeWidth="2" />{[ROD, GUL, G, BLA, LILA].map((f, i) => <rect key={i} x={9 + i * 9.600} y={14 + i * 2} width="7.500" height={40 - i * 4} rx="2" fill={f} />)}<path d="M58 6L42 17" strokeWidth="3" /><circle cx="41" cy="18" r="3.200" fill={BRUN} /></>,
   tillsammans: <>{person(13, 23, G, .95)}{person(51, 23, BLA, .95)}{person(32, 18, GUL, 1.200)}</>,
+  // ── Kläder och hygien
+  troja, byxor: P("M17 7h30l4 50H37L32 25l-5 32H13z", BLA), strumpor: <>{P("M12 7h14v28l8 9c5 6-4 14-10 9L12 41z", LILA)}{P("M34 7h14v28l8 9c5 6-4 14-10 9L34 41z", LILA)}<path d="M12 14h14M34 14h14" /></>,
+  skor: <>{P("M8 20h14l6 12 22 7c7 2 8 12 6 12H8z", ROD)}<path d="M8 45h49M25 28l6-4M30 34l6-4" /></>,
+  jacka: <>{P("M22 9L7 18l5 27 7-2v13h26V43l7 2 5-27-15-9-10 6z", ROD)}<path d="M32 15v41M19 43V27M45 43V27M36 30h4" /></>,
+  mossa: <>{P("M12 40c0-33 40-33 40 0z", LILA)}{Q(9, 39, 46, 12, 5, GUL)}{C(32, 11, 5, GUL)}</>,
+  nej: <>{C(32, 32, 23, ROD)}<path d="M23 23l18 18M41 23L23 41" strokeWidth="5" /></>, ja: <>{C(32, 32, 23, G)}<path d="M20 33l9 9 16-19" strokeWidth="5" /></>,
+  vatten: <>{P("M8 14h24c9 0 12 6 12 14h-9c0-4-1-5-5-5H8zM17 14V6M10 6h14", GRA)}{droppe(40, 45, .9)}</>,
+  tval: <>{Q(7, 32, 42, 22, 10, LILA)}<path d="M18 43h20" />{C(44, 21, 7, "#fff")}{C(55, 11, 4, "#fff")}{C(31, 20, 4, "#fff")}</>,
+  gnugga: <>{hand(22, 34, 28)}{hand(42, 34, -28, "#c98f63")}{C(14, 14, 4, "#fff")}{C(50, 13, 5, "#fff")}{C(33, 10, 3, "#fff")}</>,
+  handduk: <><path d="M6 10h52" strokeWidth="4" />{P("M16 10h32v45H16z", BLA)}<path d="M16 41h32M16 47h32" /></>,
+  tandborste: <>{Q(5, 32, 54, 8, 4, G)}{P("M8 32V19h17v13z", "#fff")}<path d="M14 19v13M20 19v13" /></>,
+  tandkram: <>{P("M12 20l34-6v36l-34-6z", "#fff")}{P("M46 26h8v12h-8z", ROD)}<path d="M12 17v30M20 27l18-3M20 37l18 3" /></>,
+  spegel: <><ellipse cx="32" cy="24" rx="17" ry="19" fill={BLA} /><path d="M32 43v15M22 58h20M24 27l11-13M31 31l8-10" /></>,
+  toalett: <>{Q(13, 6, 20, 20, 3, "#fff")}{P("M12 29h40c0 11-7 17-16 18l2 11H20l-1-15c-5-3-7-8-7-14z", "#fff")}<path d="M12 29h40" strokeWidth="4" /></>,
+  dorr: <>{Q(15, 5, 34, 54, 2, BRUN)}{prick(42, 33, 2.6)}<path d="M8 59h48" /></>,
+  papper: <>{P("M22 13h26v28H22z", "#fff")}<ellipse cx="22" cy="27" rx="8" ry="14" fill="#fff" /><ellipse cx="22" cy="27" rx="2.500" ry="5" fill={BRUN} />{P("M48 27v30l-5-3-5 3-5-3-5 3V41", "#fff")}</>,
+  spola: <>{Q(10, 12, 44, 40, 6, GRA)}{C(25, 32, 9, G)}{C(43, 32, 5, BLA)}<path d="M25 28v8M21 32h8" /></>,
+  kam: <>{Q(6, 15, 52, 13, 4, LILA)}<path d="M11 28v20M18 28v20M25 28v20M32 28v20M39 28v20M46 28v20M53 28v20" /></>,
+  har: <>{C(32, 35, 15, HUD)}{P("M15 46C9 10 27 6 33 6c11 0 23 9 16 40-3-7-4-14-8-20-6 3-15 4-20 2-2 5-3 12-6 18z", BRUN)}{prick(27, 37)}{prick(38, 37)}</>,
+  hand: <g transform="translate(-40 -40) scale(2.200)" strokeWidth="1.400">{hand(32, 33, 0)}</g>, fot: P("M18 7c0 14 1 20-3 31-3 11 4 19 15 18 13 0 23-5 22-11-2-6-16-4-19-12-2-7-1-16-1-26z", HUD),
+  kropp: figur(32, 12, "M32 20v20M32 25L16 36M32 25l16 11M32 40L21 58M32 40l11 18"),
+  // ── Mat och hushåll
+  ata: <>{C(25, 32, 21, GUL)}{prick(18, 25)}{prick(32, 25)}<ellipse cx="25" cy="40" rx="9" ry="7" fill={ROD} /><path d="M61 30L40 39" strokeWidth="4" /><ellipse cx="36" cy="40" rx="6" ry="4" fill="#fff" transform="rotate(-22 36 40)" /></>,
+  dricka: <>{P("M17 12h30l-4 44H21z", "#fff")}{P("M18.500 28h27L43 56H21z", BLA)}</>, glas: P("M17 9h30l-4 47H21z", BLA),
+  tallrik: <>{C(32, 32, 24, "#fff")}{C(32, 32, 14, GRA)}</>, gaffel: <path d="M22 6v14c0 12 20 12 20 0V6M32 6v52M32 29v29" strokeWidth="4" />, kniv: <>{P("M28 6c12 4 13 20 11 30H28z", "#fff")}{Q(28, 36, 9, 23, 4, BRUN)}</>,
+  sked: <><ellipse cx="32" cy="17" rx="10" ry="13" fill="#fff" /><path d="M32 30v28" strokeWidth="5" /></>,
+  skal: P("M6 28h52c0 15-10 25-26 25S6 43 6 28z", LILA),
+  diska: <>{P("M6 30h52l-5 26H11z", BLA)}{C(23, 24, 11, "#fff")}{C(42, 20, 5, "#fff")}{C(50, 27, 4, "#fff")}{C(36, 30, 4, "#fff")}<path d="M6 36h52" /></>,
+  torka: <>{P("M10 24l34-8 8 21-35 10z", GUL)}<path d="M8 56h48M18 29l24-6M21 36l24-7" /></>,
+  recept: <>{Q(11, 6, 42, 52, 4, "#fff")}<path d="M18 39h28M18 46h28M18 53h17" />{P("M20 24h24v4c0 8-24 8-24 0zM44 24h6", ROD)}<path d="M26 18c0-4 3-3 3-7M34 18c0-4 3-3 3-7" /></>,
+  skara: <>{Q(5, 42, 54, 12, 4, BRUN)}{C(19, 32, 10, ROD)}{P("M38 8h9v30c-7 0-9-5-9-10z", "#fff")}<path d="M42.500 8V2" strokeWidth="5" /></>,
+  blanda: <>{P("M7 30h50c0 16-9 26-25 26S7 46 7 30z", G)}<path d="M33 38L50 6" strokeWidth="5" />{pil("M16 20c5-9 15-10 21-5M37 7v9h-9")}</>,
+  halla: <>{P("M8 10h27l-3 26H12zM35 15c9 0 8 14-2 14", BLA)}{P("M37 40h20l-3 18H40z", "#fff")}<path d="M35 12c9 4 12 12 12 24" strokeWidth="4" /></>,
+  varmt: <>{P("M10 34h38v8c0 10-7 14-19 14s-19-4-19-14zM48 37c11-2 10 12-2 11", ROD)}<path d="M20 27c-5-7 5-9 0-17M30 27c-5-7 5-9 0-17M40 27c-5-7 5-9 0-17" /></>,
+  fyll: <>{Q(8, 20, 48, 38, 5, "#fff")}{C(32, 40, 13, BLA)}{pil("M32 2v22M25 18l7 8 7-8")}</>,
+  medel: <>{P("M17 19h30v38H17z", LILA)}{P("M24 8h16v11H24z", GUL)}{Q(22, 28, 20, 18, 2, "#fff")}{droppe(32, 38, .6)}</>,
+  tvattmaskin: <>{Q(9, 5, 46, 54, 4, "#fff")}{C(32, 37, 15, GRA)}{C(32, 37, 10, BLA)}<path d="M9 17h46" />{prick(17, 11)}<path d="M38 11h10" /></>,
+  dammsugare: <>{Q(5, 38, 30, 16, 8, ROD)}{C(13, 55, 4, GRA)}{C(28, 55, 4, GRA)}<path d="M33 42c8-4 2-30 12-30 7 0 8 20 9 40M46 56h15" strokeWidth="4" /></>,
+  knapp: <>{C(32, 32, 24, GRA)}{C(32, 32, 16, G)}<path d="M32 24v16M24 32h16" strokeWidth="4" /></>, av: <>{C(32, 32, 23, ROD)}<path d="M32 17v14M24 22c-11 8-6 24 8 24s19-16 8-24" strokeWidth="4" /></>,
+  hang: <><path d="M3 11c20 6 38 6 58 0" />{P("M14 14h16v32H14z", BLA)}{P("M35 15h16v23H35z", GUL)}<path d="M18 9v9M26 10v9M39 11v9M47 10v9" strokeWidth="3.500" /></>,
+  // ── Källsortering
+  papperatervinn: <>{Q(13, 7, 36, 48, 2, "#fff")}{Q(18, 13, 26, 12, 1, GRA)}<path d="M18 32h26M18 39h26M18 46h17" /></>, plast: <>{P("M24 15h16v8c8 5 8 9 8 14v20H16V37c0-5 0-9 8-14z", LILA)}{Q(25, 6, 14, 9, 2, GUL)}<path d="M16 38h32M16 47h32" /></>,
+  glasflaska: P("M27 5h10v16c9 5 11 10 11 17v20H16V38c0-7 2-12 11-17z", G), metall: <>{P("M14 14v36c0 9 36 9 36 0V14", GRA)}<ellipse cx="32" cy="14" rx="18" ry="6" fill="#fff" /><path d="M14 27c0 7 36 7 36 0M14 38c0 7 36 7 36 0" /></>,
+  pant: <>{P("M15 15h7v9c5 3 5 6 5 10v23H10V34c0-4 0-7 5-10z", BLA)}{Q(15, 7, 7, 8, 1, ROD)}{C(46, 40, 12, GUL)}{text("kr", 46, 45, 13)}</>,
+  slang: <>{P("M14 24h36l-4 35H18z", GRA)}<path d="M10 24h44M25 31l1 21M39 31l-1 21" />{pil("M32 2v14M26 11l6 6 6-6")}</>,
+  atervinn: <g strokeWidth="5">{<path d="M21 21l11-15 11 15M46 27l11 19-17 3M31 50H11l9-17" />}<path d="M43 11v10H33M36 42l4 7-5 7M11 36l9-3 5 8" strokeWidth="4" /></g>,
+  // ── Kommunikation
+  vill: <>{person(25, 28, GUL, 1.100)}<path d="M37 46l10-9" strokeWidth="4" />{P("M49 15c-4-6-12-1-8 5l8 8 8-8c4-6-4-11-8-5z", ROD)}</>,
+  bildkort: <>{Q(8, 8, 36, 44, 4, "#fff")}{C(26, 25, 8, GUL)}<path d="M15 43h22" /><path d="M54 59c-9-2-13-10-15-15-1-4 4-5 6-2l5 7V27c0-4 6-4 6 0v14" fill={HUD} /></>,
+  tecken: <>{hand(20, 36, -14)}{hand(45, 27, 16)}<path d="M8 17c0-5 3-8 7-9M58 45c0 5-3 8-7 9" /></>,
+  platta: <>{Q(5, 11, 54, 42, 5, "#fff")}{Q(11, 17, 13, 13, 2, GUL)}{Q(27, 17, 13, 13, 2, BLA)}{Q(11, 33, 13, 13, 2, G)}{Q(27, 33, 13, 13, 2, LILA)}{prick(51, 32)}</>,
+  hejda: <>{hand(32, 30, 14)}<path d="M8 21c-3 8-2 15 2 21M56 18c3 8 2 15-2 21M15 54c10 6 24 6 34 0" /></>, prata: <>{P("M7 9h50v32H31L18 54V41H7z", G)}{prick(21, 25, 2.800)}{prick(32, 25, 2.800)}{prick(43, 25, 2.800)}</>,
+  ut: <>{Q(8, 6, 28, 52, 2, GUL)}{figur(33, 20, "M33 28v13M33 31l10 7M33 41l-7 14M33 41l8 14")}{pil("M44 21h15M53 15l6 6-6 6")}</>,
+  bok: <>{P("M32 15C24 8 13 9 6 11v41c8-2 18-2 26 4 8-6 18-6 26-4V11c-7-2-18-3-26 4z", "#fff")}<path d="M32 15v41M13 21c5-1 9 0 13 2M13 30c5-1 9 0 13 2M38 23c4-2 8-3 13-2M38 32c4-2 8-3 13-2" /></>,
+  ord: <>{Q(4, 17, 56, 30, 5, "#fff")}{text("Abc", 32, 41, 25)}</>, person: person(32, 15, G, 1.450),
+  plats: <>{P("M32 59C20 42 13 33 13 23a19 19 0 0 1 38 0c0 10-7 19-19 36z", ROD)}{C(32, 23, 8, "#fff")}</>,
+  penna: <>{P("M9 55l4-15L44 9l11 11-31 31z", GUL)}<path d="M13 40l11 11M38 15l11 11" /></>, tangent: <>{Q(4, 16, 56, 33, 5, GRA)}<path d="M12 25h3M21 25h3M30 25h3M39 25h3M48 25h3M12 33h3M21 33h3M30 33h3M39 33h3M48 33h3M20 42h24" strokeWidth="4" /></>,
+  skicka: P("M5 30L59 7 44 56 30 38zM30 38L59 7", BLA), mobil, privat: <>{Q(13, 28, 38, 29, 5, GUL)}<path d="M21 28V18c0-15 22-15 22 0v10" />{prick(32, 40, 3.500)}<path d="M32 41v8" strokeWidth="4" /></>,
+  foto: <>{P("M6 18h13l5-8h16l5 8h13v36H6z", LILA)}{C(32, 35, 12, "#fff")}{C(32, 35, 6, BLA)}</>, film: <>{Q(6, 23, 52, 33, 4, GRA)}{P("M6 22L54 8l3 9L9 31z", "#fff")}<path d="M18 19l5 8M32 15l5 8M45 11l5 8" />{P("M27 33l14 8-14 8z", G)}</>,
+  ett: siffra("1", GUL), tva: siffra("2", G), tre: siffra("3", LILA),
+  glad: ansikteB(GUL, "M24 26v3M40 26v3", "M20 37c5 12 19 12 24 0z"), ledsen: ansikteB(BLA, "M24 27v3M40 27v3M19 22l7-3M45 22l-7-3", "M23 45c4-8 14-8 18 0"),
+  arg: ansikteB(ROD, "M24 29v3M40 29v3M18 20l11 6M46 20l-11 6", "M23 44h18"), radd: <>{C(32, 32, 22, LILA)}{C(24, 27, 4.500, "#fff")}{C(40, 27, 4.500, "#fff")}{prick(24, 27, 1.500)}{prick(40, 27, 1.500)}<ellipse cx="32" cy="43" rx="6" ry="5" fill="#fff" /></>,
+  lugn: ansikteB(G, "M20 27c2 4 7 4 9 0M35 27c2 4 7 4 9 0", "M24 39c4 5 12 5 16 0"), trott: <>{ansikteB(LILA, "M20 29h9M35 29h9", "M27 43c3-3 7-3 10 0")}{text("z", 51, 15, 17)}{text("z", 58, 8, 12)}</>,
+  energi: P("M36 4L12 36h16l-4 24 27-34H34z", GUL), horlur: <><path d="M10 38V31c0-31 44-31 44 0v7" strokeWidth="4" />{Q(5, 35, 13, 20, 5, ROD)}{Q(46, 35, 13, 20, 5, ROD)}</>,
+  // ── Rörelse
+  ga: figur(33, 11, "M33 19v19M33 24l-11 9M33 24l11 8M33 38l-11 19M33 38l10 19"), springa: <>{figur(40, 11, "M38 19L30 37M36 23l13 7M36 23l-15 1M30 37l14 6-2 14M30 37L18 46 6 42")}<path d="M4 20h9M2 29h10" /></>,
+  hoppa: <>{figur(32, 11, "M32 19v17M32 23L18 11M32 23l14-12M32 36l-11 6 3 9M32 36l11 6-3 9")}<path d="M16 59h32" /><path d="M10 48v7M54 48v7" /></>,
+  snabbt: <>{P("M6 15l25 17L6 49zM31 15l26 17-26 17z", ROD)}</>, sakta: <>{P("M10 50c-4-22 8-36 23-34 15 2 17 21 8 31z", BRUN)}<path d="M34 39c-7 0-10-5-8-11s12-5 12 2" />{P("M6 54c0-4 3-5 8-5h27c7 0 9-5 9-16h6c3 12-1 21-12 21z", HUD)}<path d="M51 33l-3-8M55 33l4-7" /></>,
+  sitta: <><path d="M14 20v38M14 40h24v18" strokeWidth="4" />{figur(26, 11, "M25 19v18h16v19M25 25l12 6")}</>, sova: <>{Q(5, 34, 54, 16, 3, BLA)}<path d="M5 22v34M59 42v14" strokeWidth="4" />{C(17, 29, 7, HUD)}{text("z", 36, 24, 18)}{text("z", 48, 14, 14)}</>,
+  balans: <>{figur(32, 11, "M32 19v20M32 25H11M32 25h21M32 39v14M32 39l13 7")}<path d="M10 56h44" strokeWidth="5" /></>, dansa: <>{figur(29, 12, "M29 20l3 18M30 25L15 15M30 25l16-9M32 38L20 56M32 38l12 7-2 12")}{not(50, 27, .6)}</>,
+  klappa: <>{hand(22, 36, 24)}{hand(42, 36, -24, "#c98f63")}<path d="M32 14V4M20 15l-5-8M44 15l5-8" /></>, stampa: <>{P("M22 5h17v25c0 5 17 5 17 15H22z", ROD)}<path d="M16 53h46M10 41l-6-5M10 48H2M12 56l-7 5" /></>,
+  tryck: <>{P("M28 41V14c0-5 8-5 8 0v16c7 0 15 1 15 8 0 9-4 13-5 20H28L17 42c-3-5 3-8 6-5z", HUD)}<path d="M20 9l-5-4M32 4V1M44 9l5-4" /></>,
+  nypa: <>{P("M6 20c12-6 22-3 30 9l-5 5C24 26 16 27 6 31zM6 46c10 7 22 5 30-7l-5-5c-7 7-15 6-25 2z", HUD)}{C(44, 34, 7, GUL)}</>,
+  mjuk: <>{P("M15 45C2 44 4 28 15 29c0-15 20-17 24-4 14-5 22 19 7 20z", "#fff")}</>, hard: <>{P("M8 46l8-24 19-10 20 15 2 21-25 8z", GRA)}<path d="M16 22l17 10 2-20M33 32l-1 24M33 32l22-5" /></>,
+  // ── Ute
+  ute: <>{C(47, 15, 7, GUL)}{P("M2 56c12-22 26-22 34-6 7-9 17-9 26 6z", G)}{P("M17 42V30h6v12zM20 32c-10 0-9-16 0-18 9 2 10 18 0 18z", BRUN)}</>,
+  skog: <>{P("M17 6L5 27h7L3 45h28L22 27h7zM46 14L36 32h6l-8 15h25l-9-15h6z", G)}<path d="M17 45v13M46 47v11" strokeWidth="5" /></>, ryggsack: <>{P("M14 25c0-22 36-22 36 0v32H14z", ROD)}{Q(20, 36, 24, 15, 3, GUL)}<path d="M25 9c0-7 14-7 14 0M20 26h24" /></>,
+  kallt: <path d="M32 5v54M9 18l46 28M55 18L9 46M25 9l7 7 7-7M25 55l7-7 7 7M9 27l9-4-1-10M55 37l-9 4 1 10M55 27l-9-4 1-10M9 37l9 4-1 10" stroke="#2f6fb0" strokeWidth="3" />,
+  sno: <>{C(32, 43, 15, "#fff")}{C(32, 20, 10, "#fff")}{prick(28, 18, 1.500)}{prick(36, 18, 1.500)}{P("M32 21l9 2-9 2z", ROD)}{prick(32, 38)}{prick(32, 46)}<path d="M18 38L6 30M46 38l12-8" /></>,
+  regn: <>{P("M15 35C3 34 5 20 15 21c1-15 21-16 24-4 14-4 20 17 6 18z", GRA)}<path d="M18 43l-4 12M32 43l-4 12M46 43l-4 12" stroke="#2f6fb0" strokeWidth="4" /></>, sol: <>{C(32, 32, 12, GUL)}<path d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6" strokeWidth="4" /></>,
+  lov: <>{P("M53 9C23 7 7 24 15 48 41 54 56 37 53 9z", "#e0913c")}<path d="M44 19L8 57M30 33V21M24 39h15" /></>, fagel: <>{P("M8 28l9-4c2-11 19-13 23 0 6 9 11 12 18 14-9 15-37 14-41-7z", BLA)}{prick(23, 23)}<path d="M29 48v10M37 47v11M28 34c5 7 12 7 16 2" /></>,
+  blomma: <><path d="M32 35v24M32 50c-9 0-12-5-13-9M32 52c8 0 11-4 12-9" />{[0, 72, 144, 216, 288].map(v => <ellipse key={v} cx="32" cy="12" rx="6.500" ry="8" fill={ROD} transform={`rotate(${v} 32 22)`} />)}{C(32, 22, 5.500, GUL)}</>,
+  vinter: <>{trad("#fff")}<path d="M32 36V12M32 27l-9-8M32 22l9-7" />{C(9, 12, 2, "#fff")}{C(56, 44, 2, "#fff")}{C(10, 46, 2, "#fff")}<path d="M4 60h56" /></>, var: <>{trad("#c6dfa8")}{[[24, 17], [37, 15], [30, 27], [42, 27]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3.500" fill="#f2a7c3" />)}</>,
+  sommar: <>{trad("#5ea36f")}{C(55, 10, 6, GUL)}</>, host: <>{trad("#e0913c")}{C(10, 50, 3, "#e0913c")}{C(52, 54, 3, ROD)}{C(56, 38, 3, GUL)}</>, trad_arstid: trad(G),
+  // ── Tid och plats
+  morgon: <>{P("M14 42a18 18 0 0 1 36 0z", GUL)}<path d="M3 42h58M32 9v8M9 20l6 5M55 20l-6 5M12 51h40" />{pil("M32 38v-9M28 32l4-4 4 4")}</>, kvall: <>{P("M14 42a18 18 0 0 1 36 0z", "#e0913c")}<path d="M3 42h58M12 51h40" />{C(52, 13, 3, GUL)}{pil("M32 26v11M28 33l4 4 4-4")}</>,
+  mane: <>{Q(5, 5, 54, 54, 8, "#2b4a7a")}{P("M38 13a20 20 0 1 0 10 31A17 17 0 0 1 38 13z", GUL)}{C(49, 17, 2, "#fff")}{C(50, 31, 1.500, "#fff")}</>,
+  dygn: <>{P("M32 7a25 25 0 0 1 0 50z", "#2b4a7a")}{P("M32 7a25 25 0 0 0 0 50z", "#fff4c9")}{C(20, 32, 6, GUL)}{P("M45 24a8 8 0 1 0 4 13 7 7 0 0 1-4-13z", GUL)}</>, klocka: <>{C(32, 32, 24, "#fff")}<path d="M32 16v16l11 7M32 11v2M32 51v2M11 32h2M51 32h2" strokeWidth="4" /></>,
+  ar: <>{C(32, 32, 25, "#fff")}{P("M32 32V7a25 25 0 0 1 25 25z", "#fff")}{P("M32 32h25a25 25 0 0 1-25 25z", "#c6dfa8")}{P("M32 32v25A25 25 0 0 1 7 32z", "#5ea36f")}{P("M32 32H7A25 25 0 0 1 32 7z", "#e0913c")}</>,
+  kalender: <>{Q(8, 11, 48, 46, 5, "#fff")}{P("M8 23V16c0-3 2-5 5-5h38c3 0 5 2 5 5v7z", ROD)}<path d="M20 6v10M44 6v10M18 33h4M30 33h4M42 33h4M18 45h4" strokeWidth="4" />{C(32, 45, 5, GUL)}</>,
+  hus: <>{P("M12 30h40v28H12z", GUL)}{P("M5 32L32 7l27 25z", ROD)}{Q(27, 41, 11, 17, 1, BRUN)}{Q(16, 36, 8, 8, 1, BLA)}</>, klassrum: <>{Q(8, 6, 48, 26, 3, G)}<path d="M15 15h20M15 23h13" />{P("M12 43h40v6H12z", BRUN)}<path d="M17 49v10M47 49v10" /></>,
+  matsal: <>{P("M8 34h48v6H8z", BRUN)}<path d="M15 40v18M49 40v18" />{C(22, 27, 7, "#fff")}{P("M38 20h11l-2 14h-7z", BLA)}<path d="M12 8v7M18 8v7M15 15v4" /></>, bibliotek: <>{Q(8, 10, 10, 46, 1, ROD)}{Q(18, 16, 9, 40, 1, GUL)}{Q(27, 8, 11, 48, 1, BLA)}<g transform="rotate(-12 48 40)">{Q(43, 16, 10, 42, 1, G)}</g></>,
+  hoger: skyltpil("M16 32h31M36 21l11 11-11 11"), vanster: skyltpil("M48 32H17M28 21L17 32l11 11"), rakt: skyltpil("M32 48V17M21 28l11-11 11 11"), karta: <>{mapp}<path d="M12 42c8-3 12-14 20-12s8 8 16 2" strokeDasharray="4 5" stroke={ROD} strokeWidth="3.500" /><path d="M45 21l7 7M52 21l-7 7" stroke={ROD} strokeWidth="3.500" /></>,
+  buss: <>{Q(4, 14, 56, 34, 6, ROD)}{Q(9, 20, 12, 12, 2, "#fff")}{Q(24, 20, 12, 12, 2, "#fff")}{Q(40, 20, 15, 12, 2, BLA)}{C(17, 49, 6, GRA)}{C(46, 49, 6, GRA)}</>, brandbil: <>{P("M4 24h36v24H4zM40 18h12l8 13v17H40z", ROD)}{P("M45 23h6l5 9H45z", BLA)}<path d="M5 17h31M10 17v7M18 17v7M26 17v7M33 17v7" />{C(15, 50, 6, GRA)}{C(48, 50, 6, GRA)}{Q(44, 11, 7, 7, 2, BLA)}</>,
+  vard: <>{Q(7, 12, 50, 44, 5, "#fff")}{P("M27 20h10v9h9v10h-9v9H27v-9h-9V29h9z", G)}</>, polis: <>{person(32, 24, BLA, 1.250)}{P("M19 22c0-16 26-16 26 0z", "#2b4a7a")}{P("M17 22h30l-4 5H21z", M)}{C(32, 15, 2.500, GUL)}</>,
+  tarta: <>{P("M8 34h48v22H8z", "#f2c6d4")}<path d="M8 42c6 6 10 6 16 0s10 6 16 0 10 6 16 0M20 34V22M32 34V22M44 34V22" />{C(20, 17, 3, GUL)}{C(32, 17, 3, GUL)}{C(44, 17, 3, GUL)}</>,
+  ljus: <>{Q(24, 27, 16, 32, 2, "#fff")}<path d="M32 27v-5" />{P("M32 4c8 9 8 17 0 18-8-1-8-9 0-18z", GUL)}</>, present: <>{Q(8, 25, 48, 33, 2, LILA)}{Q(5, 17, 54, 11, 2, GUL)}<path d="M32 17v41M32 17c-15 1-15-14-4-11 4 1 4 7 4 11 0-4 0-10 4-11 11-3 11 12-4 11" /></>,
+  familj: <>{person(20, 17, ROD, 1.100)}{person(44, 17, BLA, 1.100)}{person(32, 31, GUL, .850)}</>,
+  // ── Skapande
+  sax: <><path d="M22 41L46 6M42 41L18 6" strokeWidth="4" />{C(17, 48, 8, ROD)}{C(47, 48, 8, ROD)}</>, papperark: P("M14 6h26l11 11v41H14zM40 6v11h11", "#fff"),
+  klippa: <>{P("M30 8h28v48H30z", "#fff")}<path d="M30 32h22" strokeDasharray="4 4" /><path d="M36 32L16 21M36 32L16 43" strokeWidth="4" />{C(11, 17, 6, ROD)}{C(11, 47, 6, ROD)}</>,
+  oppna: <><path d="M31 33L55 7M31 33l26 21" strokeWidth="4" />{C(15, 19, 9, ROD)}{C(15, 47, 9, ROD)}<path d="M23 24l9 9M23 42l9-9" strokeWidth="4" /></>, stang: <><path d="M24 29l35 5M24 37l35-5" strokeWidth="4" />{C(15, 23, 9, ROD)}{C(15, 43, 9, ROD)}</>,
+  lera: <>{P("M8 50c-5-13 6-15 10-26 5-13 20-13 25-1 4 10 17 13 13 27-4 9-44 9-48 0z", "#c9785f")}<path d="M26 28c2 4 1 8-2 10M39 27c-1 5 0 8 4 11" /></>,
+  parla: <><path d="M3 32h58" strokeWidth="3" />{C(16, 32, 9, ROD)}{C(34, 32, 9, GUL)}{C(51, 32, 8, BLA)}</>, trad: <>{P("M17 12h30v8H17zM17 45h30v8H17z", BRUN)}{P("M21 20h22v25H21z", ROD)}<path d="M21 27l22-4M21 34l22-4M21 41l22-4M43 41c14 0 2 16 15 15" /></>,
+  tra: <><path d="M3 32h21" strokeWidth="4" />{C(42, 32, 15, GUL)}{C(42, 32, 5, "#fff")}{pil("M10 20h16M20 14l6 6-6 6")}</>, dra: <>{hand(17, 34, 90)}<path d="M28 34h32" strokeWidth="3" />{pil("M50 16H28M35 9l-7 7 7 7")}</>,
+  knut: <path d="M5 46c18 0 15-28 30-28 14 0 12 20-2 20-16 0-15-22 1-22 11 0 9 30 25 30" strokeWidth="5" stroke={ROD} />,
+  rodfarg: C(32, 32, 23, "#d33a2c"), blafarg: C(32, 32, 23, "#2f6fb0"), gulfarg: C(32, 32, 23, "#f6d33c"),
+  rita: <><path d="M6 52c8-14 12 8 20-5s10 8 20 0" strokeWidth="4" stroke={ROD} />{P("M30 35l3-10L50 8l8 8-18 17z", GUL)}</>, streck: <path d="M12 12v40M25 12v40M38 12v40M51 12v40" strokeWidth="5" />, cirkel: <circle cx="32" cy="32" r="22" strokeWidth="5" />,
+  namn: <>{Q(4, 15, 56, 34, 4, "#fff")}<path d="M12 41h40" /><path d="M13 35c4-15 9-13 8-4s6 2 8-3 3 7 7 3 6 2 12-1" stroke="#2f6fb0" strokeWidth="3" /></>,
+  pensel: <>{P("M28 30L50 5l8 7-22 25z", BRUN)}{P("M28 30l8 7c2 12-10 20-28 18 7-4 7-9 8-14 1-7 7-11 12-11z", BLA)}</>, forklade: <>{P("M21 15h22v14l10 4v25H11V33l10-4z", G)}<path d="M21 15c2-13 20-13 22 0" />{Q(22, 38, 20, 12, 2, "#fff")}</>,
+  skulptur: <>{Q(14, 48, 36, 11, 2, GRA)}{P("M24 48c-10-12 4-16 1-26-2-10 14-16 18-5 3 9-8 11-4 18 3 5 5 8 1 13z", "#c9785f")}</>, ihop: <>{C(18, 32, 12, GUL)}{C(46, 32, 12, BLA)}{pil("M18 12h8M46 12h-8")}<path d="M28 32h8" strokeWidth="5" /></>,
+  stor: C(32, 32, 25, G), liten: <>{C(32, 32, 7, G)}<circle cx="32" cy="32" r="25" strokeDasharray="4 5" strokeWidth="1.500" /></>, collage: <>{Q(5, 7, 54, 50, 3, "#fff")}<g transform="rotate(-9 20 24)">{Q(10, 14, 21, 19, 1, BLA)}</g><g transform="rotate(8 44 25)">{Q(34, 14, 19, 22, 1, ROD)}</g>{P("M15 50l12-17 11 17z", GUL)}{C(45, 44, 7, G)}</>,
+  lim: <>{Q(21, 21, 22, 37, 3, GUL)}{Q(24, 7, 16, 14, 3, "#fff")}<path d="M21 31h22M21 49h22" /></>, sjunga: <>{C(25, 34, 18, HUD)}{prick(19, 29)}{prick(31, 29)}<ellipse cx="25" cy="42" rx="5" ry="6" fill={ROD} />{not(45, 9, .8)}</>,
 };
 
 export const harBild = (id) => id in B;
