@@ -103,8 +103,8 @@
 .fl-schema strong{font-size:1.15rem;font-weight:600}.fl-schema b{font-size:1.2rem}
 .fl-stora{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .fl-stora figcaption{font-weight:600;font-size:1.3rem}
-.fl-textkort{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.fl-textkort div{border:1.5px solid #16332c;border-radius:8px;padding:1.2rem .8rem;text-align:center;font-weight:600;font-size:1.1rem;display:grid;place-items:center}
+.fl-textkort{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.fl-textkort div{border:1.5px solid #16332c;border-radius:8px;overflow-wrap:anywhere;hyphens:auto;padding:1.2rem .5rem;text-align:center;font-weight:600;font-size:1.1rem;display:grid;place-items:center}
 .fl-lista>div{display:grid;grid-template-columns:5rem 1fr 2.4rem;gap:1rem;align-items:center;border-bottom:1.5px solid #16332c;padding:.5rem 0}
 .fl-lista strong{font-size:1.4rem;font-weight:600}
 .fl-lista i,.fl-tabell i{display:block;width:2rem;height:2rem;border:2px solid #16332c;border-radius:5px;margin:auto}
