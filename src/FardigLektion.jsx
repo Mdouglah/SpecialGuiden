@@ -11,6 +11,7 @@ import { ELEVBLAD_SO } from "./elevblad-so.js";
 import { ELEVBLAD_ENGELSKA_TEKNIK } from "./elevblad-engelska-teknik.js";
 import { ELEVBLAD_PRAKTISKA } from "./elevblad-praktiska.js";
 import { ELEVBLAD_OMRADEN } from "./elevblad-omraden.js";
+import { Bokmarke } from "./Startsida.jsx";
 import { harEgen, egenLektion, egnaBlad } from "./lag/index.js";
 import { ELEVBLAD_YNGRE } from "./elevblad-yngre.js";
 import "./Elevblad.css";
@@ -98,7 +99,7 @@ function somText(l, amne, nivaer, behov, elev, spar, namn, anpassning) {
 }
 
 // ─── FÄRDIG LEKTION ───────────────────────────────────────────────────────────
-export default function FardigLektion({ l: grund, amne, lgra, nivaer, alla, beskrivning, farger, ikoner, valdaBehov, onBehov, resurser, arAmne, arskurs, onArskurs, anpassning: tips, arskurser }) {
+export default function FardigLektion({ l: grund, amne, lgra, nivaer, alla, beskrivning, farger, ikoner, valdaBehov, onBehov, resurser, arAmne, arskurs, onArskurs, anpassning: tips, arskurser, sparad, onSpara }) {
   const egen = harEgen(grund.id, arskurs); // lektionen finns i en egen version för årskurs 1–3 eller 4–6
   const l = egen ? egenLektion(grund, tips.gor, arskurs) : grund;
   const anpassning = egen ? null : tips;
@@ -153,6 +154,7 @@ export default function FardigLektion({ l: grund, amne, lgra, nivaer, alla, besk
           <button onClick={() => skrivUt("lektion")}>🖨️ Skriv ut lektionen</button>
           <button onClick={() => { const el = document.getElementById("fl-material"); el.scrollIntoView({ block: "start" }); }}>🖼️ Bildkort och blad</button>
           <button onClick={kopiera}>{kopierad ? "✅ Kopierat!" : "📋 Kopiera"}</button>
+          <button className="fl-sparknapp" aria-pressed={sparad} onClick={onSpara}><Bokmarke /> {sparad ? "Sparad" : "Spara"}</button>
         </div>
 
         {arskurser.length > 1 && <div className="fl-arskurs fl-arskurs-liten fl-skarm"><span id="fl-byt">Årskurs</span>

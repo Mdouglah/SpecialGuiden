@@ -4,7 +4,8 @@ import { HjalpRad, HjalpRuta } from "./Hjalpruta.jsx";
 import { BEHOV } from "./behov.js";
 import { LEKTIONER } from "./lektioner.js";
 import { STADIER, forArskurs, passar } from "./arskurser.js";
-import { minuter, rubrik } from "./lag/index.js";
+import { lasSparade, skrivSparade, sparId } from "./sok.js";
+import { Symbol3, LektionsRad, Sokruta, Traffar, MinaSparade } from "./Startsida.jsx";
 import Bild from "./Bilder.jsx";
 import FardigLektion, { BehovVal } from "./FardigLektion.jsx";
 
@@ -412,7 +413,7 @@ function lasArskurs() { try { const v = localStorage.getItem(SPARAD_ARSKURS); re
 // Moment som inte visas i de här årskurserna
 const DOLDA = { "Relationer och samtycke": "LM", "Kroppen förändras i puberteten": "L" };
 
-function GuidatLage({ onBack, start, arskurs, onArskurs }) {
+function GuidatLage({ onBack, start, arskurs, onArskurs, sparade, onSpara }) {
   const [amnesgrupp, setAmnesgrupp] = useState(start ? Object.keys(AMNEN).find(g => AMNEN[g][start.split("/")[0]]) : null);
   const [amne, setAmne] = useState(start ? start.split("/")[0] : null);
   const [omrade, setOmrade] = useState(null);
@@ -472,8 +473,8 @@ function GuidatLage({ onBack, start, arskurs, onArskurs }) {
       `}</style>
       <div style={{ maxWidth: 660, margin: "0 auto" }}>
         <div className="sg-skarmhuvud" style={{ display: "flex", alignItems: "center", gap: ".7rem", marginBottom: "1.2rem" }}>
-          <button onClick={onBack} style={{ background: "var(--sg-gron)", color: "var(--sg-vit)", border: "none", borderRadius: 8, padding: ".4rem .85rem", cursor: "pointer", fontFamily: "var(--sg-font)", fontSize: ".8rem" }}>← Hem</button>
-          <span style={{ fontSize: "1.5rem" }}>♿</span>
+          <button onClick={onBack} style={{ background: "var(--sg-gron)", color: "var(--sg-vit)", border: "none", borderRadius: 8, padding: ".4rem .85rem", cursor: "pointer", fontFamily: "var(--sg-font)", fontSize: ".8rem", whiteSpace: "nowrap" }}>← Hem</button>
+          <Symbol3 storlek={44} />
           <div>
             <div style={{ color: "var(--sg-t-gron-mork)", fontWeight: 700, fontSize: ".95rem" }}>Specialguiden</div>
             <div style={{ color: "var(--sg-text-dampad)", fontSize: ".72rem" }}>Guidat läge · Lgra22 · Anpassad grundskola</div>
@@ -577,6 +578,7 @@ function GuidatLage({ onBack, start, arskurs, onArskurs }) {
         {fardig && (
           <div className="fi">
             <FardigLektion key={fardig} l={LEKTIONER[fardig]} amne={fardig.split("/")[0]} lgra={LGRA22[lgraAmne]}
+              sparad={sparade.includes(sparId(fardig, arskurs))} onSpara={() => onSpara(sparId(fardig, arskurs))}
               arskurs={arskurs} onArskurs={onArskurs} anpassning={forArskurs(fardig, LEKTIONER[fardig], arskurs)} arskurser={STADIER.filter(s => passar(fardig, LEKTIONER[fardig], s.id))}
               nivaer={NIVA_LABELS.filter(n => valdaNivaer.includes(n))} beskrivning={NIVA_BESKRIVNING} farger={NIVA_FARG} ikoner={NIVA_IKONER} alla={NIVA_LABELS}
               valdaBehov={valdaBehov} onBehov={toggleBehov} arAmne={!AMNEN[OMRADEN][fardig.split("/")[0]]}
@@ -628,7 +630,18 @@ export default function SpecialGuiden() {
   const [arskurs, setArskurs] = useState(lasArskurs);
   function valjArskurs(v) { setArskurs(v); try { localStorage.setItem(SPARAD_ARSKURS, v); } catch { /* valet gäller ändå tills sidan stängs */ } }
   const [start, setStart] = useState(null); // färdig lektion som öppnas direkt från startsidan
-  if (mode === "guide") return <GuidatLage start={start} arskurs={arskurs} onArskurs={valjArskurs} onBack={() => { setMode(null); setStart(null); window.scrollTo(0, 0); }} />;
+  const [sokt, setSokt] = useState("");
+  const [sparade, setSparade] = useState(lasSparade);
+  const [borttagen, setBorttagen] = useState(null); // det senast borttagna, så att det går att ångra
+  const [kanSpara, setKanSpara] = useState(true);
+  function onSpara(id) {
+    const bort = sparade.includes(id), ny = bort ? sparade.filter(x => x !== id) : [id, ...sparade];
+    setSparade(ny); setBorttagen(bort ? id : null); setKanSpara(skrivSparade(ny));
+  }
+  function oppna(nyckel, stadium) { if (stadium !== arskurs) valjArskurs(stadium); setBorttagen(null); setStart(nyckel); setMode("guide"); window.scrollTo(0, 0); }
+  const rad = { sparade, onSpara, onOppna: oppna };
+  const soker = sokt.trim().length > 1;
+  if (mode === "guide") return <GuidatLage sparade={sparade} onSpara={onSpara} start={start} arskurs={arskurs} onArskurs={valjArskurs} onBack={() => { setMode(null); setStart(null); window.scrollTo(0, 0); }} />;
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--sg-sida)", fontFamily: "var(--sg-font)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "2rem 1rem" }}>
@@ -637,7 +650,7 @@ export default function SpecialGuiden() {
         {/* Norvay-tema: layout "split" med formen "quarter" */}
         <div className="sg-hero">
           <div>
-            <span style={{ fontSize: "2rem" }}>♿</span>
+            <Symbol3 storlek={66} />
             <h1 style={{ fontSize: "clamp(2.2rem,8vw,3rem)", color: "var(--sg-text)", margin: ".2rem 0 .3rem", lineHeight: 1.05 }}>Special<em>guiden</em></h1>
             <p style={{ color: "var(--sg-text-dampad)", margin: 0, fontSize: ".92rem" }}>Anpassad undervisning · Lgra22 · Anpassad grundskola</p>
           </div>
@@ -648,6 +661,8 @@ export default function SpecialGuiden() {
         </p>
 
         <ArskursVal vald={arskurs} onVal={valjArskurs} rubrik="Vilken årskurs undervisar du?" />
+        <Sokruta text={sokt} onText={setSokt} />
+        {soker ? <Traffar text={sokt} arskurs={arskurs} arskursNamn={STADIER.find(s => s.id === arskurs)?.namn} onArskurs={valjArskurs} {...rad} /> : <>
 
         <div style={{ display: "grid", marginBottom: "1rem" }}>
           <button onClick={() => setMode("guide")} style={{ background: "linear-gradient(135deg,var(--sg-gron-mork),var(--sg-gron))", color: "var(--sg-vit)", border: "none", borderRadius: 16, padding: "1.5rem .9rem", cursor: "pointer", fontFamily: "var(--sg-font)", boxShadow: "0 4px 20px var(--sg-gronmork-a25)" }}>
@@ -656,6 +671,8 @@ export default function SpecialGuiden() {
             <div style={{ fontSize: ".72rem" }}>Välj ämne, moment och nivåer steg för steg</div>
           </button>
         </div>
+
+        <MinaSparade borttagen={borttagen} onAngra={() => onSpara(borttagen)} kanSpara={kanSpara} {...rad} />
 
         <section className="fl-start" aria-labelledby="fl-start-rubrik">
           <h2 id="fl-start-rubrik">Färdiga lektioner</h2>
@@ -667,17 +684,13 @@ export default function SpecialGuiden() {
             return (
               <details key={omr} name="fl-omraden">
                 <summary><span className="fl-start-bild"><Bild id={OMRADESBILD[omr]} storlek={44} /></span><span><strong>{omr}</strong><small>{lista.length} lektioner</small></span></summary>
-                {lista.map(m => { const nyckel = `${omr}/${m}`, l = LEKTIONER[nyckel]; return (
-                  <button key={nyckel} onClick={() => { setStart(nyckel); setMode("guide"); window.scrollTo(0, 0); }}>
-                    <span className="fl-start-bild"><Bild id={l.bild} storlek={36} /></span>
-                    <span><strong>{rubrik(l, arskurs)}</strong><small>{minuter(l, arskurs)} min</small></span>
-                  </button>
-                ); })}
+                {lista.map(m => <LektionsRad key={m} nyckel={`${omr}/${m}`} stadium={arskurs} {...rad} />)}
               </details>
             );
           })}
           </div>)}
         </section>
+        </>}
 
         <ElevIFara />
 

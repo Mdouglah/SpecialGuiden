@@ -80,7 +80,20 @@
 .fl-start summary::after{content:"▾";margin-left:auto;color:var(--sg-t-gron)}
 .fl-start details[open] summary{border-color:var(--sg-t-gron);background:var(--sg-gron-yta);margin-bottom:.45rem}
 .fl-start details[open] summary::after{transform:rotate(180deg)}
-.fl-start details button{margin-left:1rem;width:calc(100% - 1rem)}
+.fl-start details .fl-rad{margin-left:1rem}
+.fl-rad{display:flex;gap:.45rem;margin-bottom:.45rem}.fl-start .fl-rad button{margin:0}.fl-rad .fl-oppna{flex:1;min-width:0;width:auto}
+.fl-start .fl-rad .fl-spara{flex:none;width:52px;min-height:52px;padding:0;justify-content:center}
+.sg-bokmarke{fill:none;stroke:var(--sg-t-gron);flex:none}[aria-pressed="true"]>.sg-bokmarke{fill:var(--sg-t-gron)}
+.fl-knappar .fl-sparknapp{display:inline-flex;align-items:center;gap:.45rem}.fl-sparknapp .sg-bokmarke{width:14px;height:17px}
+.fl-sok{position:relative;margin-bottom:1.1rem}.fl-sok svg{position:absolute;left:.9rem;top:15px;fill:none;stroke:var(--sg-t-gron);stroke-width:2.4;stroke-linecap:round;pointer-events:none}
+.fl-sok input{width:100%;box-sizing:border-box;font:500 1rem var(--sg-font);color:var(--sg-text);background:var(--sg-kort);border:2px solid var(--sg-gron-kant);border-radius:12px;height:52px;padding:0 5rem 0 2.9rem}
+.fl-sok input::placeholder{color:var(--sg-text-dampad);opacity:1;text-overflow:ellipsis}.fl-sok input:placeholder-shown{padding-right:.8rem}.fl-sok input:focus{border-color:var(--sg-t-gron)}
+.fl-sok button{position:absolute;right:4px;top:4px;height:44px;padding:0 .8rem;border:0;background:none;color:var(--sg-t-gron);font:600 .9rem var(--sg-font);cursor:pointer}
+.fl-start>p{margin:0 0 .6rem;font-size:.9rem;color:var(--sg-text-dampad)}.fl-start>p:empty{display:none}.fl-start .fl-sparinfo{font-size:.8rem;line-height:1.5;margin-bottom:1.2rem}
+.fl-start .fl-angra{display:inline;width:auto;margin:0;padding:.5rem .3rem;border:0;background:none;color:var(--sg-t-gron);font-weight:600;text-decoration:underline}
+.fl-dold{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sg-symbol{display:block;flex:none}.sg-symbol circle{fill:var(--sg-t-gron)}.sg-symbol rect{fill:#b5533c}.sg-symbol path{fill:#d9a62e}
+:is(.fl-sok,.fl-start) button:focus-visible{outline:3px solid var(--sg-t-gron);outline-offset:2px}
 
 .fl-material{scroll-margin-top:1rem}
 .fl-bladrad{border-top:1px solid var(--sg-gron-ljus)}
