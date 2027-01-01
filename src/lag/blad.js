@@ -148,3 +148,4 @@ export function bladLag(id, karna) {
   return { mal: karna, T: e.Tx || { ...bas.T, larare: SPAR }, G: e.G, U: e.U, facit: { T: e.fT ? [HEJ, e.fT] : bas.facit.T, G: del(e.fG), U: del(e.fU) }, fakta: FAKTA, kalla: "Råd till dig som lärare, inga faktauppgifter" };
 }
 export const KONTROLL_LAG = Object.keys(EGNA);
+export const LAG_EGNA = EGNA, LAG_ALLA = ALLA, LAG_SPAR = SPAR, LAG_STOD = STOD;

@@ -34,7 +34,7 @@ function Del({ d }) {
 // Ett elevblad. Eleven ser symbolen, aldrig nivåns namn.
 export default function Elevblad({ rubrik, mal, blad, s }) {
   return (
-    <div className={`eb eb-${s}${blad.larare ? " eb-omr" : ""}`}>
+    <div className={`eb eb-${s}${blad.larare ? " eb-omr" : blad.tat ? " eb-tat" : ""}`}>
       <header><div><h3>{rubrik}</h3><p>{mal}</p></div><svg viewBox="0 0 24 24" aria-label={SYMBOL[s][0]} role="img" fill="none" stroke="#16332c" strokeWidth="2.5" strokeLinejoin="round">{FORM[s]}</svg></header>
       <ol className="eb-gor">{blad.gor.map(([id, t], i) => <li key={t}><b>{i + 1}</b><Bild id={id} /><span>{t}</span></li>)}</ol>
       {blad.delar.map((d, i) => <section key={i}><Del d={d} /></section>)}

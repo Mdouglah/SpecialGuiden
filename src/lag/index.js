@@ -3,6 +3,7 @@ import omraden from "./omraden.js";
 import sprakMatte from "./sprak-matte.js";
 import noSoPraktiska from "./no-so-praktiska.js";
 import { bladLag } from "./blad.js";
+import { MELLAN, rubrikMellan, elevbladMellan, lektionMellan } from "../mellan/index.js";
 const LAG = { ...omraden, ...sprakMatte, ...noSoPraktiska };
 
 // Råd som bara gäller äldre elever tas bort. SAKERT lägger till eller ersätter det som behövs för de yngsta.
@@ -45,13 +46,15 @@ const RUBRIK = {
   "en-siffror": "Räkna på engelska", "en-dagar": "Dagarna på engelska", "so-regler": "Våra regler", "so-kollektivt": "Åka buss och gå över gatan", "so-forr": "Göra smör som förr", "no-ekosystem": "Leta småkryp", "ma-langd": "Långt och kort",
   "ma-vikt": "Tungt och lätt", "ma-subtraktion": "Minus: ta bort", "ma-sortera": "Sortera saker", "digitalt": "Skicka en bild", "samhalle": "Vuxna som hjälper till", "har": "Leka frisör", "orientera": "Hitta vägen", "fy-maskiner": "Rulla och dra", "ke-former": "Is och vatten",
 };
-export const rubrik = (l, stadium) => harEgen(l.id, stadium) && RUBRIK[l.id] || l.rubrik;
-export const harEgen = (id, stadium) => stadium === "L" && Boolean(LAG[id]);
-export const minuter = (l, stadium) => harEgen(l.id, stadium) ? LAG[l.id].minuter : l.minuter;
-export const elevbladLag = (l) => LAG[l.id] && bladLag(l.id, LAG[l.id].karna);
+// stadium är "L" (årskurs 1–3), "M" (4–6) eller "H" (7–9)
+export const rubrik = (l, stadium) => !harEgen(l.id, stadium) ? l.rubrik : stadium === "M" ? rubrikMellan(l) : RUBRIK[l.id] || l.rubrik;
+export const harEgen = (id, stadium) => Boolean({ L: LAG, M: MELLAN }[stadium]?.[id]);
+export const minuter = (l, stadium) => harEgen(l.id, stadium) ? (stadium === "M" ? MELLAN : LAG)[l.id].minuter : l.minuter;
+export const egnaBlad = (l, stadium) => stadium === "M" ? elevbladMellan(l) : bladLag(l.id, LAG[l.id].karna);
 const SMATT = /kloss|pärl|ärtpås|knapp|frön|lera|leksak|sten|kula|piprens|glitter|gummi|ris på/i; // material som kan hamna i munnen
 const sakerhet = (l) => { const t = SAKERT[l.id] || passande(l.sakerhet); return !SMATT.test(LAG[l.id].material.join(" ")) || t.some(x => /mun|halsen|ätas|pärl/i.test(x)) ? t : [...t, MUN]; };
-export function egenLektion(l, tips) {
+export function egenLektion(l, tips, stadium) {
+  if (stadium === "M") return lektionMellan(l, tips);
   const e = LAG[l.id];
   return {
     ...l, ...e, rubrik: RUBRIK[l.id] || l.rubrik, version: "1.0", upplagg: tips.join(" "), omda: OMDA,

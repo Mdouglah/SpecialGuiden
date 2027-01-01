@@ -11,7 +11,7 @@ import { ELEVBLAD_SO } from "./elevblad-so.js";
 import { ELEVBLAD_ENGELSKA_TEKNIK } from "./elevblad-engelska-teknik.js";
 import { ELEVBLAD_PRAKTISKA } from "./elevblad-praktiska.js";
 import { ELEVBLAD_OMRADEN } from "./elevblad-omraden.js";
-import { harEgen, egenLektion, elevbladLag } from "./lag/index.js";
+import { harEgen, egenLektion, egnaBlad } from "./lag/index.js";
 import { ELEVBLAD_YNGRE } from "./elevblad-yngre.js";
 import "./Elevblad.css";
 
@@ -99,8 +99,8 @@ function somText(l, amne, nivaer, behov, elev, spar, namn, anpassning) {
 
 // ─── FÄRDIG LEKTION ───────────────────────────────────────────────────────────
 export default function FardigLektion({ l: grund, amne, lgra, nivaer, alla, beskrivning, farger, ikoner, valdaBehov, onBehov, resurser, arAmne, arskurs, onArskurs, anpassning: tips, arskurser }) {
-  const egen = harEgen(grund.id, arskurs); // lektionen finns i en egen version för årskurs 1–3
-  const l = egen ? egenLektion(grund, tips.gor) : grund;
+  const egen = harEgen(grund.id, arskurs); // lektionen finns i en egen version för årskurs 1–3 eller 4–6
+  const l = egen ? egenLektion(grund, tips.gor, arskurs) : grund;
   const anpassning = egen ? null : tips;
   const [niva, setNiva] = useState(nivaer[0]);
   const [visatBlad, setVisatBlad] = useState(null);
@@ -110,7 +110,7 @@ export default function FardigLektion({ l: grund, amne, lgra, nivaer, alla, besk
 
   const namn = arskurser.find(s => s.id === arskurs).namn;
   const kurs = tips?.lgra || l.lgra;
-  const elev = egen ? elevbladLag(grund) : l.stadium ? ELEVBLAD_YNGRE[l.id] : arskurs === "H" ? HOGSTADIET[l.id] : null; // elevbladen är skrivna för en bestämd ålder
+  const elev = egen ? egnaBlad(grund, arskurs) : l.stadium ? ELEVBLAD_YNGRE[l.id] : arskurs === "H" ? HOGSTADIET[l.id] : null; // elevbladen är skrivna för en bestämd ålder
   const spar = nivaer.map(n => [SPAR[alla.indexOf(n)], n]);
   const version = elev && !egen ? "1.1" : l.version;
 
