@@ -15,6 +15,10 @@ import svenska from "./lektioner/svenska.js";
 import matematik from "./lektioner/matematik.js";
 import engelska from "./lektioner/engelska.js";
 import sva from "./lektioner/sva.js";
+import no from "./lektioner/no.js";
+import so from "./lektioner/so.js";
+import teknik from "./lektioner/teknik.js";
+import delade from "./lektioner/delade.js";
 
 const TIDIG = "Tidig utvecklingsnivå", GRUND = "Grundläggande", UTV = "Utvecklad";
 
@@ -247,4 +251,5 @@ export const LEKTIONER = {
   },
   ...vardag, ...kommunikation, ...motorik, ...verklighet, ...estetisk,
   ...svenska, ...sva, ...matematik, ...engelska,
+  ...no, ...so, ...teknik, ...delade,
 };
