@@ -316,6 +316,8 @@ const B = {
   // ── Elevblad
   droppar: <>{hand(32, 42)}{droppe(14, 18, .8)}{droppe(32, 14, .8)}{droppe(50, 18, .8)}</>,
   igelkott: <>{P("M8 46c-5-3-5-8 1-10 4-3 7-4 10-4 0 10 2 16 6 18H14c-3 0-5-2-6-4z", HUD)}{P("M18 32l-2-9 8 3-1-11 9 6 2-11 7 9 6-9 3 11 9-5-1 11 7 1-5 7 3 7-6 2c-1 3-3 6-6 6H25c-5-3-7-9-7-18z", BRUN)}<path d="M30 30l4 5M40 27l3 6M49 33l2 6M35 41l3 5M46 43l2 5" />{prick(15, 38)}{C(5, 42, 2.500, M)}<path d="M20 50v6M46 50v6" strokeWidth="4" /></>,
+  langt: <path d="M4 40c8-14 14 10 22 0s12-16 20-4 8 8 14 0" strokeWidth="6" stroke="#d96a4f" />,
+  kortband: <path d="M24 36c5-9 11 7 17-2" strokeWidth="6" stroke="#d96a4f" />,
   // ── Yngre årskurser
   trafikljus: <>{Q(20, 3, 24, 50, 5, "#3d4f49")}{C(32, 15, 8, "#d33a2c")}{C(32, 40, 8, "#3c9a54")}<path d="M32 53v9" strokeWidth="5" /></>,
   overgang: <>{Q(3, 14, 58, 36, 2, "#7d8c86")}<path d="M12 18v28M25 18v28M38 18v28M51 18v28" stroke="#fff" strokeWidth="7" strokeLinecap="butt" /></>,

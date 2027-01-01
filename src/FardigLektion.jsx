@@ -4,6 +4,8 @@ import Bild from "./Bilder.jsx";
 import "./FardigLektion.css";
 import Elevblad, { SYMBOL } from "./Elevblad.jsx";
 import { ELEVBLAD } from "./elevblad.js";
+import { ELEVBLAD_SVENSKA } from "./elevblad-svenska.js";
+import { ELEVBLAD_MATEMATIK } from "./elevblad-matematik.js";
 import { ELEVBLAD_YNGRE } from "./elevblad-yngre.js";
 import "./Elevblad.css";
 
@@ -76,6 +78,8 @@ function Observation({ l, nivaer }) {
 const SPAR = ["T", "G", "U"];
 
 // ─── TEXT ATT KOPIERA ─────────────────────────────────────────────────────────
+const HOGSTADIET = { ...ELEVBLAD, ...ELEVBLAD_SVENSKA, ...ELEVBLAD_MATEMATIK };
+
 function somText(l, amne, nivaer, behov, elev, spar, namn, anpassning) {
   const rad = (t) => t.map(x => `- ${x}`).join("\n");
   let t = `SPECIALGUIDEN – ${l.rubrik}\n${amne} · ${namn} · Lgra22 · ${l.minuter} min\n${anpassning ? `\nSÅ GÖR DU I ${namn.toUpperCase()}\n${rad(anpassning.gor)}\n` : ""}\nMÅL\n${l.mal}\n${l.karna}\n\nUPPLÄGG\n${l.upplagg}\n\nMATERIAL\n${rad(l.material)}\n\nFÖRBERED\n${rad(l.forbered)}\n\nSÄKERHET OCH ATT TÄNKA PÅ\n${rad(l.sakerhet)}\n\nLEKTIONENS GÅNG\n${l.gang.map(g => `${g.min} min – ${g.rubrik}: ${g.text}`).join("\n")}\n`;
@@ -97,7 +101,7 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
 
   const namn = arskurser.find(s => s.id === arskurs).namn;
   const kurs = anpassning?.lgra || l.lgra;
-  const elev = l.stadium ? ELEVBLAD_YNGRE[l.id] : arskurs === "H" ? ELEVBLAD[l.id] : null; // elevbladen är skrivna för en bestämd ålder
+  const elev = l.stadium ? ELEVBLAD_YNGRE[l.id] : arskurs === "H" ? HOGSTADIET[l.id] : null; // elevbladen är skrivna för en bestämd ålder
   const spar = nivaer.map(n => [SPAR[alla.indexOf(n)], n]);
   const version = elev ? "1.1" : l.version;
 
