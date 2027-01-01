@@ -19,6 +19,7 @@ import no from "./lektioner/no.js";
 import so from "./lektioner/so.js";
 import teknik from "./lektioner/teknik.js";
 import praktiska from "./lektioner/praktiska.js";
+import yngre from "./lektioner/yngre.js";
 import delade from "./lektioner/delade.js";
 
 const TIDIG = "Tidig utvecklingsnivå", GRUND = "Grundläggande", UTV = "Utvecklad";
@@ -252,7 +253,7 @@ const EGNA = {
   },
   ...vardag, ...kommunikation, ...motorik, ...verklighet, ...estetisk,
   ...svenska, ...sva, ...matematik, ...engelska,
-  ...no, ...so, ...teknik, ...praktiska,
+  ...no, ...so, ...teknik, ...praktiska, ...yngre,
 };
 
 export const LEKTIONER = { ...EGNA, ...delade(EGNA) };

@@ -11,6 +11,7 @@ function blad(t, lektion) {
   return d(t).map((x, i) => {
     const [typ, titel, rest = "", info = ""] = x.split("::").map(y => y.trim());
     const b = { id: `${lektion}-${i + 1}`, typ, titel };
+    if (typ === "cirklar" && rest) b.info = rest;
     if (typ === "stora") b.kort = bilder(rest);
     else if (typ === "lista") b.rader = bilder(rest);
     else if (typ === "text") b.kort = rest.split("/").map(y => y.trim());
@@ -26,7 +27,7 @@ function blad(t, lektion) {
 export function lektion(o) {
   const gang = par(o.gang).map(([min, rubrik, text]) => ({ min: Number(min), rubrik, text }));
   return {
-    id: o.id, version: "1.0", datum: "2027-01-01", rubrik: o.rubrik, bild: o.bild, minuter: gang.reduce((s, g) => s + g.min, 0),
+    id: o.id, stadium: o.stadium, version: "1.0", datum: "2027-01-01", rubrik: o.rubrik, bild: o.bild, minuter: gang.reduce((s, g) => s + g.min, 0),
     mal: o.mal, karna: o.karna, upplagg: o.upplagg, lgra: { rubriker: d(o.lgra[0]), innehall: o.lgra[1] },
     material: d(o.material), forbered: d(o.forbered), sakerhet: d(o.sakerhet), gang, serie: d(o.serie),
     nivaer: { "Tidig utvecklingsnivå": o.T, "Grundläggande": o.G, "Utvecklad": o.U },

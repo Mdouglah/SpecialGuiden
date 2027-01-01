@@ -316,6 +316,31 @@ const B = {
   // ── Elevblad
   droppar: <>{hand(32, 42)}{droppe(14, 18, .8)}{droppe(32, 14, .8)}{droppe(50, 18, .8)}</>,
   igelkott: <>{P("M8 46c-5-3-5-8 1-10 4-3 7-4 10-4 0 10 2 16 6 18H14c-3 0-5-2-6-4z", HUD)}{P("M18 32l-2-9 8 3-1-11 9 6 2-11 7 9 6-9 3 11 9-5-1 11 7 1-5 7 3 7-6 2c-1 3-3 6-6 6H25c-5-3-7-9-7-18z", BRUN)}<path d="M30 30l4 5M40 27l3 6M49 33l2 6M35 41l3 5M46 43l2 5" />{prick(15, 38)}{C(5, 42, 2.500, M)}<path d="M20 50v6M46 50v6" strokeWidth="4" /></>,
+  // ── Yngre årskurser
+  trafikljus: <>{Q(20, 3, 24, 50, 5, "#3d4f49")}{C(32, 15, 8, "#d33a2c")}{C(32, 40, 8, "#3c9a54")}<path d="M32 53v9" strokeWidth="5" /></>,
+  overgang: <>{Q(3, 14, 58, 36, 2, "#7d8c86")}<path d="M12 18v28M25 18v28M38 18v28M51 18v28" stroke="#fff" strokeWidth="7" strokeLinecap="butt" /></>,
+  nasa: <>{P("M36 6c-2 14-8 24-18 34-5 6 0 14 8 12 3 6 12 6 15 0 8 1 11-7 7-12-4-7-5-20-4-32", HUD)}<path d="M24 46c2-3 5-3 7 0M38 46c2-2 4-2 5 0" /></>,
+  ora: <>{P("M18 30C16 8 50 4 50 27c0 14-13 14-14 24-1 10-17 9-16-2", HUD)}<path d="M26 29c0-13 16-13 16-2 0 7-9 6-9 13" /></>,
+  tunga: <>{P("M6 22c8-10 17-13 26-6 9-7 18-4 26 6-5 9-13 13-26 13S11 31 6 22z", ROD)}{P("M20 30h24v16c0 16-24 16-24 0z", "#f0aeb0")}<path d="M32 32v17" /></>,
+  flyter: <>{Q(4, 30, 56, 28, 3, BLA)}<path d="M4 31c7-6 11 5 18 0s11 5 18 0 11 5 20 0" />{C(32, 24, 11, ROD)}</>,
+  sjunker: <>{Q(4, 14, 56, 44, 3, BLA)}<path d="M4 15c7-6 11 5 18 0s11 5 18 0 11 5 20 0" />{P("M21 55c-3-9 5-15 13-13 9 1 12 8 9 13z", GRA)}{pil("M32 21v14M26 30l6 6 6-6")}</>,
+  sten: P("M7 48c-4-14 7-27 23-28 17-2 30 12 27 27-3 8-46 9-50 1z", GRA),
+  raket: <>{P("M32 3c12 9 14 24 11 39H21C18 27 20 12 32 3z", "#fff")}{C(32, 23, 6, BLA)}{P("M21 32L10 46v8l12-8zM43 32l11 14v8l-12-8z", ROD)}{P("M26 43h12l-6 18z", GUL)}</>,
+  planet: <>{C(32, 32, 16, "#e0a65a")}<path d="M19 25c9 3 18 3 26 0M17 36c10 3 20 3 30 0" strokeWidth="1.800" /><path d="M16 40C2 50 4 54 22 46c18-8 36-22 38-28 1-4-7-2-15 2" strokeWidth="3.400" /></>,
+  stjarna: P("M32 4l8 19 20 2-15 13 5 21-18-11-18 11 5-21L4 25l20-2z", GUL),
+  eld: <>{P("M33 4c3 14 17 18 17 34 0 12-8 18-18 18s-18-6-18-18c0-8 6-12 8-19 4 3 6 6 6 9 4-6 6-14 5-24z", "#e08a3c")}{P("M32 30c5 7 8 9 8 15s-4 9-8 9-8-3-8-9 4-8 8-15z", GUL)}<path d="M8 58l48-5M8 53l48 5" strokeWidth="4.500" stroke="#8a5a36" /></>,
+  stenyxa: <>{P("M26 58L38 12l7 2-11 46z", BRUN)}{P("M20 12c10-9 26-6 36 4-7 11-24 13-37 6z", GRA)}<path d="M33 10l10 14M43 10L33 24" stroke="#8a5a36" strokeWidth="3" /></>,
+  skold: <>{C(32, 32, 26, ROD)}{P("M32 6a26 26 0 0 1 26 26H32zM32 58A26 26 0 0 1 6 32h26z", GUL)}{C(32, 32, 7, GRA)}<circle cx="32" cy="32" r="26" /></>,
+  runa: <>{P("M14 60V22C14-2 50-2 50 22v38z", GRA)}<path d="M25 20v30M25 26l9-6M25 35l9-6M42 20v30M42 34l-6 7" strokeWidth="3.600" /></>,
+  bonde_sad: <><path d="M32 60V22M18 60c4-10 3-20-2-30M46 60c-4-10-3-20 2-30" strokeWidth="3" />{P("M32 4c6 6 6 16 0 22-6-6-6-16 0-22zM13 12c7 4 9 12 6 20-7-4-9-12-6-20zM51 12c-7 4-9 12-6 20 7-4 9-12 6-20z", GUL)}</>,
+  halv: <>{C(32, 32, 25, "#fff")}{P("M32 7a25 25 0 0 0 0 50z", ROD)}<path d="M32 3v58" strokeDasharray="5 4" /></>,
+  dubbel: <>{C(18, 32, 13, ROD)}{C(46, 32, 13, ROD)}<path d="M8 53h48M12 49l-4 4 4 4M52 49l4 4-4 4" /></>,
+  hjalm: <>{P("M6 40c0-36 52-36 52-2 0 5-5 6-10 5-12-3-24-2-36 1-4 1-6-1-6-4z", BLA)}<path d="M20 18c4 6 5 13 4 22M34 13c3 8 4 17 3 27M46 18c2 6 2 13 1 22M14 44c2 10 8 15 14 15 6 0 10-5 12-15" /></>,
+  pedal: <><path d="M16 14l28 32" strokeWidth="6" stroke="#8fa39b" />{C(15, 13, 8, GRA)}{Q(30, 42, 30, 12, 3, M)}<path d="M36 48h18" stroke="#fff" strokeDasharray="3 4" /></>,
+  kedja: <>{[10, 25, 40].map((x, i) => <rect key={x} x={x} y={i % 2 ? 26 : 22} width="18" height="12" rx="6" fill={i % 2 ? "#fff" : GRA} strokeWidth="3" />)}<path d="M4 46h56M54 41l6 5-6 5" /></>,
+  broms: <><path d="M5 20h30c8 0 10 6 8 14" strokeWidth="6" stroke="#3d4f49" /><path d="M12 36h20c8 0 12-4 14-10" strokeWidth="5" stroke="#8fa39b" />{pil("M20 58V44M14 50l6-6 6 6")}</>,
+  ringklocka: <>{P("M10 42C10 12 54 12 54 42z", GUL)}{Q(6, 42, 52, 7, 3, GRA)}{C(32, 16, 4, ROD)}<path d="M6 20l-4-6M58 20l4-6M12 11L9 5M52 11l3-6" strokeWidth="3" /></>,
+  ensam: <>{person(14, 30, GRA, 1)}{person(44, 12, GUL, .8)}{person(56, 24, BLA, .8)}{person(38, 28, ROD, .8)}<path d="M25 8v50" strokeDasharray="4 5" strokeWidth="1.800" /></>,
 };
 
 // Bilder som ritas av ett värde: "n:7" prickar i tio rutor, "t:abc" text, "k:3.5" klocka (halv fyra), "m:5" mynt, "s:100" sedel

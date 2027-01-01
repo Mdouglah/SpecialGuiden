@@ -5,11 +5,12 @@ import verklighet from "./verklighet.js";
 import matematik from "./matematik.js";
 import no from "./no.js";
 import so from "./so.js";
+import yngre from "./yngre.js";
 import motorik from "./motorik.js";
 import estetisk from "./estetisk.js";
 
 export default function delade(forsta) {
-  const alla = { ...vardag, ...verklighet, ...matematik, ...no, ...so, ...motorik, ...estetisk, ...forsta };
+  const alla = { ...vardag, ...verklighet, ...matematik, ...no, ...so, ...yngre, ...motorik, ...estetisk, ...forsta };
   const KOPPLINGAR = {
     "NO/Hygien i vardagen": ["Vardagsaktiviteter/Hygien – tvätta händer och tänder", ["Kropp och hälsa"], "Vanliga sjukdomar och hur de kan förebyggas."],
     "NO/Årstider": ["Verklighetsuppfattning/Natur och årstider", ["Natur, miljö och samhälle"], "Biologisk mångfald, kretslopp och människans ansvar för naturen."],
@@ -25,6 +26,10 @@ export default function delade(forsta) {
     "Biologi/Kroppen förändras i puberteten": ["NO/Kroppen förändras i puberteten"],
     "Samhällskunskap/Regler och lagar": ["SO/Regler och lagar"],
     "Samhällskunskap/Samhällsservice": ["Verklighetsuppfattning/Enkla samhällsfunktioner", ["Att leva i Sverige"], "Välfärden och det politiska systemet."],
+    "Historia/Stenåldern": ["SO/Stenåldern"],
+    "SO/Vikingatiden": ["Historia/Vikingatiden"],
+    "Samhällskunskap/Barns rättigheter": ["SO/Barns rättigheter"],
+    "Samhällskunskap/Sveriges nationella minoriteter": ["SO/Sveriges nationella minoriteter"],
     "Bild/Collage och klipp-klistra": ["Estetisk verksamhet/Collage", ["Bildframställning", "Tekniker, verktyg och material"], "Berättande bilder, tvådimensionellt arbete och vad som gäller när man använder andras bilder."],
     "Bild/Digitalt bildskapande": ["Estetisk verksamhet/Digitalt skapande", ["Bildframställning", "Tekniker, verktyg och material"], "Foto, film och digital bearbetning, samt rättigheter, skyldigheter och etik när bilder sprids."],
     "Musik/Spela enkla instrument": ["Estetisk verksamhet/Spela enkla instrument", ["Musicerande och musikskapande", "Musikens verktyg"], "Spel och improvisation, olika sorters instrument och hörselvård."],

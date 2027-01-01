@@ -358,6 +358,7 @@ for (const [amne, koder] of Object.entries(MOMENT)) for (const [kod, moment] of 
 // Ger { gor, lgra } för en lektion i en årskurs, null för 7–9 (lektionen visas som den är) och undefined om den inte passar.
 export function forArskurs(nyckel, lektion, stadium) {
   if (!lektion) return undefined;
+  if (lektion.stadium) return lektion.stadium === stadium ? null : undefined; // skriven direkt för den årskursen
   if (stadium === "H" || !stadium) return null;
   const gor = GOR[lektion.id]?.[stadium], kurs = INDEX[nyckel]?.[stadium];
   return gor && kurs ? { gor: gor.split("|"), lgra: { rubriker: [kurs[0]], innehall: kurs[1] } } : undefined;
