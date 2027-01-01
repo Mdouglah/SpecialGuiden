@@ -30,13 +30,24 @@ function Blad({ b }) {
     <table className="fl-tabell"><thead><tr><th>Jag ska köpa</th><th>Pris</th><th>Klart</th></tr></thead>
       <tbody>{Array.from({ length: b.antal }, (_, i) => <tr key={i}><td /><td /><td><i /></td></tr>)}</tbody></table>
   );
-  if (b.typ === "mall") return <div className="fl-mall">{b.rader.map(t => <div key={t}><strong>{t}:</strong><span /></div>)}</div>;
+  if (b.typ === "mall") return <div className="fl-mall">{b.rader.map(t => <div key={t}><strong>{/[?!]$/.test(t) ? t : `${t}:`}</strong><span /></div>)}</div>;
   if (b.typ === "vecka") return <div className="fl-vecka">{DAGAR.map(([id, namn, farg]) => <div key={id}><strong style={{ background: farg, color: ["ons", "fre", "lor"].includes(id) ? "#16332c" : "#fff" }}>{namn}</strong><span /></div>)}</div>;
   if (b.typ === "lat") return <><p>{b.info || `Lägg eller rita ett kort i varje ruta. Spela från 1 till ${b.antal}.`}</p><div className={`fl-lat fl-lat-${[3, 6].includes(b.antal) ? "sex" : b.antal <= 4 ? "stor" : "liten"}`}>{Array.from({ length: b.antal }, (_, i) => <div key={i}>{i + 1}</div>)}</div></>;
   if (b.typ === "linjer") return <svg className="fl-linjer" viewBox="0 0 180 200" fill="none" stroke="#16332c" strokeWidth="2.500" strokeLinecap="round">{[
     "M15 20h150", "M15 50h150", "M15 92l25-20 25 20 25-20 25 20 25-20 25 20", "M15 130c12-28 25-28 37 0s25 28 38 0 25-28 37 0 25 28 38 0", "M45 155a18 18 0 1 0 .1 0M110 155h40v36h-40z"].map(d => <path key={d} d={d} />)}</svg>;
-  if (b.typ === "cirklar") return <><p>Färglägg mönstret. Trä sedan pärlorna i samma ordning.</p><svg className="fl-linjer" viewBox="0 0 180 130" fill="none" stroke="#16332c" strokeWidth="1.500">{[20, 65, 110].map(y => <g key={y}><path d={`M4 ${y}h172`} />{[0, 1, 2, 3, 4, 5, 6, 7].map(x => <circle key={x} cx={17 + x * 21} cy={y} r="9" fill="#fff" />)}</g>)}</svg></>;
+  if (b.typ === "cirklar") return <><p>Färglägg mönstret. Bygg eller trä det sedan i samma ordning.</p><svg className="fl-linjer" viewBox="0 0 180 130" fill="none" stroke="#16332c" strokeWidth="1.500">{[20, 65, 110].map(y => <g key={y}><path d={`M4 ${y}h172`} />{[0, 1, 2, 3, 4, 5, 6, 7].map(x => <circle key={x} cx={17 + x * 21} cy={y} r="9" fill="#fff" />)}</g>)}</svg></>;
   if (b.typ === "rutnat") return <><p>Rita rummet uppifrån. Börja med dörren. Sätt ett kryss där skatten är.</p><svg className="fl-linjer" viewBox="0 0 180 200" fill="none" stroke="#16332c" strokeWidth=".500">{Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${i * 20} 0v200`} />)}{Array.from({ length: 11 }, (_, i) => <path key={`r${i}`} d={`M0 ${i * 20}h180`} />)}<rect x="1" y="1" width="178" height="198" strokeWidth="2.500" /></svg></>;
+  if (b.typ === "tioram") return <div className="fl-ramar">{[0, 1, 2].map(i => <div key={i} className="fl-tioram">{Array.from({ length: 10 }, (_, j) => <i key={j} />)}</div>)}</div>;
+  if (b.typ === "tioram2") return <><p>Fyll den övre ramen med tio. Lägg resten i den undre. Skriv talet.</p><div className="fl-ramar">{[0, 1].map(i => <div key={i} className="fl-tioram">{Array.from({ length: 10 }, (_, j) => <i key={j} />)}</div>)}</div><p className="fl-stor">10 och ____ är ____</p></>;
+  if (b.typ === "raknarutor") return <div className="fl-rakna">{[0, 1, 2, 3].map(i => <div key={i}><div className="fl-ritruta">Rita</div><p className="fl-stor">____ {b.data} ____ = ____</p></div>)}</div>;
+  if (b.typ === "klockor") return <div className="fl-klockor">{["3.00", "6.00", "9.00", "2.30", "7.30", "11.30"].map(t => <figure key={t}><svg viewBox="0 0 64 64" fill="none" stroke="#16332c" strokeWidth="1.500">
+    <circle cx="32" cy="32" r="29" />{[...Array(12)].map((_, i) => { const a = (i + 1) * Math.PI / 6; return <text key={i} x={32 + 23 * Math.sin(a)} y={34.500 - 23 * Math.cos(a)} textAnchor="middle" fontSize="7" fill="#16332c" stroke="none">{i + 1}</text>; })}<circle cx="32" cy="32" r="1.500" fill="#16332c" /></svg><figcaption>{t}</figcaption></figure>)}</div>;
+  if (b.typ === "mattabell") return <table className="fl-tabell fl-matt"><thead><tr><th>Sak</th><th>Jag gissar</th><th>Jag mäter</th></tr></thead><tbody>{[1, 2, 3, 4, 5, 6].map(i => <tr key={i}><td /><td /><td /></tr>)}</tbody></table>;
+  if (b.typ === "manad") return <><p className="fl-stor">Månad: ________________</p><table className="fl-tabell fl-manad"><thead><tr>{["må", "ti", "on", "to", "fr", "lö", "sö"].map(d => <th key={d}>{d}</th>)}</tr></thead><tbody>{[1, 2, 3, 4, 5, 6].map(i => <tr key={i}>{[1, 2, 3, 4, 5, 6, 7].map(j => <td key={j} />)}</tr>)}</tbody></table></>;
+  if (b.typ === "former") return <svg className="fl-linjer" viewBox="0 0 180 210" fill="none" stroke="#16332c" strokeWidth="2">{["M35 10l28 48H7z", "M110 10h48v48h-48z", "M10 80h66v34H10z", "M104 78l66 8-58 30z", "M68 165a26 26 0 1 0-52 0 26 26 0 0 0 52 0z", "M134 138l27 20-10 32h-34l-10-32z"].map(d => <path key={d} d={d} />)}</svg>;
+  if (b.typ === "diagram") return <><p>Skriv ett svar under varje stapel. Färglägg en ruta för varje röst.</p><div className="fl-diagram">{Array.from({ length: 40 }, (_, i) => <i key={i} />)}</div><div className="fl-diagram fl-etikett">{[1, 2, 3, 4].map(i => <span key={i} />)}</div></>;
+  if (b.typ === "bingo") return <div className="fl-bingo">{[[3, 11, 7, 20, 14, 1], [12, 5, 18, 9, 2, 16], [8, 15, 10, 13, 4, 19], [6, 17, 20, 1, 12, 15]].map((k, i) => <div key={i}>{k.map(t => <b key={t}>{t}</b>)}</div>)}</div>;
+  if (b.typ === "ordbok") return <table className="fl-tabell fl-ordbok"><thead><tr><th>Bild</th><th>På svenska</th><th>På mitt språk</th></tr></thead><tbody>{[1, 2, 3, 4, 5, 6].map(i => <tr key={i}><td /><td /><td /></tr>)}</tbody></table>;
   return null;
 }
 
@@ -68,7 +79,7 @@ function somText(l, amne, nivaer, behov) {
 }
 
 // ─── FÄRDIG LEKTION ───────────────────────────────────────────────────────────
-export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning, farger, ikoner, valdaBehov, onBehov, resurser }) {
+export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning, farger, ikoner, valdaBehov, onBehov, resurser, arAmne }) {
   const [niva, setNiva] = useState(nivaer[0]);
   const [visatBlad, setVisatBlad] = useState(null);
   const [kopierad, setKopierad] = useState(false);
@@ -187,7 +198,7 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
         <details className="fl-ruta"><summary><h3>Koppling till Lgra22</h3></summary>
           <p><strong>Centralt innehåll, årskurs 7–9:</strong> {l.lgra.rubriker.join(" och ")}. Med egna ord: {l.lgra.innehall}</p>
           <p><strong>Ur syftet:</strong> ”{lgra.citat}” <span className="fl-liten">{lgra.kalla}</span></p>
-          <p>De tre nivåerna är Specialguidens egna. I Lgra22 bedöms ämnesområden som grundläggande eller fördjupade kunskaper i slutet av årskurs 9, efter elevens förutsättningar.</p>
+          <p>De tre nivåerna är Specialguidens egna. {arAmne ? "I Lgra22 finns betygskriterier för ämnena i slutet av årskurs 9. Jämför med dem när du bedömer." : "I Lgra22 bedöms ämnesområden som grundläggande eller fördjupade kunskaper i slutet av årskurs 9, efter elevens förutsättningar."}</p>
         </details>
       </div>
 

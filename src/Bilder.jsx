@@ -209,13 +209,39 @@ const B = {
   skulptur: <>{Q(14, 48, 36, 11, 2, GRA)}{P("M24 48c-10-12 4-16 1-26-2-10 14-16 18-5 3 9-8 11-4 18 3 5 5 8 1 13z", "#c9785f")}</>, ihop: <>{C(18, 32, 12, GUL)}{C(46, 32, 12, BLA)}{pil("M18 12h8M46 12h-8")}<path d="M28 32h8" strokeWidth="5" /></>,
   stor: C(32, 32, 25, G), liten: <>{C(32, 32, 7, G)}<circle cx="32" cy="32" r="25" strokeDasharray="4 5" strokeWidth="1.500" /></>, collage: <>{Q(5, 7, 54, 50, 3, "#fff")}<g transform="rotate(-9 20 24)">{Q(10, 14, 21, 19, 1, BLA)}</g><g transform="rotate(8 44 25)">{Q(34, 14, 19, 22, 1, ROD)}</g>{P("M15 50l12-17 11 17z", GUL)}{C(45, 44, 7, G)}</>,
   lim: <>{Q(21, 21, 22, 37, 3, GUL)}{Q(24, 7, 16, 14, 3, "#fff")}<path d="M21 31h22M21 49h22" /></>, sjunga: <>{C(25, 34, 18, HUD)}{prick(19, 29)}{prick(31, 29)}<ellipse cx="25" cy="42" rx="5" ry="6" fill={ROD} />{not(45, 9, .8)}</>,
+  // ── Matematik och engelska
+  lika: <path d="M14 24h36M14 40h36" strokeWidth="6" />, linjal: <>{Q(3, 22, 58, 20, 3, GUL)}<path d="M9 22v10M17 22v6M25 22v10M33 22v6M41 22v10M49 22v6M56 22v10" /></>,
+  vag: <>{P("M10 34h44l5 23H5z", LILA)}{Q(23, 41, 18, 10, 2, "#fff")}{P("M12 27h40v6H12z", GRA)}{C(32, 17, 9, ROD)}</>, kvadrat: Q(10, 10, 44, 44, 1, BLA), rektangel: Q(4, 18, 56, 28, 1, LILA), triangelform: P("M32 7l27 48H5z", GUL),
+  kub: <>{P("M10 22l22-11 22 11v22L32 56 10 44z", G)}<path d="M10 22l22 11 22-11M32 33v23" /></>, diagram: <><path d="M8 6v50h50" strokeWidth="3.500" />{Q(14, 32, 10, 24, 0, ROD)}{Q(28, 16, 10, 40, 0, GUL)}{Q(42, 40, 10, 16, 0, BLA)}</>,
+  ilada: <>{C(32, 28, 10, ROD)}{P("M10 28h44l-4 28H14z", BRUN)}<path d="M6 28h52" /></>, palada: <>{C(32, 15, 10, ROD)}{Q(12, 26, 40, 32, 2, BRUN)}</>, underlada: <>{Q(10, 6, 44, 20, 2, BRUN)}<path d="M14 26v32M50 26v32" strokeWidth="4" />{C(32, 47, 10, ROD)}</>,
+  bakom: <>{C(44, 22, 12, ROD)}{Q(8, 22, 38, 34, 2, BRUN)}</>, bredvid: <>{Q(4, 20, 34, 36, 2, BRUN)}{C(51, 46, 10, ROD)}</>, framfor: <>{Q(14, 8, 38, 36, 2, BRUN)}{C(30, 46, 12, ROD)}</>,
+  gronfarg: C(32, 32, 23, "#3c8a4e"), svartfarg: C(32, 32, 23, "#1a1a1a"),
+  huvud: <>{C(32, 30, 20, HUD)}{prick(25, 27)}{prick(39, 27)}<path d="M26 39c3 4 9 4 12 0" />{P("M12 28C12 2 52 2 52 28 44 14 20 14 12 28z", BRUN)}</>, arm: P("M6 50c0-9 12-10 20-12l10-24c2-5 10-3 9 3-1 10 1 15 9 20 8 6 4 20-7 21-14 2-41 3-41-8z", HUD),
+  ben: P("M22 4h20c2 15-1 24-2 34 0 8 1 12 8 15 5 2 4 7 0 7H25c-3 0-4-2-4-6 2-20-2-30 1-50z", HUD), mun: <>{P("M6 31c8-10 17-14 26-8 9-6 18-2 26 8-8 13-17 18-26 18S14 44 6 31z", ROD)}{P("M14 31c12-3 24-3 36 0-10 6-26 6-36 0z", "#fff")}</>,
+  mage: <>{troja}<circle cx="32" cy="38" r="8" fill={ROD} /><path d="M32 24v-3M46 38h3M15 38h3" strokeWidth="3" /></>,
+  hund: <>{P("M15 20c8-9 26-9 34 0 5 14 1 34-17 34S10 34 15 20z", BRUN)}{P("M16 17C5 15 2 34 9 41c6 0 8-10 9-19zM48 17c11-2 14 17 7 24-6 0-8-10-9-19z", "#8a5a36")}{prick(25, 29, 2.300)}{prick(39, 29, 2.300)}{P("M28 38h8l-4 5z", M)}<path d="M32 43v4M26 48c3 3 9 3 12 0" /></>,
+  hast: <>{P("M22 60c2-12-4-17-10-17-6-1-7-7-4-10l16-16 2-10 7 7c13 2 20 18 21 46z", BRUN)}<path d="M33 14c9 8 13 22 13 44" strokeWidth="5" />{prick(25, 25)}{prick(12, 36, 1.500)}</>,
+  ko: <>{P("M18 18h28l4 20c0 12-8 20-18 20S14 50 14 38z", "#fff")}{P("M18 18h13l-4 16-11-3z", M)}{P("M17 21L4 18c0 8 6 11 12 10zM47 21l13-3c0 8-6 11-12 10z", HUD)}<path d="M20 18c-5-2-6-6-5-11M44 18c5-2 6-6 5-11" />{prick(41, 29)}<circle cx="24" cy="29" r="2" fill="#fff" stroke="none" /><ellipse cx="32" cy="46" rx="13" ry="9" fill="#f2a7c3" />{prick(28, 46)}{prick(36, 46)}</>,
+  fisk: <>{P("M4 32c12-19 32-19 42 0-10 19-30 19-42 0z", BLA)}{P("M44 32l16-13v26z", BLA)}{prick(15, 29)}<path d="M25 22c4 6 4 14 0 20" /></>, gris: <>{P("M15 18L10 7l14 6zM49 18l5-11-14 6z", "#f2a7c3")}{C(32, 34, 22, "#f2a7c3")}{prick(23, 29)}{prick(41, 29)}<ellipse cx="32" cy="41" rx="10" ry="7" fill="#e98aae" />{prick(28, 41)}{prick(36, 41)}</>,
+  ris: <>{P("M14 31c0-18 36-18 36 0z", "#fff")}{P("M6 31h52c0 15-9 24-26 24S6 46 6 31z", BLA)}<path d="M25 22l3 2M33 19l3 2M39 25l3 1M29 27l3 1" /></>, kyckling: <>{P("M12 30C12 8 46 6 48 27c1 13-12 18-21 17C18 44 12 40 12 30z", BRUN)}<path d="M40 41l11 11" strokeWidth="6" stroke="#fff" /><path d="M38 44l11 11M43 39l11 11" />{C(54, 51, 4, "#fff")}{C(50, 56, 4, "#fff")}</>,
+  agg: <>{P("M4 36c-2-14 12-14 18-22 9-9 20-1 22 7 14 0 20 14 12 24-9 12-20 3-28 9-11 5-22-4-24-18z", "#fff")}{C(31, 33, 10, GUL)}</>, glass: <>{P("M18 30h28L32 61z", BRUN)}<path d="M22 38l16 9M42 38l-16 9" />{C(23, 23, 10, "#f2a7c3")}{C(41, 23, 10, "#fff")}{C(32, 13, 10, GUL)}</>,
 };
 
-export const harBild = (id) => id in B;
+// Bilder som ritas av ett värde: "n:7" prickar i tio rutor, "t:abc" text, "k:3.5" klocka (halv fyra), "m:5" mynt, "s:100" sedel
+function ritad(id) {
+  const [typ, v] = [id[0], id.slice(2)];
+  if (typ === "n") return <>{Array.from({ length: 10 }, (_, i) => <g key={i}><rect x={2 + (i % 5) * 12} y={18 + Math.floor(i / 5) * 14} width="12" height="14" fill="#fff" strokeWidth="1.600" />{i < Number(v) && <circle cx={8 + (i % 5) * 12} cy={25 + Math.floor(i / 5) * 14} r="4.200" fill={ROD} strokeWidth="1.400" />}</g>)}</>;
+  if (typ === "k") { const t = Number(v), h = (t % 12) * 30 * Math.PI / 180, m = (t % 1) * 2 * Math.PI; return <>{C(32, 32, 28, "#fff")}{[...Array(12)].map((_, i) => { const a = (i + 1) * Math.PI / 6; return <text key={i} x={32 + 21.500 * Math.sin(a)} y={35 - 21.500 * Math.cos(a)} textAnchor="middle" fontSize="8" fontWeight="600" fontFamily="'DM Sans',Arial,sans-serif" fill={M} stroke="none">{i + 1}</text>; })}<path d={`M32 32L${32 + 10 * Math.sin(h)} ${32 - 10 * Math.cos(h)}`} stroke={ROD} strokeWidth="4.500" /><path d={`M32 32L${32 + 16 * Math.sin(m)} ${32 - 16 * Math.cos(m)}`} strokeWidth="2.600" />{prick(32, 32)}</>; }
+  if (typ === "m") return <>{C(32, 32, v === "10" ? 18 : v === "5" ? 21 : 17, v === "1" || v === "2" ? "#d08a5a" : GUL)}{text(v, 32, 40, 22)}</>;
+  if (typ === "s") return <>{Q(3, 16, 58, 32, 2, { 20: LILA, 50: "#f0a24a", 100: BLA, 200: G, 500: ROD }[v] || GRA)}{text(v, 32, 40, 21)}</>;
+  return <>{Q(4, 10, 56, 44, 6, "#fff")}{text(v, 32, v.length > 4 ? 37 : 42, v.length > 6 ? 11 : v.length > 4 ? 14 : v.length > 2 ? 22 : 30)}</>;
+}
+
+export const harBild = (id) => id in B || id[1] === ":";
 
 export default function Bild({ id, alt = "", storlek = 64 }) {
   return (
     <svg viewBox="0 0 64 64" width={storlek} height={storlek} role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true}
-      fill="none" stroke={M} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">{B[id] || null}</svg>
+      fill="none" stroke={M} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">{id[1] === ":" ? ritad(id) : B[id] || null}</svg>
   );
 }

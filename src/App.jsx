@@ -13,6 +13,7 @@ import FardigLektion, { BehovVal } from "./FardigLektion.jsx";
 // kalla = var citatet står. Sidnumret är det som är tryckt på sidan.
 const LGRA22 = {
   "Svenska": { kort: "Eleven ska utveckla förmåga att kommunicera i tal och skrift och möta olika typer av texter.", citat: "Undervisningen ska stimulera elevernas intresse för att läsa och skriva.", kalla: "Kursplanen i svenska, syfte. Lgra22, s. 143." },
+  "Svenska som andraspråk": { kort: "Eleven ska utveckla sitt svenska språk och tilltro till att använda det i olika sammanhang.", citat: "Undervisningen ska också bidra till att eleverna utvecklar kunskaper om olika former av sakprosa.", kalla: "Kursplanen i svenska som andraspråk, syfte. SKOLFS 2011:28." },
   "Matematik": { kort: "Eleven ska utveckla förmåga att använda matematik för att beskriva och lösa problem i vardagen.", citat: "Undervisningen ska bidra till att eleverna utvecklar tilltro till sin förmåga att använda matematik i vardagslivet.", kalla: "Kursplanen i matematik, syfte. Lgra22, s. 42." },
   "NO": { kort: "Eleven ska utveckla kunskaper om naturen och enkla naturvetenskapliga samband kopplade till vardagen.", citat: "Undervisningen ska bidra till att eleverna utvecklar kunskaper i biologi, fysik och kemi.", kalla: "Kursplanen i naturorienterande ämnen, syfte. Lgra22, s. 103." },
   "SO": { kort: "Eleven ska utveckla kunskaper om samhälle, historia och hur människor lever och samarbetar.", citat: "Eleverna ska ges möjligheter att utveckla kunskaper om olika samhällsförhållanden, demokrati och mänskliga rättigheter, religion och livsåskådning samt om geografiska och historiska förhållanden.", kalla: "Kursplanen i samhällsorienterande ämnen, syfte. Lgra22, s. 109." },
@@ -40,6 +41,7 @@ const LGRA22 = {
 const AMNEN = {
   "Ämnen (Lgra22)": {
     "Svenska": { "Läsning och förståelse": ["Läsa enkla ord och meningar","Läsförståelse med bildstöd","Läsa och återberätta","Faktatexter på enkel nivå","Lässtrategier med stöd"], "Skrivning och kommunikation": ["Skriva sitt namn","Skriva enkla meningar","Digitalt skrivande","Kommunicera med text och bild","Använda tangentbord och surfplatta"], "Tala och lyssna": ["Berätta om sig själv","Lyssna och följa instruktioner","Samtala i grupp","Använda AKK i samtal","Ställa och svara på frågor"] },
+    "Svenska som andraspråk": { "Ord och begrepp": ["Nya ord med bild och modersmål","Ord i klassrummet","Vardagsord – kläder, mat och kropp"], "Tala och lyssna": ["Presentera sig och fråga","Förstå instruktioner på svenska","Uttal och språkljud"], "Läsa och skriva": ["Läsförståelse med bildstöd","Faktatexter på enkel nivå","Skriva enkla meningar"] },
     "Matematik": { "Tal och räkning": ["Räkna 1–10","Räkna 1–20","Addition med konkret material","Subtraktion med konkret material","Pengar och betalning i vardagen"], "Mätning och tid": ["Klockan – hel och halv","Dagar och veckor","Mäta längd med linjal","Väga föremål","Kalender och planering"], "Geometri och mönster": ["Känna igen former","Sortera och kategorisera","Enkla mönster","Rumslig förståelse"] },
     "NO": { "Kropp och hälsa": ["Kroppens delar","Sunda vanor – mat och sömn","Hygien i vardagen","Känslor och välmående","Kroppen vid rörelse"], "Natur och miljö": ["Årstider","Djur och natur nära oss","Väder och klimat","Källsortering och miljö","Vatten och naturresurser"] },
     "SO": { "Samhälle och vardag": ["Familjen och hemmet","Regler och lagar","Att handla och betala","Kollektivtrafik och samhällsservice","Demokrati på enkel nivå"], "Historia och traditioner": ["Högtider och traditioner","Tid – dåtid och nutid","Hur levde man förr?","Svenska traditioner"] },
@@ -67,7 +69,7 @@ const AMNEN = {
 };
 
 // ─── KONSTANTER ───────────────────────────────────────────────────────────────
-const OMRADESBILD = { "Kommunikation": "prata", "Motorik": "boll", "Vardagsaktiviteter": "hus", "Verklighetsuppfattning": "klocka", "Estetisk verksamhet": "pensel" };
+const OMRADESBILD = { "Svenska": "bok", "Svenska som andraspråk": "ord", "Matematik": "t:123", "Engelska": "t:ABC", "Kommunikation": "prata", "Motorik": "boll", "Vardagsaktiviteter": "hus", "Verklighetsuppfattning": "klocka", "Estetisk verksamhet": "pensel" };
 const OMRADEN = "Ämnesområden (Lgra22)";
 const NIVA_LABELS = ["Tidig utvecklingsnivå", "Grundläggande", "Utvecklad"];
 const NIVA_FARG = ["#6f5f8f", "#a4533c", "#2f6b5a"]; // Norvays lila, terrakotta och gröna (kontrast minst 4,5:1)
@@ -389,7 +391,7 @@ function LektionKort({ l, onKopiera, onPrint, kopieradT }) {
 
 // ─── GUIDAT LÄGE ──────────────────────────────────────────────────────────────
 function GuidatLage({ onBack, start }) {
-  const [amnesgrupp, setAmnesgrupp] = useState(start ? OMRADEN : null);
+  const [amnesgrupp, setAmnesgrupp] = useState(start ? Object.keys(AMNEN).find(g => AMNEN[g][start.split("/")[0]]) : null);
   const [amne, setAmne] = useState(start ? start.split("/")[0] : null);
   const [omrade, setOmrade] = useState(null);
   const [kapitel, setKapitel] = useState(null);
@@ -415,7 +417,7 @@ function GuidatLage({ onBack, start }) {
   function genereraLektion(v = 0, behov = valdaBehov) {
     setValdaBehov(behov);
     const nyckel = `${amne}/${aktivtKapitel}`;
-    if (amnesgrupp === OMRADEN && LEKTIONER[nyckel]) { setFardig(nyckel); window.scrollTo(0, 0); return; }
+    if (LEKTIONER[nyckel]) { setFardig(nyckel); window.scrollTo(0, 0); return; }
     setLektion(buildLektion(amnesgrupp, amne, omrade, aktivtKapitel, valdaNivaer, v));
     setVariant(v);
     window.scrollTo(0, 0);
@@ -506,7 +508,7 @@ function GuidatLage({ onBack, start }) {
               <h2 style={{ color: "var(--sg-text)", fontSize: "1rem", marginTop: "1rem" }}>Välj moment</h2>
               {!anvandEget && <>
                 <div style={{ display: "grid", gap: ".35rem", maxHeight: 240, overflowY: "auto", paddingRight: 4, marginBottom: ".7rem" }}>
-                  {kapitel_lista.map(c => <button key={c} className={`cbtn${kapitel === c && !anvandEget ? " on" : ""}`} onClick={() => { setKapitel(c); setEgetKapitel(""); }}>📖 {c}{amnesgrupp === OMRADEN && LEKTIONER[`${amne}/${c}`] && <span className="fl-marke">Färdig lektion</span>}</button>)}
+                  {kapitel_lista.map(c => <button key={c} className={`cbtn${kapitel === c && !anvandEget ? " on" : ""}`} onClick={() => { setKapitel(c); setEgetKapitel(""); }}>📖 {c}{LEKTIONER[`${amne}/${c}`] && <span className="fl-marke">Färdig lektion</span>}</button>)}
                 </div>
                 <button onClick={() => { setAnvandEget(true); setKapitel(null); }} style={{ background: "none", border: "2px dashed var(--sg-gron-kant)", borderRadius: 10, padding: ".6rem 1rem", cursor: "pointer", fontFamily: "var(--sg-font)", fontSize: ".85rem", color: "var(--sg-text-dampad)", width: "100%", textAlign: "center" }}>✏️ Skriv in eget moment</button>
               </>}
@@ -544,7 +546,7 @@ function GuidatLage({ onBack, start }) {
           <div className="fi">
             <FardigLektion key={fardig} l={LEKTIONER[fardig]} amne={fardig.split("/")[0]} lgra={LGRA22[fardig.split("/")[0]]}
               nivaer={NIVA_LABELS.filter(n => valdaNivaer.includes(n))} beskrivning={NIVA_BESKRIVNING} farger={NIVA_FARG} ikoner={NIVA_IKONER} alla={NIVA_LABELS}
-              valdaBehov={valdaBehov} onBehov={toggleBehov}
+              valdaBehov={valdaBehov} onBehov={toggleBehov} arAmne={!AMNEN[OMRADEN][fardig.split("/")[0]]}
               resurser={<ResurserKort amne={fardig.split("/")[0]} kapitel={LEKTIONER[fardig].rubrik} />} />
             <div className="fl-skarm" style={{ textAlign: "center", margin: "1rem 0 2rem" }}>
               <button className="gbtn sec" onClick={reset}>🔄 Ny genomgång</button>
@@ -620,8 +622,10 @@ export default function SpecialGuiden() {
 
         <section className="fl-start" aria-labelledby="fl-start-rubrik">
           <h2 id="fl-start-rubrik">Färdiga lektioner</h2>
-          {Object.keys(AMNEN[OMRADEN]).map(omr => {
-            const lista = Object.values(AMNEN[OMRADEN][omr]).flat().filter(m => LEKTIONER[`${omr}/${m}`]);
+          {[OMRADEN, "Ämnen (Lgra22)"].map(grupp => <div key={grupp}><h3>{grupp === OMRADEN ? "Ämnesområden" : "Ämnen"}</h3>
+          {Object.keys(AMNEN[grupp]).map(omr => {
+            const lista = Object.values(AMNEN[grupp][omr]).flat().filter(m => LEKTIONER[`${omr}/${m}`]);
+            if (!lista.length) return null;
             return (
               <details key={omr} name="fl-omraden">
                 <summary><span className="fl-start-bild"><Bild id={OMRADESBILD[omr]} storlek={44} /></span><span><strong>{omr}</strong><small>{lista.length} lektioner</small></span></summary>
@@ -634,6 +638,7 @@ export default function SpecialGuiden() {
               </details>
             );
           })}
+          </div>)}
         </section>
 
         <ElevIFara />
@@ -641,7 +646,7 @@ export default function SpecialGuiden() {
         <div style={{ background: "var(--sg-kort)", borderRadius: 12, padding: ".9rem 1rem", border: "1px solid var(--sg-gron-ljus)", marginBottom: "1.2rem", textAlign: "left" }}>
           <p style={{ margin: "0 0 .4rem", color: "var(--sg-t-gron)", fontSize: ".78rem", fontWeight: 700 }}>🌟 Vad Specialguiden ger dig:</p>
           <ul style={{ margin: 0, paddingLeft: "1.2rem" }}>
-            {["49 färdiga lektioner i de fem ämnesområdena, med bildkort att skriva ut", "Genomgångar anpassade till Lgra22", "Tre nivåer: Tidig, Grundläggande, Utvecklad", "AKK-tips och bildstödstrategier", "Anpassningar efter elevernas behov", "Resurser från SPSM, Widgit och Dart"].map((item, i) => (
+            {[`${new Set(Object.values(LEKTIONER).map(l => l.id)).size} färdiga lektioner med bildkort att skriva ut`, "Genomgångar anpassade till Lgra22", "Tre nivåer: Tidig, Grundläggande, Utvecklad", "AKK-tips och bildstödstrategier", "Anpassningar efter elevernas behov", "Resurser från SPSM, Widgit och Dart"].map((item, i) => (
               <li key={i} style={{ fontSize: ".78rem", color: "var(--sg-text)", marginBottom: ".2rem", lineHeight: 1.5 }}>{item}</li>
             ))}
           </ul>

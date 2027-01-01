@@ -11,6 +11,10 @@ import kommunikation from "./lektioner/kommunikation.js";
 import motorik from "./lektioner/motorik.js";
 import verklighet from "./lektioner/verklighet.js";
 import estetisk from "./lektioner/estetisk.js";
+import svenska from "./lektioner/svenska.js";
+import matematik from "./lektioner/matematik.js";
+import engelska from "./lektioner/engelska.js";
+import sva from "./lektioner/sva.js";
 
 const TIDIG = "Tidig utvecklingsnivå", GRUND = "Grundläggande", UTV = "Utvecklad";
 
@@ -242,4 +246,5 @@ export const LEKTIONER = {
     vidare: ["Använd Spela och Tyst som signal i andra lektioner, till exempel när ni ska samlas.", "Låt eleven visa sin låt för hemmet genom att ta med korten.", "Nästa steg: följa en enkel takt, spela till en låt som eleven valt eller göra musik digitalt."],
   },
   ...vardag, ...kommunikation, ...motorik, ...verklighet, ...estetisk,
+  ...svenska, ...sva, ...matematik, ...engelska,
 };

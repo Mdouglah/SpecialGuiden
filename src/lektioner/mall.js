@@ -16,6 +16,8 @@ function blad(t, lektion) {
     else if (typ === "text") b.kort = rest.split("/").map(y => y.trim());
     else if (typ === "mall") b.rader = rest.split("/").map(y => y.trim());
     else if (typ === "lat") { b.antal = Number(rest); b.info = info; }
+    else if (typ === "prislista") b.antal = Number(rest);
+    else b.data = rest;
     return b;
   });
 }
