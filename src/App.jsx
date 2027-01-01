@@ -1,6 +1,10 @@
 import { useState, useRef } from "react";
 import { NorvayFooter } from "./NorvayBar.jsx";
 import { HjalpRad, HjalpRuta } from "./Hjalpruta.jsx";
+import { BEHOV } from "./behov.js";
+import { LEKTIONER } from "./lektioner.js";
+import Bild from "./Bilder.jsx";
+import FardigLektion, { BehovVal } from "./FardigLektion.jsx";
 
 // ─── LGRA22 KURSPLANKOPPLINGAR ───────────────────────────────────────────────
 // kort  = sammanfattning med egna ord.
@@ -63,6 +67,7 @@ const AMNEN = {
 };
 
 // ─── KONSTANTER ───────────────────────────────────────────────────────────────
+const OMRADEN = "Ämnesområden (Lgra22)";
 const NIVA_LABELS = ["Tidig utvecklingsnivå", "Grundläggande", "Utvecklad"];
 const NIVA_FARG = ["#6f5f8f", "#a4533c", "#2f6b5a"]; // Norvays lila, terrakotta och gröna (kontrast minst 4,5:1)
 const NIVA_IKONER = ["🌱", "🌿", "🌳"];
@@ -99,106 +104,21 @@ const TIPS_SPECIAL = [
   ["Bygg in rörelsepauser – korta och strukturerade","Använd elevens intressen som ingång till momentet","Fotografera elevens arbete – bra grund för dokumentation och IUP"],
 ];
 
-// ─── NPF-PROFILER ─────────────────────────────────────────────────────────────
-const NPF_PROFILER = [
-  { id: "adhd", label: "ADHD / ADD", emoji: "🔵", undertitel: "Uppmärksamhet, impuls", farg: "#1565c0", bgFarg: "#e3f2fd", textFarg: "#0d3a6e" },
-  { id: "ast", label: "Autismspektrum (AST)", emoji: "🟡", undertitel: "Struktur, tydlighet", farg: "#f57c00", bgFarg: "#fff8e1", textFarg: "#6d3a00" },
-  { id: "dyslexi", label: "Dyslexi", emoji: "🔴", undertitel: "Läsning, skrivning", farg: "#c62828", bgFarg: "#ffebee", textFarg: "#7f0000" },
-  { id: "epilepsi", label: "Epilepsi", emoji: "⚡", undertitel: "Anfall, trötthet", farg: "#7b1fa2", bgFarg: "#f3e5f5", textFarg: "#38006b" },
-  { id: "rorelsehinder", label: "Rörelsehinder", emoji: "♿", undertitel: "Motorik, tillgänglighet", farg: "#00695c", bgFarg: "#e0f2f1", textFarg: "#003d33" },
-  { id: "synnedsattning", label: "Synnedsättning", emoji: "👁️", undertitel: "Visuellt stöd", farg: "#4527a0", bgFarg: "#ede7f6", textFarg: "#1a0050" },
-];
-
-// ─── BYGG NPF ─────────────────────────────────────────────────────────────────
-function buildNPF(profiles, chapter) {
-  const w = chapter ? chapter.split(" ")[0] : "momentet";
-  const anpassningar = {};
-
-  if (profiles.includes("adhd")) {
-    anpassningar["adhd"] = [
-      `Dela upp arbetet med ${w} i bitar om 3–5 minuter med tydliga stopp och rörelsepauser emellan.`,
-      `Använd visuell timer – eleven ser hur länge momentet pågår och vad som kommer härnäst.`,
-      `Ge en instruktion i taget, skriven och visad med bild. Upprepa lugnt utan att verka irriterad.`,
-      `Tillåt rörelse – eleven kan stå vid ett högt bord, sitta på en balansplatta eller sittboll.`,
-      `Använd First-Then-kort: 'Först ${w}, sedan paus/favoritaktivitet.'`,
-    ];
-  }
-  if (profiles.includes("ast")) {
-    anpassningar["ast"] = [
-      `Presentera lektionsstrukturen tydligt med bildschema: steg 1, steg 2, steg 3 – inget oväntat.`,
-      `Förvarna om förändringar i god tid – minst 5 minuter innan övergång till nästa aktivitet.`,
-      `Koppla ${w} till elevens specialintresse om möjligt – skapar motivation och igenkänning.`,
-      `Undvik öppna frågor – ställ konkreta ja/nej-frågor eller välj-frågor: 'Vill du A eller B?'`,
-      `Ge skriftliga/bildliga instruktioner som eleven kan återgå till under uppgiften.`,
-    ];
-  }
-  if (profiles.includes("dyslexi")) {
-    anpassningar["dyslexi"] = [
-      `Minimera all text – använd bilder, symboler och talsyntes istället för skrivna instruktioner.`,
-      `Låt eleven visa kunskaper om ${w} muntligt, med bilder eller praktiskt – aldrig bara skriftligt.`,
-      `Använd inläsningstjänst eller talsyntes om text inte kan undvikas.`,
-      `Ge mer tid och undvik tidpress – eleven bearbetar information i sin egen takt.`,
-      `Tydligt typsnitt, stor text, ljus bakgrund och god radavstånd på allt material.`,
-    ];
-  }
-  if (profiles.includes("epilepsi")) {
-    anpassningar["epilepsi"] = [
-      `Undvik blinkande ljus, snabbt rörliga skärmar och starka kontrastmönster under ${w}.`,
-      `Ha en tydlig plan för vad som händer vid ett anfall – informera assistenten och håll lugnet.`,
-      `Eleven kan vara trött efter anfall (postiktal fas) – planera lättare aktiviteter och vila.`,
-      `Säkerställ att eleven inte sitter/stands i farliga positioner nära hårda kanter eller trappor.`,
-      `Dokumentera anfallsmönster och kontakta vårdnadshavare vid förändringar.`,
-    ];
-  }
-  if (profiles.includes("rorelsehinder")) {
-    anpassningar["rorelsehinder"] = [
-      `Säkerställ att materialet för ${w} är tillgängligt utan att eleven behöver sträcka sig eller förflytta sig onödig.`,
-      `Anpassa redskap – tjockare pennor, halkskydd under material, anpassad sax eller grepp.`,
-      `Ge extra tid för alla uppgifter som kräver motorik – fokus på process, inte tempo.`,
-      `Använd digitala alternativ (surfplatta, ögonstyrning, kontakter) för skrivuppgifter.`,
-      `Samarbeta med arbetsterapeut om hjälpmedel och positionering under lektionen.`,
-    ];
-  }
-  if (profiles.includes("synnedsattning")) {
-    anpassningar["synnedsattning"] = [
-      `Förstora allt material relaterat till ${w} – minst 24pt text och tydliga kontraster.`,
-      `Använd taktila material – eleven kan känna och utforska med händerna.`,
-      `Beskriv alltid bilder och visuella moment med ord: 'Nu visar jag en bild på...'`,
-      `Se till att belysningen är bra och att eleven sitter nära tavlan/skärmen.`,
-      `Samarbeta med synpedagog om specifika hjälpmedel och anpassningar.`,
-    ];
-  }
-  return anpassningar;
-}
-
-// ─── NPF-KORT ─────────────────────────────────────────────────────────────────
-function NPFKort({ profiles, chapter }) {
-  const anpassningar = buildNPF(profiles, chapter);
-  const aktiva = NPF_PROFILER.filter(p => profiles.includes(p.id));
+// ─── BEHOVSKORT (moment som ännu inte har en färdig lektion) ──────────────────
+function BehovKort({ valda, kapitel }) {
+  const aktiva = BEHOV.filter(b => valda.includes(b.id));
   if (aktiva.length === 0) return null;
   return (
-    <div style={{ background: "var(--sg-kort)", borderRadius: 14, padding: "1.1rem", boxShadow: "0 2px 12px var(--sg-gron-a08)", marginBottom: ".7rem", border: "2px solid var(--sg-lila-yta)" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: ".5rem", marginBottom: ".9rem", paddingBottom: ".7rem", borderBottom: "1px solid var(--sg-lila-yta)" }}>
-        <span style={{ fontSize: "1.2rem" }}>🧩</span>
-        <div>
-          <div style={{ fontFamily: "var(--sg-font)", fontWeight: 700, color: "var(--sg-text)", fontSize: ".95rem" }}>NPF-anpassningar</div>
-          <div style={{ fontSize: ".72rem", color: "var(--sg-text-dampad)" }}>{chapter} · {aktiva.length} {aktiva.length === 1 ? "profil" : "profiler"} valda</div>
-        </div>
-      </div>
-      {aktiva.map((profil, idx) => (
-        <div key={profil.id} style={{ marginBottom: idx < aktiva.length - 1 ? "1rem" : 0, paddingBottom: idx < aktiva.length - 1 ? "1rem" : 0, borderBottom: idx < aktiva.length - 1 ? "1px solid var(--sg-gron-yta-2)" : "none" }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: ".4rem", background: profil.bgFarg, border: `1.5px solid ${profil.farg}`, borderRadius: 50, padding: ".2rem .8rem", marginBottom: ".55rem" }}>
-            <span style={{ fontSize: ".85rem" }}>{profil.emoji}</span>
-            <span style={{ fontSize: ".78rem", fontWeight: 700, color: profil.textFarg }}>{profil.label}</span>
-          </div>
-          <ul style={{ margin: 0, paddingLeft: "1.2rem" }}>
-            {(anpassningar[profil.id] || []).map((punkt, i) => (
-              <li key={i} style={{ fontSize: ".8rem", marginBottom: ".3rem", lineHeight: 1.6, color: "var(--sg-text-2)" }}>{punkt}</li>
-            ))}
-          </ul>
+    <section className="fl-ruta">
+      <h3>Anpassningar efter behov</h3>
+      <p className="fl-liten">{kapitel}</p>
+      {aktiva.map(b => (
+        <div key={b.id} className="fl-behov">
+          <h4><span aria-hidden="true">{b.ikon}</span> {b.label}</h4>
+          <ul>{b.allmant.map(t => <li key={t}>{t}</li>)}</ul>
         </div>
       ))}
-    </div>
+    </section>
   );
 }
 
@@ -277,7 +197,7 @@ function buildResurser(amne, kapitel) {
 }
 
 // ─── RESURSER-KORT ────────────────────────────────────────────────────────────
-function ResurserKort({ amne, kapitel }) {
+export function ResurserKort({ amne, kapitel }) {
   const [open, setOpen] = useState(false);
   const resurser = buildResurser(amne, kapitel);
   const totalLinks = resurser.reduce((s, r) => s + r.links.length, 0);
@@ -467,16 +387,17 @@ function LektionKort({ l, onKopiera, onPrint, kopieradT }) {
 }
 
 // ─── GUIDAT LÄGE ──────────────────────────────────────────────────────────────
-function GuidatLage({ onBack }) {
-  const [amnesgrupp, setAmnesgrupp] = useState(null);
-  const [amne, setAmne] = useState(null);
+function GuidatLage({ onBack, start }) {
+  const [amnesgrupp, setAmnesgrupp] = useState(start ? OMRADEN : null);
+  const [amne, setAmne] = useState(start ? start.split("/")[0] : null);
   const [omrade, setOmrade] = useState(null);
   const [kapitel, setKapitel] = useState(null);
   const [egetKapitel, setEgetKapitel] = useState("");
   const [anvandEget, setAnvandEget] = useState(false);
-  const [valdaNivaer, setValdaNivaer] = useState([]);
-  const [npfSteg, setNpfSteg] = useState(false);
-  const [npfProfiler, setNpfProfiler] = useState([]);
+  const [valdaNivaer, setValdaNivaer] = useState(start ? NIVA_LABELS : []);
+  const [behovSteg, setBehovSteg] = useState(false);
+  const [valdaBehov, setValdaBehov] = useState([]);
+  const [fardig, setFardig] = useState(start || null); // nyckel i LEKTIONER
   const [lektion, setLektion] = useState(null);
   const [variant, setVariant] = useState(0);
   const [kopieradT, setKopieradT] = useState(false);
@@ -488,19 +409,21 @@ function GuidatLage({ onBack }) {
   const aktivtKapitel = anvandEget ? egetKapitel.trim() : kapitel;
 
   function toggleNiva(n) { setValdaNivaer(prev => prev.includes(n) ? prev.filter(x => x !== n) : [...prev, n]); }
-  function toggleNpf(id) { setNpfProfiler(prev => prev.includes(id) ? prev.filter(p => p !== id) : [...prev, id]); }
+  function toggleBehov(id) { setValdaBehov(prev => prev.includes(id) ? prev.filter(p => p !== id) : [...prev, id]); }
 
-  function genereraLektion(v = 0, profiler = npfProfiler) {
+  function genereraLektion(v = 0, behov = valdaBehov) {
+    setValdaBehov(behov);
+    const nyckel = `${amne}/${aktivtKapitel}`;
+    if (amnesgrupp === OMRADEN && LEKTIONER[nyckel]) { setFardig(nyckel); window.scrollTo(0, 0); return; }
     setLektion(buildLektion(amnesgrupp, amne, omrade, aktivtKapitel, valdaNivaer, v));
     setVariant(v);
-    setNpfProfiler(profiler);
     window.scrollTo(0, 0);
   }
 
   function reset() {
     setAmnesgrupp(null); setAmne(null); setOmrade(null); setKapitel(null);
     setEgetKapitel(""); setAnvandEget(false); setValdaNivaer([]);
-    setNpfSteg(false); setNpfProfiler([]); setLektion(null);
+    setBehovSteg(false); setValdaBehov([]); setLektion(null); setFardig(null);
     window.scrollTo(0, 0);
   }
 
@@ -512,14 +435,13 @@ function GuidatLage({ onBack }) {
         .cbtn.on{border-color:var(--sg-gron);background:var(--sg-gron-yta);font-weight:700}
         .gbtn{background:linear-gradient(135deg,var(--sg-gron),var(--sg-gron-mork));color:var(--sg-vit);border:none;border-radius:50px;padding:.75rem 1.8rem;font-size:.9rem;font-family:var(--sg-font);font-weight:700;cursor:pointer}
         .gbtn.sec{background:linear-gradient(135deg,var(--sg-gra-2),var(--sg-gra))}
-        .npf-pill{transition:all .18s;display:flex;align-items:center;gap:.6rem;border-radius:12px;padding:.65rem .9rem;cursor:pointer;border:2px solid transparent}
         ul{padding-left:1.2rem;margin:.3rem 0}
         li{margin-bottom:.3rem;line-height:1.55;color:var(--sg-text-2)}
         @keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
         .fi{animation:fi .35s ease}
       `}</style>
       <div style={{ maxWidth: 660, margin: "0 auto" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: ".7rem", marginBottom: "1.2rem" }}>
+        <div className="sg-skarmhuvud" style={{ display: "flex", alignItems: "center", gap: ".7rem", marginBottom: "1.2rem" }}>
           <button onClick={onBack} style={{ background: "var(--sg-gron)", color: "var(--sg-vit)", border: "none", borderRadius: 8, padding: ".4rem .85rem", cursor: "pointer", fontFamily: "var(--sg-font)", fontSize: ".8rem" }}>← Hem</button>
           <span style={{ fontSize: "1.5rem" }}>♿</span>
           <div>
@@ -530,43 +452,25 @@ function GuidatLage({ onBack }) {
 
         <ElevIFara />
 
-        {/* NPF-STEG */}
-        {!lektion && npfSteg && (
+        {/* BEHOV */}
+        {!lektion && !fardig && behovSteg && (
           <div className="fi" style={{ background: "var(--sg-kort)", borderRadius: 18, padding: "1.5rem", boxShadow: "0 4px 20px var(--sg-gron-a08)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: ".5rem", marginBottom: ".3rem" }}>
-              <span style={{ fontSize: "1.3rem" }}>🧩</span>
-              <h2 style={{ color: "var(--sg-text)", margin: 0, fontSize: "1.1rem" }}>Ytterligare diagnoser?</h2>
-            </div>
+            <h2 style={{ color: "var(--sg-text)", margin: "0 0 .3rem", fontSize: "1.1rem" }}>Vad behöver eleverna?</h2>
             <p style={{ color: "var(--sg-text-dampad)", fontSize: ".83rem", marginBottom: "1.2rem", lineHeight: 1.6 }}>
-              Många elever med IF har även andra diagnoser. Välj de som stämmer – genomgången kompletteras med ett anpassningskort. Steget är frivilligt.
+              Välj det som stämmer, så får du anpassningar för just det. Det är behovet som styr, inte diagnosen. Steget är frivilligt.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,230px),1fr))", gap: ".55rem", marginBottom: "1.3rem" }}>
-              {NPF_PROFILER.map(profil => {
-                const vald = npfProfiler.includes(profil.id);
-                return (
-                  <div key={profil.id} className="npf-pill" onClick={() => toggleNpf(profil.id)}
-                    style={{ background: vald ? profil.bgFarg : "var(--sg-kort)", border: `2px solid ${vald ? profil.farg : "var(--sg-gron-kant)"}` }}>
-                    <div style={{ width: 30, height: 30, borderRadius: "50%", background: profil.farg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1rem", flexShrink: 0 }}>{profil.emoji}</div>
-                    <div>
-                      <div style={{ fontSize: ".82rem", fontWeight: 700, color: vald ? profil.textFarg : "var(--sg-text)" }}>{profil.label}</div>
-                      <div style={{ fontSize: ".7rem", color: vald ? profil.farg : "var(--sg-text-dampad)" }}>{profil.undertitel}</div>
-                    </div>
-                    {vald && <span style={{ marginLeft: "auto", fontSize: ".9rem" }}>✅</span>}
-                  </div>
-                );
-              })}
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".5rem", flexWrap: "wrap" }}>
-              <button onClick={() => { setNpfProfiler([]); genereraLektion(0, []); }} style={{ background: "none", border: "2px solid var(--sg-gron-ljus)", borderRadius: 50, padding: ".6rem 1.3rem", cursor: "pointer", fontFamily: "var(--sg-font)", fontSize: ".83rem", color: "var(--sg-text-dampad)" }}>Hoppa över</button>
-              <button className="gbtn" onClick={() => genereraLektion(0, npfProfiler)}>
-                {npfProfiler.length > 0 ? `✨ Skapa med ${npfProfiler.length} tilläggsprofil${npfProfiler.length > 1 ? "er" : ""}` : "✨ Skapa genomgång"}
+            <BehovVal valda={valdaBehov} onByt={toggleBehov} />
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".5rem", flexWrap: "wrap", marginTop: "1.3rem" }}>
+              <button onClick={() => genereraLektion(0, [])} style={{ background: "none", border: "2px solid var(--sg-gron-ljus)", borderRadius: 50, padding: ".6rem 1.3rem", cursor: "pointer", fontFamily: "var(--sg-font)", fontSize: ".83rem", color: "var(--sg-text-dampad)" }}>Hoppa över</button>
+              <button className="gbtn" onClick={() => genereraLektion(0, valdaBehov)}>
+                {LEKTIONER[`${amne}/${aktivtKapitel}`] ? "Visa lektionen" : "✨ Skapa genomgång"}
               </button>
             </div>
           </div>
         )}
 
         {/* VÄLJ-FORMULÄR */}
-        {!lektion && !npfSteg && (
+        {!lektion && !fardig && !behovSteg && (
           <div className="fi" style={{ background: "var(--sg-kort)", borderRadius: 18, padding: "1.5rem", boxShadow: "0 4px 20px var(--sg-gron-a08)" }}>
 
             {/* Ämnesgrupp */}
@@ -582,7 +486,7 @@ function GuidatLage({ onBack }) {
 
             {/* Ämne */}
             {amnesgrupp && <>
-              <h2 style={{ color: "var(--sg-text)", fontSize: "1rem", marginTop: "1rem" }}>Välj ämne</h2>
+              <h2 style={{ color: "var(--sg-text)", fontSize: "1rem", marginTop: "1rem" }}>{amnesgrupp === OMRADEN ? "Välj ämnesområde" : "Välj ämne"}</h2>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: ".45rem", marginBottom: "1rem" }}>
                 {amnen.map(a => <button key={a} className={`cbtn${amne === a ? " on" : ""}`} onClick={() => { setAmne(a); setOmrade(null); setKapitel(null); }}>{a}</button>)}
               </div>
@@ -601,7 +505,7 @@ function GuidatLage({ onBack }) {
               <h2 style={{ color: "var(--sg-text)", fontSize: "1rem", marginTop: "1rem" }}>Välj moment</h2>
               {!anvandEget && <>
                 <div style={{ display: "grid", gap: ".35rem", maxHeight: 240, overflowY: "auto", paddingRight: 4, marginBottom: ".7rem" }}>
-                  {kapitel_lista.map(c => <button key={c} className={`cbtn${kapitel === c && !anvandEget ? " on" : ""}`} onClick={() => { setKapitel(c); setEgetKapitel(""); }}>📖 {c}</button>)}
+                  {kapitel_lista.map(c => <button key={c} className={`cbtn${kapitel === c && !anvandEget ? " on" : ""}`} onClick={() => { setKapitel(c); setEgetKapitel(""); }}>📖 {c}{amnesgrupp === OMRADEN && LEKTIONER[`${amne}/${c}`] && <span className="fl-marke">Färdig lektion</span>}</button>)}
                 </div>
                 <button onClick={() => { setAnvandEget(true); setKapitel(null); }} style={{ background: "none", border: "2px dashed var(--sg-gron-kant)", borderRadius: 10, padding: ".6rem 1rem", cursor: "pointer", fontFamily: "var(--sg-font)", fontSize: ".85rem", color: "var(--sg-text-dampad)", width: "100%", textAlign: "center" }}>✏️ Skriv in eget moment</button>
               </>}
@@ -628,9 +532,22 @@ function GuidatLage({ onBack }) {
                 ))}
               </div>
               <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                <button className="gbtn" disabled={valdaNivaer.length === 0} onClick={() => setNpfSteg(true)} style={{ opacity: valdaNivaer.length > 0 ? 1 : .4 }}>Nästa →</button>
+                <button className="gbtn" disabled={valdaNivaer.length === 0} onClick={() => { setBehovSteg(true); window.scrollTo(0, 0); }} style={{ opacity: valdaNivaer.length > 0 ? 1 : .4 }}>Nästa →</button>
               </div>
             </>}
+          </div>
+        )}
+
+        {/* FÄRDIG LEKTION */}
+        {fardig && (
+          <div className="fi">
+            <FardigLektion key={fardig} l={LEKTIONER[fardig]} amne={fardig.split("/")[0]} lgra={LGRA22[fardig.split("/")[0]]}
+              nivaer={NIVA_LABELS.filter(n => valdaNivaer.includes(n))} beskrivning={NIVA_BESKRIVNING} farger={NIVA_FARG} ikoner={NIVA_IKONER} alla={NIVA_LABELS}
+              valdaBehov={valdaBehov} onBehov={toggleBehov}
+              resurser={<ResurserKort amne={fardig.split("/")[0]} kapitel={LEKTIONER[fardig].rubrik} />} />
+            <div className="fl-skarm" style={{ textAlign: "center", margin: "1rem 0 2rem" }}>
+              <button className="gbtn sec" onClick={reset}>🔄 Ny genomgång</button>
+            </div>
           </div>
         )}
 
@@ -640,10 +557,10 @@ function GuidatLage({ onBack }) {
             <LektionKort l={lektion} kopieradT={kopieradT}
               onKopiera={text => { navigator.clipboard.writeText(text).then(() => { setKopieradT(true); setTimeout(() => setKopieradT(false), 2500); }); }}
               onPrint={() => window.print()} />
-            {npfProfiler.length > 0 && <NPFKort profiles={npfProfiler} chapter={lektion.meta.kapitel} />}
+            <BehovKort valda={valdaBehov} kapitel={lektion.meta.kapitel} />
             <div style={{ display: "flex", gap: ".5rem", justifyContent: "center", flexWrap: "wrap", marginTop: "1rem", paddingBottom: "2rem" }}>
               <button className="gbtn sec" onClick={reset}>🔄 Ny genomgång</button>
-              <button className="gbtn" onClick={() => genereraLektion(variant + 1, npfProfiler)}>✨ Variera</button>
+              <button className="gbtn" onClick={() => genereraLektion(variant + 1, valdaBehov)}>✨ Variera</button>
             </div>
           </div>
         )}
@@ -672,7 +589,8 @@ function ElevIFara() {
 // ─── STARTSIDA ────────────────────────────────────────────────────────────────
 export default function SpecialGuiden() {
   const [mode, setMode] = useState(null);
-  if (mode === "guide") return <GuidatLage onBack={() => { setMode(null); window.scrollTo(0, 0); }} />;
+  const [start, setStart] = useState(null); // färdig lektion som öppnas direkt från startsidan
+  if (mode === "guide") return <GuidatLage start={start} onBack={() => { setMode(null); setStart(null); window.scrollTo(0, 0); }} />;
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--sg-sida)", fontFamily: "var(--sg-font)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "2rem 1rem" }}>
@@ -699,12 +617,22 @@ export default function SpecialGuiden() {
           </button>
         </div>
 
+        <section className="fl-start" aria-labelledby="fl-start-rubrik">
+          <h2 id="fl-start-rubrik">Färdiga lektioner</h2>
+          {Object.entries(LEKTIONER).map(([nyckel, l]) => (
+            <button key={nyckel} onClick={() => { setStart(nyckel); setMode("guide"); window.scrollTo(0, 0); }}>
+              <span className="fl-start-bild"><Bild id={l.bild} storlek={44} /></span>
+              <span><strong>{l.rubrik}</strong><small>{nyckel.split("/")[0]} · {l.minuter} min</small></span>
+            </button>
+          ))}
+        </section>
+
         <ElevIFara />
 
         <div style={{ background: "var(--sg-kort)", borderRadius: 12, padding: ".9rem 1rem", border: "1px solid var(--sg-gron-ljus)", marginBottom: "1.2rem", textAlign: "left" }}>
           <p style={{ margin: "0 0 .4rem", color: "var(--sg-t-gron)", fontSize: ".78rem", fontWeight: 700 }}>🌟 Vad Specialguiden ger dig:</p>
           <ul style={{ margin: 0, paddingLeft: "1.2rem" }}>
-            {["Genomgångar anpassade till Lgra22", "Tre nivåer: Tidig, Grundläggande, Utvecklad", "AKK-tips och bildstödstrategier", "NPF-anpassningskort (ADHD, autism, epilepsi m.fl.)", "Resurser från SPSM, Widgit och Dart"].map((item, i) => (
+            {["Färdiga lektioner med bildkort att skriva ut", "Genomgångar anpassade till Lgra22", "Tre nivåer: Tidig, Grundläggande, Utvecklad", "AKK-tips och bildstödstrategier", "Anpassningar efter elevernas behov", "Resurser från SPSM, Widgit och Dart"].map((item, i) => (
               <li key={i} style={{ fontSize: ".78rem", color: "var(--sg-text)", marginBottom: ".2rem", lineHeight: 1.5 }}>{item}</li>
             ))}
           </ul>

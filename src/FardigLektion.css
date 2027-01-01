@@ -1,0 +1,147 @@
+/* Färdiga lektioner, behovsval och utskrift. Färgerna kommer från index.html. */
+.fl{color:var(--sg-text);font-size:.92rem;line-height:1.6}
+.fl-ruta{background:var(--sg-kort);color:var(--sg-text);border:1px solid var(--sg-gron-ljus);border-radius:14px;padding:1.1rem 1.2rem;margin:0 0 .8rem}
+.fl-ruta h3{margin:0 0 .5rem;font-size:1.2rem;line-height:1.25}
+.fl-ruta h4{margin:.9rem 0 .25rem;font-size:.92rem;font-weight:600}
+.fl-ruta h5{margin:.8rem 0 .35rem;font-size:.85rem;font-weight:600}
+.fl-ruta p{margin:0 0 .55rem}
+.fl-ruta ul,.fl-ruta ol{margin:.2rem 0 .6rem;padding-left:1.25rem}
+.fl-ruta li{margin-bottom:.3rem}
+.fl a,.fl-status a{color:var(--sg-t-gron);font-weight:600}
+.fl-ruta .fl-liten,.fl-liten{font-size:.82rem;color:var(--sg-text-dampad)}
+
+.fl-topp{display:flex;gap:1.1rem;align-items:center;background:linear-gradient(135deg,var(--sg-gron-mork),var(--sg-gron));color:#fff;border-radius:16px;padding:1.2rem}
+.fl-topp p{margin:0;font-size:.82rem}
+.fl-topp h2{margin:.15rem 0 .3rem;font-size:1.7rem;line-height:1.1}
+.fl-topp .fl-mal{font-size:.98rem;line-height:1.45}
+.fl-topp-bild{background:#fff;border-radius:14px;padding:.5rem;display:flex;flex:none}
+.fl-status{margin:.6rem .2rem .8rem;font-size:.82rem;color:var(--sg-text-dampad)}
+
+.fl-knappar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
+.fl-knappar button,.fl-bladhuvud button{font:600 .85rem var(--sg-font);color:var(--sg-text);background:var(--sg-kort);border:2px solid var(--sg-gron-kant);border-radius:50px;padding:.55rem 1rem;min-height:44px;cursor:pointer}
+.fl-knappar button:first-child{background:var(--sg-gron);border-color:var(--sg-gron);color:#fff}
+.fl-knappar button:hover,.fl-bladhuvud button:hover{border-color:var(--sg-t-gron)}
+
+.fl-varning{background:var(--sg-gron-yta);border-color:var(--sg-gron-kant)}
+.fl-akk{background:var(--sg-lila-yta-2);border-color:var(--sg-lila-ljus)}
+.fl-ruta .fl-gang{list-style:none;padding:0;margin:0}
+.fl-gang>li{display:grid;grid-template-columns:4.2rem 1fr;gap:.6rem;padding:.65rem 0;border-top:1px solid var(--sg-gron-ljus);margin:0}
+.fl-gang>li:first-child{border-top:0;padding-top:.2rem}
+.fl-gang b{color:var(--sg-t-gron);font-weight:600;white-space:nowrap}
+.fl-gang p{margin:.1rem 0 0}
+
+.fl-flikar{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.fl-flikar button{font:600 .85rem var(--sg-font);background:var(--sg-gron-yta-2);border:2px solid var(--sg-gron-kant);border-radius:50px;padding:.5rem .9rem;min-height:44px;cursor:pointer}
+.fl-dold{display:none}
+.fl-niva h4{margin-top:0;font-size:1rem}
+.fl-ruta .fl-sag{background:var(--sg-gron-yta);border-radius:10px;padding:.65rem .8rem}
+.fl-visar,.fl-omda{margin:0}
+.fl-visar div{display:grid;grid-template-columns:5.5rem 1fr;gap:.6rem;padding:.4rem 0;border-top:1px solid var(--sg-gron-ljus)}
+.fl-visar dt,.fl-omda dt{font-weight:600}
+.fl-visar dd,.fl-omda dd{margin:0}
+.fl-omda div{padding:.5rem 0;border-top:1px solid var(--sg-gron-ljus)}
+.fl-ord{display:flex;flex-wrap:wrap;gap:.4rem}
+.fl-ord span{background:var(--sg-kort);border:1px solid var(--sg-lila-ljus);border-radius:8px;padding:.15rem .6rem;font-weight:600}
+.fl-par{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fl summary{cursor:pointer;min-height:28px}
+.fl summary h3{display:inline;margin:0}
+.fl details[open]>summary{margin-bottom:.7rem}
+.fl-valj-behov summary{font-weight:600;color:var(--sg-t-gron)}
+
+.fl-val{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.5rem}
+.fl-val button{display:flex;gap:.65rem;align-items:flex-start;text-align:left;font-family:var(--sg-font);color:var(--sg-text);background:var(--sg-kort);border:2px solid var(--sg-gron-kant);border-radius:12px;padding:.7rem .8rem;cursor:pointer}
+.fl-val button[aria-pressed="true"]{border-color:var(--sg-t-gron);background:var(--sg-gron-yta)}
+.fl-val strong{display:block;font-size:.88rem;font-weight:600}
+.fl-val small{display:block;font-size:.78rem;line-height:1.45;color:var(--sg-text-dampad);margin-top:.1rem}
+.fl-val-ikon{font-size:1.2rem}
+.fl-val-bock{margin-left:auto;width:1rem;font-weight:700;color:var(--sg-t-gron)}
+.fl-marke{float:right;margin-left:.5rem;background:var(--sg-gron);color:#fff;border-radius:50px;padding:.1rem .6rem;font-size:.72rem;font-weight:600}
+
+.fl-start{text-align:left;margin-bottom:1rem}
+.fl-start h2{font-size:1.35rem;color:var(--sg-text);margin:.4rem 0 .6rem}
+.fl-start button{display:flex;align-items:center;gap:.85rem;width:100%;text-align:left;font-family:var(--sg-font);color:var(--sg-text);background:var(--sg-kort);border:1px solid var(--sg-gron-kant);border-radius:12px;padding:.55rem .7rem;margin-bottom:.45rem;cursor:pointer}
+.fl-start button:hover{border-color:var(--sg-t-gron);background:var(--sg-gron-yta)}
+.fl-start strong{display:block;font-size:.95rem;font-weight:600}
+.fl-start small{font-size:.8rem;color:var(--sg-text-dampad)}
+.fl-start-bild{background:#fff;border-radius:9px;padding:.2rem;display:flex}
+
+.fl-material{scroll-margin-top:1rem}
+.fl-bladrad{border-top:1px solid var(--sg-gron-ljus)}
+.fl-bladhuvud{display:flex;align-items:center;gap:.45rem;padding:.55rem 0}
+.fl-bladhuvud span{flex:1;min-width:0}
+.fl-bladhuvud strong{display:block;font-weight:600}
+.fl-bladhuvud small{font-size:.8rem;color:var(--sg-text-dampad)}
+
+/* Bladen är alltid vita med mörk text, också i nattläge */
+.fl-blad{display:none;background:#fff;color:#16332c;border:1px solid var(--sg-gron-kant);border-radius:10px;padding:1rem;margin-bottom:.9rem}
+.fl-blad.fl-oppen{display:block}
+.fl-blad .fl-bladtitel{color:#16332c}
+.fl-blad svg{display:block;width:100%;height:auto}
+.fl-kort{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.fl-kort figure,.fl-stora figure{margin:0;border:1.5px solid #16332c;border-radius:8px;padding:.5rem;text-align:center}
+.fl-kort figcaption{font-weight:600;font-size:1rem;line-height:1.2;margin-top:.3rem}
+.fl-blad .fl-schema{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.fl-schema li{display:grid;grid-template-columns:2rem 4rem 1fr;gap:.8rem;align-items:center;border:1.5px solid #16332c;border-radius:8px;padding:.35rem .7rem;margin:0}
+.fl-schema strong{font-size:1.15rem;font-weight:600}.fl-schema b{font-size:1.2rem}
+.fl-stora{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.fl-stora figcaption{font-weight:600;font-size:1.3rem}
+.fl-textkort{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.fl-textkort div{border:1.5px solid #16332c;border-radius:8px;padding:1.2rem .8rem;text-align:center;font-weight:600;font-size:1.1rem;display:grid;place-items:center}
+.fl-lista>div{display:grid;grid-template-columns:5rem 1fr 2.4rem;gap:1rem;align-items:center;border-bottom:1.5px solid #16332c;padding:.5rem 0}
+.fl-lista strong{font-size:1.4rem;font-weight:600}
+.fl-lista i,.fl-tabell i{display:block;width:2rem;height:2rem;border:2px solid #16332c;border-radius:5px;margin:auto}
+.fl-tabell{width:100%;border-collapse:collapse;table-layout:fixed}
+.fl-tabell th,.fl-tabell td{border:1.5px solid #16332c;padding:.35rem;text-align:left;font-size:.82rem;overflow-wrap:anywhere}
+.fl-tabell td{height:3rem}.fl-tabell th:first-child{width:55%}
+.fl-obs-tabell th:first-child{width:14%}.fl-obs-tabell th:nth-child(2){width:38%}
+.fl-mall div{margin-bottom:1rem}.fl-mall strong{font-weight:600;font-size:1.1rem}
+.fl-mall span{display:block;border-bottom:1.5px solid #16332c;height:2.4rem}
+.fl-vecka{display:grid;grid-template-columns:1fr;gap:.35rem}
+.fl-vecka div{display:grid;grid-template-columns:7rem 1fr;border:1.5px solid #16332c;border-radius:6px;overflow:hidden;min-height:3.2rem}
+.fl-vecka strong{display:grid;place-items:center;font-weight:600;border-right:1.5px solid #16332c}
+.fl-lat{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.fl-lat div{border:1.5px solid #16332c;border-radius:8px;aspect-ratio:1;padding:.4rem;font-weight:600}
+
+@media (max-width:480px){
+  .fl-topp{align-items:flex-start;padding:1rem}.fl-topp-bild svg{width:52px;height:52px}.fl-topp h2{font-size:1.45rem}
+  .fl-par{grid-template-columns:1fr;gap:.3rem}
+  .fl-gang>li{grid-template-columns:3.4rem 1fr}
+  .fl-bladhuvud{flex-wrap:wrap}.fl-bladhuvud span{flex-basis:100%}
+  .fl-kort{grid-template-columns:repeat(2,1fr)}
+}
+
+@media print{
+  @page{size:A4;margin:14mm}
+  .fl-skarm,.norvay-bar,body:has(.fl) .sg-skarmhuvud{display:none!important}
+  #root>div:has(.fl){min-height:0!important;padding:0!important}
+  #root>div:has(.fl)>div{max-width:none!important}
+  #root .fi{animation:none}
+  .fl{font-size:10.5pt;line-height:1.45}
+  .fl-dold{display:block}.fl-niva{margin-bottom:5mm}
+  .fl-ruta{border:0;border-top:1px solid #9bb0a5;border-radius:0;background:none;padding:3mm 0;margin:0}
+  .fl-topp{background:none;color:#16332c;padding:0}
+  .fl-gang>li,.fl-omda div,.fl-visar div,.fl-behov,.fl-ruta li{break-inside:avoid}
+  .fl-ruta h3,.fl-ruta h4{break-after:avoid}
+  .fl-blad,.fl-blad.fl-oppen{display:none;border:0;padding:0;margin:0}
+  /* Utan valt blad (till exempel Ctrl+P) skrivs lektionen ut */
+  .fl-material{display:none}
+  :root[data-utskrift]:not([data-utskrift="lektion"]) .fl-lektion{display:none}
+  :root[data-utskrift]:not([data-utskrift="lektion"]) .fl-material{display:block;border:0;padding:0}
+  .fl-bladrad{border:0}
+  :root[data-utskrift="kort"] [data-blad="kort"],:root[data-utskrift="schema"] [data-blad="schema"],:root[data-utskrift="obs"] [data-blad="obs"],
+  :root[data-utskrift="bildlista"] [data-blad="bildlista"],:root[data-utskrift="tomlista"] [data-blad="tomlista"],:root[data-utskrift="turkort"] [data-blad="turkort"],
+  :root[data-utskrift="fragekort"] [data-blad="fragekort"],:root[data-utskrift="spelregler"] [data-blad="spelregler"],:root[data-utskrift="minvecka"] [data-blad="minvecka"],
+  :root[data-utskrift="packlista"] [data-blad="packlista"],:root[data-utskrift="dirigentkort"] [data-blad="dirigentkort"],:root[data-utskrift="varlat"] [data-blad="varlat"]{display:block}
+  .fl-blad *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .fl-bladtitel{font-size:20pt!important;margin-bottom:5mm!important}
+  .fl-kort{grid-template-columns:repeat(3,1fr);gap:3mm}
+  .fl-kort figure{height:60mm;box-sizing:border-box;break-inside:avoid}.fl-kort svg{height:42mm;width:auto;margin:auto}.fl-kort figcaption{font-size:16pt}
+  .fl-schema li{grid-template-columns:12mm 26mm 1fr;break-inside:avoid}.fl-schema strong{font-size:20pt}.fl-schema svg{height:26mm;width:26mm}
+  .fl-stora figure{break-inside:avoid;padding:6mm}.fl-stora-2{grid-template-columns:1fr}.fl-stora-2 svg{height:88mm;width:auto;margin:auto}.fl-stora figcaption{font-size:26pt;line-height:1.3}
+  .fl-stora-4 svg{height:75mm;width:auto;margin:auto}
+  .fl-textkort div{min-height:55mm;font-size:20pt;line-height:1.3;break-inside:avoid}
+  .fl-lista>div{grid-template-columns:45mm 1fr 16mm}.fl-lista strong{font-size:30pt}.fl-lista i{width:13mm;height:13mm}
+  .fl-tabell td{height:18mm}.fl-tabell th{font-size:12pt}.fl-obs-tabell td{height:13mm}.fl-obs-tabell th{font-size:9pt}
+  .fl-mall strong{font-size:16pt}.fl-mall span{height:20mm}.fl-mall div{margin-bottom:6mm}
+  .fl-vecka div{min-height:28mm;grid-template-columns:42mm 1fr}.fl-vecka strong{font-size:17pt}
+}

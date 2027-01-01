@@ -1,0 +1,210 @@
+import { useEffect, useRef, useState } from "react";
+import { BEHOV } from "./behov.js";
+import Bild from "./Bilder.jsx";
+import "./FardigLektion.css";
+
+const DAGAR = [["man", "måndag", "#3c8a4e"], ["tis", "tisdag", "#2f6fb0"], ["ons", "onsdag", "#ffffff"], ["tor", "torsdag", "#8a5a36"], ["fre", "fredag", "#f6d33c"], ["lor", "lördag", "#f2a7c3"], ["son", "söndag", "#c8372d"]];
+const BEDOMNING = ["Visar det", "På väg", "Inte än"];
+
+// ─── VÄLJ BEHOV ───────────────────────────────────────────────────────────────
+export function BehovVal({ valda, onByt }) {
+  return (
+    <div className="fl-val">
+      {BEHOV.map(b => (
+        <button key={b.id} type="button" aria-pressed={valda.includes(b.id)} onClick={() => onByt(b.id)}>
+          <span className="fl-val-ikon" aria-hidden="true">{b.ikon}</span>
+          <span><strong>{b.label}</strong><small>{b.forklaring}</small></span>
+          <span className="fl-val-bock" aria-hidden="true">{valda.includes(b.id) ? "✓" : ""}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// ─── UTSKRIFTSBLAD ────────────────────────────────────────────────────────────
+function Blad({ b }) {
+  if (b.typ === "stora") return <div className={`fl-stora fl-stora-${b.kort.length}`}>{b.kort.map(([id, ord]) => <figure key={id}><Bild id={id} /><figcaption>{ord}</figcaption></figure>)}</div>;
+  if (b.typ === "text") return <div className="fl-textkort">{b.kort.map(t => <div key={t}>{t}</div>)}</div>;
+  if (b.typ === "lista") return <div className="fl-lista">{b.rader.map(([id, ord]) => <div key={id}><Bild id={id} /><strong>{ord}</strong><i /></div>)}</div>;
+  if (b.typ === "prislista") return (
+    <table className="fl-tabell"><thead><tr><th>Jag ska köpa</th><th>Pris</th><th>Klart</th></tr></thead>
+      <tbody>{Array.from({ length: b.antal }, (_, i) => <tr key={i}><td /><td /><td><i /></td></tr>)}</tbody></table>
+  );
+  if (b.typ === "mall") return <div className="fl-mall">{b.rader.map(t => <div key={t}><strong>{t}:</strong><span /></div>)}</div>;
+  if (b.typ === "vecka") return <div className="fl-vecka">{DAGAR.map(([id, namn, farg]) => <div key={id}><strong style={{ background: farg, color: ["ons", "fre", "lor"].includes(id) ? "#16332c" : "#fff" }}>{namn}</strong><span /></div>)}</div>;
+  if (b.typ === "lat") return <><p>Lägg eller rita ett kort i varje ruta. Spela från 1 till {b.antal}.</p><div className="fl-lat">{Array.from({ length: b.antal }, (_, i) => <div key={i}>{i + 1}</div>)}</div></>;
+  return null;
+}
+
+function Observation({ l, nivaer }) {
+  return (
+    <>
+      <p>Skriv vad eleven gjorde, inte vad du tror. Skriv inte elevens namn på bladet om det kan bli liggande framme.</p>
+      {nivaer.map(n => (
+        <div key={n}>
+          <h4>{n}: {l.nivaer[n].mal}</h4>
+          <ul>{l.nivaer[n].visar.map((v, i) => <li key={v}><strong>{BEDOMNING[i]}:</strong> {v}.</li>)}</ul>
+        </div>
+      ))}
+      <table className="fl-tabell fl-obs-tabell"><thead><tr><th>Datum</th><th>Det här gjorde eleven</th><th>Själv</th><th>Med påminnelse</th><th>Tillsammans</th></tr></thead>
+        <tbody>{[1, 2, 3, 4, 5, 6].map(i => <tr key={i}><td /><td /><td /><td /><td /></tr>)}</tbody></table>
+    </>
+  );
+}
+
+// ─── TEXT ATT KOPIERA ─────────────────────────────────────────────────────────
+function somText(l, amne, nivaer, behov) {
+  const rad = (t) => t.map(x => `- ${x}`).join("\n");
+  let t = `SPECIALGUIDEN – ${l.rubrik}\n${amne} · Lgra22 · ${l.minuter} min · version ${l.version}\n\nMÅL\n${l.mal}\n${l.karna}\n\nUPPLÄGG\n${l.upplagg}\n\nMATERIAL\n${rad(l.material)}\n\nFÖRBERED\n${rad(l.forbered)}\n\nSÄKERHET OCH ATT TÄNKA PÅ\n${rad(l.sakerhet)}\n\nLEKTIONENS GÅNG\n${l.gang.map(g => `${g.min} min – ${g.rubrik}: ${g.text}`).join("\n")}\n`;
+  nivaer.forEach(n => { const v = l.nivaer[n]; t += `\n${n.toUpperCase()}\nMål: ${v.mal}\n${v.gor.map((g, i) => `${i + 1}. ${g}`).join("\n")}\nSäg: ${v.sag}\nMinska stödet: ${v.minska}\n${v.visar.map((x, i) => `${BEDOMNING[i]}: ${x}.`).join("\n")}\n`; });
+  t += `\nORD, TECKEN OCH BILDER\n${l.akk.ord.join(", ")}\n${rad(l.akk.tips)}\n\nASSISTENTEN\nGör:\n${rad(l.assistent.gor)}\nUndvik:\n${rad(l.assistent.undvik)}\n`;
+  if (behov.length) t += `\nANPASSNINGAR\n${behov.map(b => `${b.label}\n${rad(l.behov[b.id])}`).join("\n")}\n`;
+  t += `\nOM NÅGOT HÄNDER\n${l.omda.map(([o, d]) => `${o}: ${d}`).join("\n")}\n\nPASS FÖR PASS\n${rad(l.serie)}\n\nVIDARE\n${rad(l.vidare)}\n`;
+  return t;
+}
+
+// ─── FÄRDIG LEKTION ───────────────────────────────────────────────────────────
+export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning, farger, ikoner, valdaBehov, onBehov, resurser }) {
+  const [niva, setNiva] = useState(nivaer[0]);
+  const [visatBlad, setVisatBlad] = useState(null);
+  const [kopierad, setKopierad] = useState(false);
+  const ref = useRef(null);
+  const behov = BEHOV.filter(b => valdaBehov.includes(b.id));
+
+  const blad = [
+    { id: "kort", titel: "Bildkort", info: `${l.kort.length} kort att klippa ut`, innehall: <div className="fl-kort">{l.kort.map(([id, ord]) => <figure key={id}><Bild id={id} /><figcaption>{ord}</figcaption></figure>)}</div> },
+    { id: "schema", titel: "Bildschema", info: "Stegen i ordning", innehall: <ol className="fl-schema">{l.schema.map(([id, ord], i) => <li key={id + i}><b>{i + 1}</b><Bild id={id} /><strong>{ord}</strong></li>)}</ol> },
+    ...l.blad.map(b => ({ id: b.id, titel: b.titel, info: "Ett blad", innehall: <Blad b={b} /> })),
+    { id: "obs", titel: "Observationsblad", info: "Skriv ner vad eleven visar", innehall: <Observation l={l} nivaer={nivaer} /> },
+  ];
+
+  // Utskrift: bara det valda skrivs ut. Hopfällda delar öppnas först, så att inget saknas på pappret.
+  function skrivUt(vad) { document.documentElement.setAttribute("data-utskrift", vad); window.print(); }
+  useEffect(() => {
+    let stangda = [];
+    const fore = () => { stangda = [...ref.current.querySelectorAll("details:not([open])")]; stangda.forEach(d => { d.open = true; }); };
+    const efter = () => { stangda.forEach(d => { d.open = false; }); document.documentElement.removeAttribute("data-utskrift"); };
+    window.addEventListener("beforeprint", fore); window.addEventListener("afterprint", efter);
+    return () => { window.removeEventListener("beforeprint", fore); window.removeEventListener("afterprint", efter); document.documentElement.removeAttribute("data-utskrift"); };
+  }, []);
+
+  function kopiera() { navigator.clipboard.writeText(somText(l, amne, nivaer, behov)).then(() => { setKopierad(true); setTimeout(() => setKopierad(false), 2500); }); }
+  const farg = (n) => `color-mix(in srgb, ${farger[alla.indexOf(n)]} var(--sg-niva-andel), #ece7da)`;
+  const mejl = `mailto:kontakt@norvayapp.se?subject=${encodeURIComponent(`Synpunkter: ${l.rubrik} (v${l.version})`)}&body=${encodeURIComponent("Vad fungerade?\n\nVad behöver ändras?\n\n(Skriv inte elevers namn.)")}`;
+
+  return (
+    <div className="fl" ref={ref}>
+      <div className="fl-lektion">
+        <header className="fl-topp">
+          <span className="fl-topp-bild"><Bild id={l.bild} storlek={72} /></span>
+          <div>
+            <p>{amne} · {l.minuter} min · Lgra22</p>
+            <h2>{l.rubrik}</h2>
+            <p className="fl-mal">{l.mal}</p>
+          </div>
+        </header>
+        <p className="fl-status">Version {l.version}. Ännu inte granskad av speciallärare. <a href={mejl}>Lämna synpunkter</a></p>
+
+        <div className="fl-knappar fl-skarm">
+          <button onClick={() => skrivUt("lektion")}>🖨️ Skriv ut lektionen</button>
+          <button onClick={() => { const el = document.getElementById("fl-material"); el.scrollIntoView({ block: "start" }); }}>🖼️ Bildkort och blad</button>
+          <button onClick={kopiera}>{kopierad ? "✅ Kopierat!" : "📋 Kopiera"}</button>
+        </div>
+
+        <section className="fl-ruta">
+          <h3>Det viktigaste</h3>
+          <p>{l.karna}</p>
+          <p>{l.upplagg}</p>
+        </section>
+
+        <section className="fl-ruta">
+          <h3>Innan lektionen</h3>
+          <h4>Ta fram</h4><ul>{l.material.map(t => <li key={t}>{t}</li>)}</ul>
+          <h4>Förbered</h4><ul>{l.forbered.map(t => <li key={t}>{t}</li>)}</ul>
+        </section>
+
+        <section className="fl-ruta fl-varning">
+          <h3>Säkerhet och att tänka på</h3>
+          <ul>{l.sakerhet.map(t => <li key={t}>{t}</li>)}</ul>
+        </section>
+
+        <section className="fl-ruta">
+          <h3>Lektionens gång</h3>
+          <ol className="fl-gang">{l.gang.map(g => <li key={g.rubrik}><b>{g.min} min</b><div><strong>{g.rubrik}</strong><p>{g.text}</p></div></li>)}</ol>
+        </section>
+
+        <section className="fl-ruta">
+          <h3>Så arbetar eleven</h3>
+          <div className="fl-flikar fl-skarm" role="group" aria-label="Välj nivå">
+            {nivaer.map(n => <button key={n} aria-pressed={niva === n} onClick={() => setNiva(n)} style={niva === n ? { background: farger[alla.indexOf(n)], borderColor: farger[alla.indexOf(n)], color: "#fff" } : { color: farg(n) }}><span aria-hidden="true">{ikoner[alla.indexOf(n)]}</span> {n}</button>)}
+          </div>
+          {nivaer.map(n => { const v = l.nivaer[n]; return (
+            <div key={n} className={`fl-niva${n === niva ? "" : " fl-dold"}`}>
+              <h4 style={{ color: farg(n) }}>{n}</h4>
+              <p className="fl-liten">{beskrivning[n]}</p>
+              <p><strong>Mål:</strong> {v.mal}</p>
+              <ol>{v.gor.map(t => <li key={t}>{t}</li>)}</ol>
+              <p className="fl-sag"><strong>Du kan säga:</strong> {v.sag}</p>
+              <p><strong>Minska stödet:</strong> {v.minska}</p>
+              <h5>Titta efter</h5>
+              <dl className="fl-visar">{v.visar.map((t, i) => <div key={t}><dt>{BEDOMNING[i]}</dt><dd>{t}</dd></div>)}</dl>
+            </div>
+          ); })}
+        </section>
+
+        <section className="fl-ruta fl-akk">
+          <h3>Ord, tecken och bilder</h3>
+          <p className="fl-ord">{l.akk.ord.map(o => <span key={o}>{o}</span>)}</p>
+          <ul>{l.akk.tips.map(t => <li key={t}>{t}</li>)}</ul>
+          <p>Slå upp tecknen i <a href="https://teckensprakslexikon.su.se/" target="_blank" rel="noopener noreferrer">Svenskt teckenspråkslexikon</a>.</p>
+          <h4>Till assistenten</h4>
+          <div className="fl-par">
+            <div><strong>Gör så här</strong><ul>{l.assistent.gor.map(t => <li key={t}>{t}</li>)}</ul></div>
+            <div><strong>Undvik</strong><ul>{l.assistent.undvik.map(t => <li key={t}>{t}</li>)}</ul></div>
+          </div>
+        </section>
+
+        <section className={`fl-ruta${behov.length ? "" : " fl-skarm"}`}>
+          <h3>Anpassa efter behov</h3>
+          <details className="fl-skarm fl-valj-behov"><summary>Välj behov{behov.length ? ` (${behov.length} valda)` : ""}</summary><BehovVal valda={valdaBehov} onByt={onBehov} /></details>
+          {behov.map(b => <div key={b.id} className="fl-behov"><h4><span aria-hidden="true">{b.ikon}</span> {b.label}</h4><ul>{l.behov[b.id].map(t => <li key={t}>{t}</li>)}</ul>
+            {b.id === "medicin" && <p className="fl-sag"><strong>Vid krampanfall:</strong> följ elevens plan, ta tiden, skydda huvudet och håll inte fast eleven. Stoppa inget i munnen. Ring 112 om kramperna varar i fem minuter eller om du är osäker.</p>}</div>)}
+        </section>
+
+        <details className="fl-ruta"><summary><h3>Om något händer</h3></summary>
+          <dl className="fl-omda">{l.omda.map(([o, d]) => <div key={o}><dt>{o}</dt><dd>{d}</dd></div>)}</dl>
+        </details>
+
+        <details className="fl-ruta"><summary><h3>Pass för pass och vidare</h3></summary>
+          <ul>{l.serie.map(t => <li key={t}>{t}</li>)}</ul>
+          <h4>Använd det på riktigt</h4><ul>{l.vidare.map(t => <li key={t}>{t}</li>)}</ul>
+        </details>
+
+        <details className="fl-ruta"><summary><h3>Koppling till Lgra22</h3></summary>
+          <p><strong>Centralt innehåll, årskurs 7–9:</strong> {l.lgra.rubriker.join(" och ")}. Med egna ord: {l.lgra.innehall}</p>
+          <p><strong>Ur syftet:</strong> ”{lgra.citat}” <span className="fl-liten">{lgra.kalla}</span></p>
+          <p>De tre nivåerna är Specialguidens egna. I Lgra22 bedöms ämnesområden som grundläggande eller fördjupade kunskaper i slutet av årskurs 9, efter elevens förutsättningar.</p>
+        </details>
+      </div>
+
+      <section className="fl-ruta fl-material" id="fl-material">
+        <h3 className="fl-skarm">Skriv ut till eleverna</h3>
+        {blad.map(b => (
+          <div key={b.id} className="fl-bladrad">
+            <div className="fl-bladhuvud fl-skarm">
+              <span><strong>{b.titel}</strong><small>{b.info}</small></span>
+              <button aria-expanded={visatBlad === b.id} aria-label={`${visatBlad === b.id ? "Dölj" : "Visa"} ${b.titel}`} onClick={() => setVisatBlad(visatBlad === b.id ? null : b.id)}>{visatBlad === b.id ? "Dölj" : "Visa"}</button>
+              <button aria-label={`Skriv ut ${b.titel}`} onClick={() => skrivUt(b.id)}>Skriv ut</button>
+            </div>
+            <div className={`fl-blad${visatBlad === b.id ? " fl-oppen" : ""}`} data-blad={b.id}>
+              {!["kort"].includes(b.id) && <h3 className="fl-bladtitel">{b.titel}</h3>}
+              {b.innehall}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <div className="fl-skarm">{resurser}</div>
+    </div>
+  );
+}
