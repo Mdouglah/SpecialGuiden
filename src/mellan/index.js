@@ -38,7 +38,7 @@ const NYTT = {
 };
 const EGET = { "so-forr": { rubrik: "Livet på en bondgård förr" }, // delar av grundlektionen som inte stämmer med den egna texten
   "hi-handelser": {
-    rubrik: "Varför sjönk Vasa?",
+    rubrik: "Varför sjönk Vasa?", bild: "skepp", upplagg: "Berätta kort om skeppet som sjönk i Stockholm år 1628. Bygg sedan båtar, lasta dem högt och lågt och se vad som händer. Spela till sist upp berättelsen.",
     kort: [["skepp", "skepp"], ["vind", "vind"], ["vatten", "vatten"], ["sjunker", "sjunker"], ["flyter", "flyter"], ["sten", "tungt"], ["ett", "först"], ["tva", "sedan"], ["klar", "klar"]],
     akk: { ord: ["skepp", "blåser", "sjunker", "flyter", "tungt", "varför?"], tips: ["”Plums!” och ”En till!” på en knapp gör eleven till den som styr försöket.", "Spela upp berättelsen med tyg som vatten."] },
     assistent: { gor: ["Låt eleven bestämma när nästa last ska i.", "Stanna och fråga vad som händer."], undvik: ["Bygga båten åt eleven.", "Säga svaret innan båten har vält."] },
@@ -62,7 +62,7 @@ export const elevbladMellan = (l) => bladMellan(l.id, MELLAN[l.id].karna);
 export function lektionMellan(l, tips) {
   const e = MELLAN[l.id], eget = EGET[l.id] || {}, egna = (x, reserv) => passande(x).length ? passande(x) : reserv;
   return {
-    ...l, ...e, kort: l.kort.filter(k => !ALDRE.test(k[1])), ...eget, rubrik: rubrikMellan(l), version: "1.0", upplagg: tips.join(" "), omda: OMDA, sakerhet: sakerhet(l, e),
+    ...l, ...e, kort: l.kort.filter(k => !ALDRE.test(k[1])), ...eget, rubrik: rubrikMellan(l), version: "1.0", upplagg: eget.upplagg || tips.join(" "), omda: OMDA, sakerhet: sakerhet(l, e),
     akk: eget.akk || { ord: l.akk.ord, tips: egna(l.akk.tips, ["Ha orden framme under hela lektionen och peka på dem medan du pratar."]) },
     assistent: eget.assistent || { gor: egna(l.assistent.gor, ["Vänta innan du hjälper till."]), undvik: egna(l.assistent.undvik, ["Göra uppgiften åt eleven.", "Prata om eleven när eleven hör."]) },
     behov: eget.behov || Object.fromEntries(Object.entries(l.behov).map(([k, v]) => [k, k === "utmaning" ? egna(v, ["Låt eleven ta reda på mer och visa för gruppen."]) : egna(v, ["Korta pass, och avsluta medan det går bra."])])),
