@@ -11,7 +11,6 @@ function blad(t, lektion) {
   return d(t).map((x, i) => {
     const [typ, titel, rest = "", info = ""] = x.split("::").map(y => y.trim());
     const b = { id: `${lektion}-${i + 1}`, typ, titel };
-    if (typ === "cirklar" && rest) b.info = rest;
     if (typ === "stora") b.kort = bilder(rest);
     else if (typ === "lista") b.rader = bilder(rest);
     else if (typ === "text") b.kort = rest.split("/").map(y => y.trim());

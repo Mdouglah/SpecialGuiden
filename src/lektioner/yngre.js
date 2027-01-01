@@ -251,7 +251,7 @@ export default {
     ord: "dela,lika,hälften,dubbelt,mer,rättvist", tips: "”Lika” och ”inte lika” räcker för att vara med och bedöma.|Rättvist är ett ord som många bryr sig om.",
     gor: "Dela saker högt i vardagen.|Låt det bli en över och prata om det.", undvik: "Säga svaret.|Ge övningar på papper före klossar.",
     schema: "titta=Titta,ihop=Dela,lika=Är det lika?,dubbel=Gör dubbelt,klar=Klar", kort: "halv=hälften,dubbel=dubbelt,lika=lika,n:4=4,n:2=2,n:8=8,apple=dela,mer=en gång till,klar=klar",
-    blad: "tabellrubrik::Hälften och dubbelt::Tal/Hälften/Dubbelt|cirklar::Färglägg hälften::Färglägg hälften av cirklarna i varje rad.",
+    blad: "tabellrubrik::Hälften och dubbelt::Tal/Hälften/Dubbelt|cirklar::Färglägg hälften::::Färglägg hälften av cirklarna i varje rad.",
     behov: ["Eleven säger ”stopp” när högarna är lika.", "Två rutor på bordet: en för varje hög.", "Dela bollar i två korgar i andra änden av rummet.", "Större klossar med halkskydd, eller flytta bilder på platta.", "Klossar att känna på, torn bredvid varandra att jämföra med handen.", "Undvik kladdig frukt. Papper eller klossar går lika bra.", "Kolla matråd innan ni äter.", "Undersök fjärdedelar, eller dubbla tills du når hundra."],
     omda: "Det blir en över::”Kan vi dela den?” Dela den på mitten om det går.|Eleven tycker att störst bit är hälften::Lägg bitarna på varandra och jämför.|Eleven äter upp uppgiften::Räkna det som är kvar.",
     vidare: "Låt eleven dela upp frukt, lag och material.|Nästa steg: Enkel matlagning och Pengar.",
