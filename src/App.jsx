@@ -3,6 +3,7 @@ import { NorvayFooter } from "./NorvayBar.jsx";
 import { HjalpRad, HjalpRuta } from "./Hjalpruta.jsx";
 import { BEHOV } from "./behov.js";
 import { LEKTIONER } from "./lektioner.js";
+import { STADIER, forArskurs, passar } from "./arskurser.js";
 import Bild from "./Bilder.jsx";
 import FardigLektion, { BehovVal } from "./FardigLektion.jsx";
 
@@ -391,8 +392,23 @@ function LektionKort({ l, onKopiera, onPrint, kopieradT }) {
   );
 }
 
+// ─── VÄLJ ÅRSKURS ─────────────────────────────────────────────────────────────
+// Valet styr vilka färdiga lektioner som visas. Det sparas bara i lärarens egen webbläsare.
+function ArskursVal({ vald, onVal, rubrik }) {
+  return (
+    <div className="fl-arskurs">
+      <h2 id="fl-arskurs-rubrik">{rubrik}</h2>
+      <div role="group" aria-labelledby="fl-arskurs-rubrik">
+        {STADIER.map(s => <button key={s.id} type="button" aria-pressed={vald === s.id} onClick={() => onVal(s.id)}>{s.namn.replace("Årskurs ", "")}</button>)}
+      </div>
+    </div>
+  );
+}
+const SPARAD_ARSKURS = "specialguiden-arskurs";
+function lasArskurs() { try { const v = localStorage.getItem(SPARAD_ARSKURS); return STADIER.some(s => s.id === v) ? v : null; } catch { return null; } }
+
 // ─── GUIDAT LÄGE ──────────────────────────────────────────────────────────────
-function GuidatLage({ onBack, start }) {
+function GuidatLage({ onBack, start, arskurs, onArskurs }) {
   const [amnesgrupp, setAmnesgrupp] = useState(start ? Object.keys(AMNEN).find(g => AMNEN[g][start.split("/")[0]]) : null);
   const [amne, setAmne] = useState(start ? start.split("/")[0] : null);
   const [omrade, setOmrade] = useState(null);
@@ -413,13 +429,18 @@ function GuidatLage({ onBack, start }) {
   const kapitel_lista = amnesgrupp && amne && omrade ? AMNEN[amnesgrupp]?.[amne]?.[omrade] || [] : [];
   const aktivtKapitel = anvandEget ? egetKapitel.trim() : kapitel;
 
+  const harLektion = (nyckel) => passar(nyckel, LEKTIONER[nyckel], arskurs);
+  const fardigtAmne = fardig?.split("/")[0];
+  // Biologi, fysik och kemi hör till NO i Lgra22, och historia med flera till SO. Citatet för 7–9 står under respektive ämne.
+  const lgraAmne = arskurs === "H" ? fardigtAmne : ["Biologi", "Fysik", "Kemi"].includes(fardigtAmne) ? "NO" : ["Historia", "Geografi", "Religionskunskap", "Samhällskunskap"].includes(fardigtAmne) ? "SO" : fardigtAmne;
+
   function toggleNiva(n) { setValdaNivaer(prev => prev.includes(n) ? prev.filter(x => x !== n) : [...prev, n]); }
   function toggleBehov(id) { setValdaBehov(prev => prev.includes(id) ? prev.filter(p => p !== id) : [...prev, id]); }
 
   function genereraLektion(v = 0, behov = valdaBehov) {
     setValdaBehov(behov);
     const nyckel = `${amne}/${aktivtKapitel}`;
-    if (LEKTIONER[nyckel]) { setFardig(nyckel); window.scrollTo(0, 0); return; }
+    if (harLektion(nyckel)) { setFardig(nyckel); window.scrollTo(0, 0); return; }
     setLektion(buildLektion(amnesgrupp, amne, omrade, aktivtKapitel, valdaNivaer, v));
     setVariant(v);
     window.scrollTo(0, 0);
@@ -468,7 +489,7 @@ function GuidatLage({ onBack, start }) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".5rem", flexWrap: "wrap", marginTop: "1.3rem" }}>
               <button onClick={() => genereraLektion(0, [])} style={{ background: "none", border: "2px solid var(--sg-gron-ljus)", borderRadius: 50, padding: ".6rem 1.3rem", cursor: "pointer", fontFamily: "var(--sg-font)", fontSize: ".83rem", color: "var(--sg-text-dampad)" }}>Hoppa över</button>
               <button className="gbtn" onClick={() => genereraLektion(0, valdaBehov)}>
-                {LEKTIONER[`${amne}/${aktivtKapitel}`] ? "Visa lektionen" : "✨ Skapa genomgång"}
+                {harLektion(`${amne}/${aktivtKapitel}`) ? "Visa lektionen" : "✨ Skapa genomgång"}
               </button>
             </div>
           </div>
@@ -478,7 +499,10 @@ function GuidatLage({ onBack, start }) {
         {!lektion && !fardig && !behovSteg && (
           <div className="fi" style={{ background: "var(--sg-kort)", borderRadius: 18, padding: "1.5rem", boxShadow: "0 4px 20px var(--sg-gron-a08)" }}>
 
+            <ArskursVal vald={arskurs} onVal={onArskurs} rubrik="Välj årskurs" />
+
             {/* Ämnesgrupp */}
+            {arskurs && <>
             <h2 style={{ color: "var(--sg-text)", marginTop: 0, fontSize: "1.1rem" }}>Välj ämnesgrupp</h2>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: ".45rem", marginBottom: "1rem" }}>
               {grupper.map(g => (
@@ -489,8 +513,10 @@ function GuidatLage({ onBack, start }) {
               ))}
             </div>
 
+            </>}
+
             {/* Ämne */}
-            {amnesgrupp && <>
+            {arskurs && amnesgrupp && <>
               <h2 style={{ color: "var(--sg-text)", fontSize: "1rem", marginTop: "1rem" }}>{amnesgrupp === OMRADEN ? "Välj ämnesområde" : "Välj ämne"}</h2>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: ".45rem", marginBottom: "1rem" }}>
                 {amnen.map(a => <button key={a} className={`cbtn${amne === a ? " on" : ""}`} onClick={() => { setAmne(a); setOmrade(null); setKapitel(null); }}>{a}</button>)}
@@ -510,7 +536,7 @@ function GuidatLage({ onBack, start }) {
               <h2 style={{ color: "var(--sg-text)", fontSize: "1rem", marginTop: "1rem" }}>Välj moment</h2>
               {!anvandEget && <>
                 <div style={{ display: "grid", gap: ".35rem", maxHeight: 240, overflowY: "auto", paddingRight: 4, marginBottom: ".7rem" }}>
-                  {kapitel_lista.map(c => <button key={c} className={`cbtn${kapitel === c && !anvandEget ? " on" : ""}`} onClick={() => { setKapitel(c); setEgetKapitel(""); }}>📖 {c}{LEKTIONER[`${amne}/${c}`] && <span className="fl-marke">Färdig lektion</span>}</button>)}
+                  {kapitel_lista.map(c => <button key={c} className={`cbtn${kapitel === c && !anvandEget ? " on" : ""}`} onClick={() => { setKapitel(c); setEgetKapitel(""); }}>📖 {c}{harLektion(`${amne}/${c}`) && <span className="fl-marke">Färdig lektion</span>}</button>)}
                 </div>
                 <button onClick={() => { setAnvandEget(true); setKapitel(null); }} style={{ background: "none", border: "2px dashed var(--sg-gron-kant)", borderRadius: 10, padding: ".6rem 1rem", cursor: "pointer", fontFamily: "var(--sg-font)", fontSize: ".85rem", color: "var(--sg-text-dampad)", width: "100%", textAlign: "center" }}>✏️ Skriv in eget moment</button>
               </>}
@@ -546,7 +572,8 @@ function GuidatLage({ onBack, start }) {
         {/* FÄRDIG LEKTION */}
         {fardig && (
           <div className="fi">
-            <FardigLektion key={fardig} l={LEKTIONER[fardig]} amne={fardig.split("/")[0]} lgra={LGRA22[fardig.split("/")[0]]}
+            <FardigLektion key={fardig} l={LEKTIONER[fardig]} amne={fardig.split("/")[0]} lgra={LGRA22[lgraAmne]}
+              arskurs={arskurs} onArskurs={onArskurs} anpassning={forArskurs(fardig, LEKTIONER[fardig], arskurs)} arskurser={STADIER.filter(s => passar(fardig, LEKTIONER[fardig], s.id))}
               nivaer={NIVA_LABELS.filter(n => valdaNivaer.includes(n))} beskrivning={NIVA_BESKRIVNING} farger={NIVA_FARG} ikoner={NIVA_IKONER} alla={NIVA_LABELS}
               valdaBehov={valdaBehov} onBehov={toggleBehov} arAmne={!AMNEN[OMRADEN][fardig.split("/")[0]]}
               resurser={<ResurserKort amne={fardig.split("/")[0]} kapitel={LEKTIONER[fardig].rubrik} />} />
@@ -594,8 +621,10 @@ function ElevIFara() {
 // ─── STARTSIDA ────────────────────────────────────────────────────────────────
 export default function SpecialGuiden() {
   const [mode, setMode] = useState(null);
+  const [arskurs, setArskurs] = useState(lasArskurs);
+  function valjArskurs(v) { setArskurs(v); try { localStorage.setItem(SPARAD_ARSKURS, v); } catch { /* valet gäller ändå tills sidan stängs */ } }
   const [start, setStart] = useState(null); // färdig lektion som öppnas direkt från startsidan
-  if (mode === "guide") return <GuidatLage start={start} onBack={() => { setMode(null); setStart(null); window.scrollTo(0, 0); }} />;
+  if (mode === "guide") return <GuidatLage start={start} arskurs={arskurs} onArskurs={valjArskurs} onBack={() => { setMode(null); setStart(null); window.scrollTo(0, 0); }} />;
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--sg-sida)", fontFamily: "var(--sg-font)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "2rem 1rem" }}>
@@ -614,6 +643,8 @@ export default function SpecialGuiden() {
           För dig som undervisar i anpassad grundskola
         </p>
 
+        <ArskursVal vald={arskurs} onVal={valjArskurs} rubrik="Vilken årskurs undervisar du?" />
+
         <div style={{ display: "grid", marginBottom: "1rem" }}>
           <button onClick={() => setMode("guide")} style={{ background: "linear-gradient(135deg,var(--sg-gron-mork),var(--sg-gron))", color: "var(--sg-vit)", border: "none", borderRadius: 16, padding: "1.5rem .9rem", cursor: "pointer", fontFamily: "var(--sg-font)", boxShadow: "0 4px 20px var(--sg-gronmork-a25)" }}>
             <div style={{ fontSize: "1.7rem", marginBottom: ".35rem" }}>📋</div>
@@ -624,9 +655,10 @@ export default function SpecialGuiden() {
 
         <section className="fl-start" aria-labelledby="fl-start-rubrik">
           <h2 id="fl-start-rubrik">Färdiga lektioner</h2>
-          {[OMRADEN, "Ämnen (Lgra22)"].map(grupp => <div key={grupp}><h3>{grupp === OMRADEN ? "Ämnesområden" : "Ämnen"}</h3>
+          {!arskurs && <p>Välj årskurs här ovanför, så visas lektionerna som passar.</p>}
+          {arskurs && [OMRADEN, "Ämnen (Lgra22)"].map(grupp => <div key={grupp}><h3>{grupp === OMRADEN ? "Ämnesområden" : "Ämnen"}</h3>
           {Object.keys(AMNEN[grupp]).map(omr => {
-            const lista = Object.values(AMNEN[grupp][omr]).flat().filter(m => LEKTIONER[`${omr}/${m}`]);
+            const lista = Object.values(AMNEN[grupp][omr]).flat().filter(m => passar(`${omr}/${m}`, LEKTIONER[`${omr}/${m}`], arskurs));
             if (!lista.length) return null;
             return (
               <details key={omr} name="fl-omraden">
@@ -648,7 +680,7 @@ export default function SpecialGuiden() {
         <div style={{ background: "var(--sg-kort)", borderRadius: 12, padding: ".9rem 1rem", border: "1px solid var(--sg-gron-ljus)", marginBottom: "1.2rem", textAlign: "left" }}>
           <p style={{ margin: "0 0 .4rem", color: "var(--sg-t-gron)", fontSize: ".78rem", fontWeight: 700 }}>🌟 Vad Specialguiden ger dig:</p>
           <ul style={{ margin: 0, paddingLeft: "1.2rem" }}>
-            {[`${new Set(Object.values(LEKTIONER).map(l => l.id)).size} färdiga lektioner med bildkort att skriva ut`, "Genomgångar anpassade till Lgra22", "Tre nivåer: Tidig, Grundläggande, Utvecklad", "AKK-tips och bildstödstrategier", "Anpassningar efter elevernas behov", "Resurser från SPSM, Widgit och Dart"].map((item, i) => (
+            {[`${new Set(Object.values(LEKTIONER).map(l => l.id)).size} färdiga lektioner med bildkort att skriva ut`, "Anpassade för årskurs 1–3, 4–6 och 7–9", "Genomgångar anpassade till Lgra22", "Tre nivåer: Tidig, Grundläggande, Utvecklad", "AKK-tips och bildstödstrategier", "Anpassningar efter elevernas behov", "Resurser från SPSM, Widgit och Dart"].map((item, i) => (
               <li key={i} style={{ fontSize: ".78rem", color: "var(--sg-text)", marginBottom: ".2rem", lineHeight: 1.5 }}>{item}</li>
             ))}
           </ul>

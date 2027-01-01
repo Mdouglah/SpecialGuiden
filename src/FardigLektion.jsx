@@ -75,9 +75,9 @@ function Observation({ l, nivaer }) {
 const SPAR = ["T", "G", "U"];
 
 // ─── TEXT ATT KOPIERA ─────────────────────────────────────────────────────────
-function somText(l, amne, nivaer, behov, elev, spar) {
+function somText(l, amne, nivaer, behov, elev, spar, namn, anpassning) {
   const rad = (t) => t.map(x => `- ${x}`).join("\n");
-  let t = `SPECIALGUIDEN – ${l.rubrik}\n${amne} · Lgra22 · ${l.minuter} min · version ${l.version}\n\nMÅL\n${l.mal}\n${l.karna}\n\nUPPLÄGG\n${l.upplagg}\n\nMATERIAL\n${rad(l.material)}\n\nFÖRBERED\n${rad(l.forbered)}\n\nSÄKERHET OCH ATT TÄNKA PÅ\n${rad(l.sakerhet)}\n\nLEKTIONENS GÅNG\n${l.gang.map(g => `${g.min} min – ${g.rubrik}: ${g.text}`).join("\n")}\n`;
+  let t = `SPECIALGUIDEN – ${l.rubrik}\n${amne} · ${namn} · Lgra22 · ${l.minuter} min\n${anpassning ? `\nSÅ GÖR DU I ${namn.toUpperCase()}\n${rad(anpassning.gor)}\n` : ""}\nMÅL\n${l.mal}\n${l.karna}\n\nUPPLÄGG\n${l.upplagg}\n\nMATERIAL\n${rad(l.material)}\n\nFÖRBERED\n${rad(l.forbered)}\n\nSÄKERHET OCH ATT TÄNKA PÅ\n${rad(l.sakerhet)}\n\nLEKTIONENS GÅNG\n${l.gang.map(g => `${g.min} min – ${g.rubrik}: ${g.text}`).join("\n")}\n`;
   nivaer.forEach(n => { const v = l.nivaer[n]; t += `\n${n.toUpperCase()}\nMål: ${v.mal}\n${v.gor.map((g, i) => `${i + 1}. ${g}`).join("\n")}\nSäg: ${v.sag}\nMinska stödet: ${v.minska}\n${v.visar.map((x, i) => `${BEDOMNING[i]}: ${x}.`).join("\n")}\n`; });
   t += `\nORD, TECKEN OCH BILDER\n${l.akk.ord.join(", ")}\n${rad(l.akk.tips)}\n\nASSISTENTEN\nGör:\n${rad(l.assistent.gor)}\nUndvik:\n${rad(l.assistent.undvik)}\n`;
   if (behov.length) t += `\nANPASSNINGAR\n${behov.map(b => `${b.label}\n${rad(l.behov[b.id])}`).join("\n")}\n`;
@@ -87,14 +87,16 @@ function somText(l, amne, nivaer, behov, elev, spar) {
 }
 
 // ─── FÄRDIG LEKTION ───────────────────────────────────────────────────────────
-export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning, farger, ikoner, valdaBehov, onBehov, resurser, arAmne }) {
+export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning, farger, ikoner, valdaBehov, onBehov, resurser, arAmne, arskurs, onArskurs, anpassning, arskurser }) {
   const [niva, setNiva] = useState(nivaer[0]);
   const [visatBlad, setVisatBlad] = useState(null);
   const [kopierad, setKopierad] = useState(false);
   const ref = useRef(null);
   const behov = BEHOV.filter(b => valdaBehov.includes(b.id));
 
-  const elev = ELEVBLAD[l.id];
+  const namn = arskurser.find(s => s.id === arskurs).namn;
+  const kurs = anpassning?.lgra || l.lgra;
+  const elev = arskurs === "H" ? ELEVBLAD[l.id] : null; // elevbladen är skrivna för årskurs 7–9
   const spar = nivaer.map(n => [SPAR[alla.indexOf(n)], n]);
   const version = elev ? "1.1" : l.version;
 
@@ -116,7 +118,7 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
     return () => { window.removeEventListener("beforeprint", fore); window.removeEventListener("afterprint", efter); document.documentElement.removeAttribute("data-utskrift"); };
   }, []);
 
-  function kopiera() { navigator.clipboard.writeText(somText(l, amne, nivaer, behov, elev, spar)).then(() => { setKopierad(true); setTimeout(() => setKopierad(false), 2500); }); }
+  function kopiera() { navigator.clipboard.writeText(somText(l, amne, nivaer, behov, elev, spar, namn, anpassning)).then(() => { setKopierad(true); setTimeout(() => setKopierad(false), 2500); }); }
   const farg = (n) => `color-mix(in srgb, ${farger[alla.indexOf(n)]} var(--sg-niva-andel), #ece7da)`;
   const mejl = `mailto:kontakt@norvayapp.se?subject=${encodeURIComponent(`Synpunkter: ${l.rubrik} (v${version})`)}&body=${encodeURIComponent("Vad fungerade?\n\nVad behöver ändras?\n\n(Skriv inte elevers namn.)")}`;
 
@@ -126,7 +128,7 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
         <header className="fl-topp">
           <span className="fl-topp-bild"><Bild id={l.bild} storlek={72} /></span>
           <div>
-            <p>{amne} · {l.minuter} min · Lgra22</p>
+            <p>{amne} · {namn} · {l.minuter} min · Lgra22</p>
             <h2>{l.rubrik}</h2>
             <p className="fl-mal">{l.mal}</p>
           </div>
@@ -138,6 +140,15 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
           <button onClick={() => { const el = document.getElementById("fl-material"); el.scrollIntoView({ block: "start" }); }}>🖼️ Bildkort och blad</button>
           <button onClick={kopiera}>{kopierad ? "✅ Kopierat!" : "📋 Kopiera"}</button>
         </div>
+
+        {arskurser.length > 1 && <div className="fl-arskurs fl-arskurs-liten fl-skarm"><span id="fl-byt">Årskurs</span>
+          <div role="group" aria-labelledby="fl-byt">{arskurser.map(s => <button key={s.id} type="button" aria-pressed={arskurs === s.id} onClick={() => onArskurs(s.id)}>{s.namn.replace("Årskurs ", "")}</button>)}</div></div>}
+
+        {anpassning && <section className="fl-ruta fl-yngre">
+          <h3>Så gör du i {namn.toLowerCase()}</h3>
+          <ul>{anpassning.gor.map(t => <li key={t}>{t}</li>)}</ul>
+          <p className="fl-liten">Lektionen nedanför är skriven för årskurs 7–9. Råden här går före när något skiljer sig. Säkerheten gäller alla.</p>
+        </section>}
 
         <section className="fl-ruta">
           <h3>Det viktigaste</h3>
@@ -215,9 +226,9 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
         </details>}
 
         <details className="fl-ruta"><summary><h3>Koppling till Lgra22</h3></summary>
-          <p><strong>Centralt innehåll, årskurs 7–9:</strong> {l.lgra.rubriker.join(" och ")}. Med egna ord: {l.lgra.innehall}</p>
-          <p><strong>Ur syftet:</strong> ”{lgra.citat}” <span className="fl-liten">{lgra.kalla}</span></p>
-          <p>De tre nivåerna är Specialguidens egna. {arAmne ? "I Lgra22 finns betygskriterier för ämnena i slutet av årskurs 9. Jämför med dem när du bedömer." : "I Lgra22 bedöms ämnesområden som grundläggande eller fördjupade kunskaper i slutet av årskurs 9, efter elevens förutsättningar."}</p>
+          <p><strong>Centralt innehåll, {namn.toLowerCase()}:</strong> {kurs.rubriker.join(" och ")}. Med egna ord: {kurs.innehall}</p>
+          <p><strong>Ur kursplanen:</strong> ”{lgra.citat}” <span className="fl-liten">{lgra.kalla}</span></p>
+          <p>De tre nivåerna är Specialguidens egna. {arskurs === "L" ? "" : arskurs === "M" ? (arAmne ? "I Lgra22 finns betygskriterier för ämnena i slutet av årskurs 6. Jämför med dem när du bedömer." : "") : arAmne ? "I Lgra22 finns betygskriterier för ämnena i slutet av årskurs 9. Jämför med dem när du bedömer." : "I Lgra22 bedöms ämnesområden som grundläggande eller fördjupade kunskaper i slutet av årskurs 9, efter elevens förutsättningar."}</p>
         </details>
       </div>
 
