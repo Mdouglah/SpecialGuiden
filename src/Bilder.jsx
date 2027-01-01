@@ -115,7 +115,7 @@ const B = {
   spola: <>{Q(10, 12, 44, 40, 6, GRA)}{C(25, 32, 9, G)}{C(43, 32, 5, BLA)}<path d="M25 28v8M21 32h8" /></>,
   kam: <>{Q(6, 15, 52, 13, 4, LILA)}<path d="M11 28v20M18 28v20M25 28v20M32 28v20M39 28v20M46 28v20M53 28v20" /></>,
   har: <>{C(32, 35, 15, HUD)}{P("M15 46C9 10 27 6 33 6c11 0 23 9 16 40-3-7-4-14-8-20-6 3-15 4-20 2-2 5-3 12-6 18z", BRUN)}{prick(27, 37)}{prick(38, 37)}</>,
-  hand: <g transform="translate(-40 -40) scale(2.200)" strokeWidth="1.400">{hand(32, 33, 0)}</g>, fot: P("M18 7c0 14 1 20-3 31-3 11 4 19 15 18 13 0 23-5 22-11-2-6-16-4-19-12-2-7-1-16-1-26z", HUD),
+  hand: <g transform="translate(-32 -38) scale(2)" strokeWidth="1.400">{hand(32, 33, 0)}</g>, fot: P("M18 7c0 14 1 20-3 31-3 11 4 19 15 18 13 0 23-5 22-11-2-6-16-4-19-12-2-7-1-16-1-26z", HUD),
   kropp: figur(32, 12, "M32 20v20M32 25L16 36M32 25l16 11M32 40L21 58M32 40l11 18"),
   // ── Mat och hushåll
   ata: <>{C(25, 32, 21, GUL)}{prick(18, 25)}{prick(32, 25)}<ellipse cx="25" cy="40" rx="9" ry="7" fill={ROD} /><path d="M61 30L40 39" strokeWidth="4" /><ellipse cx="36" cy="40" rx="6" ry="4" fill="#fff" transform="rotate(-22 36 40)" /></>,
