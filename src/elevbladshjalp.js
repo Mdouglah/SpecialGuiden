@@ -16,3 +16,4 @@ export const I = (text) => ({ typ: "info", text });
 export const B = (gor, ...delar) => ({ gor: del(gor).map(x => x.split("=")), delar });
 export const T = (...delar) => B("titta=Titta|hand=Visa vad du väljer|lim=Klistra", ...delar);
 export const o = (mal, T, G, U, fT, fG, fU, fakta, kalla) => ({ mal, T, G, U, facit: { T: del(fT), G: del(fG), U: del(fU) }, fakta: del(fakta), kalla });
+export const D = (fraga, t) => ({ typ: "gora", fraga, bilder: bild(t) }); // bilder med en ruta att kryssa när det är gjort

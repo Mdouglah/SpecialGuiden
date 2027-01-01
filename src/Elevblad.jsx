@@ -10,9 +10,10 @@ const cell = (t = "") => t[0] === "@" ? <span className={`eb-cell eb-cell-${t[2]
 
 function Del({ d }) {
   const rubrik = d.fraga && <h4 className="eb-fraga">{d.fraga}</h4>;
-  if (d.typ === "valj") return <>{rubrik}<div className="eb-valj" style={{ gridTemplateColumns: `repeat(${d.bilder.length},1fr)` }}>{d.bilder.map(([id, ord]) => <figure key={id + ord}><Bild id={id} />{ord && <figcaption>{ord}</figcaption>}</figure>)}</div></>;
+  if (d.typ === "valj") return <>{rubrik}<div className={`eb-valj${d.bilder.length > 2 ? " eb-fler" : ""}`} style={{ gridTemplateColumns: `repeat(${d.bilder.length},minmax(0,1fr))` }}>{d.bilder.map(([id, ord]) => <figure key={id + ord}><Bild id={id} />{ord && <figcaption>{ord}</figcaption>}</figure>)}</div></>;
+  if (d.typ === "gora") return <>{rubrik}<div className="eb-gora" style={{ gridTemplateColumns: `repeat(${d.bilder.length},minmax(0,1fr))` }}>{d.bilder.map(([id, ord]) => <figure key={id + ord}><Bild id={id} /><figcaption>{ord}</figcaption><i /></figure>)}</div></>;
   if (d.typ === "klistra") return (
-    <>{rubrik}<div className="eb-rutor" style={{ gridTemplateColumns: `repeat(${d.rutor.length},1fr)` }}>{d.rutor.map(r => <div key={r}><strong>{r}</strong></div>)}</div>
+    <>{rubrik}<div className="eb-rutor" style={{ gridTemplateColumns: `repeat(${d.rutor.length},minmax(0,1fr))` }}>{d.rutor.map(r => <div key={r}><strong>{r}</strong></div>)}</div>
       <div className={`eb-klipp${d.rutor.length > 3 || d.kort.length > 3 ? " eb-sma" : ""}`}><span aria-hidden="true">✂</span>{d.kort.map(([id, ord]) => <figure key={id + ord}><Bild id={id} />{ord && <figcaption>{ord}</figcaption>}</figure>)}</div></>
   );
   if (d.typ === "kryss") return <>{rubrik}<table className="eb-tabell eb-kryss"><thead><tr><th><span className="eb-gomd">Påstående</span></th>{d.kol.map(k => <th key={k}>{k}</th>)}</tr></thead><tbody>{d.rader.map(r => <tr key={r}><td>{r}</td>{d.kol.map(k => <td key={k}><i /></td>)}</tr>)}</tbody></table></>;
@@ -22,7 +23,7 @@ function Del({ d }) {
   if (d.typ === "fyll") return <>{rubrik}{d.bank.length > 0 && <p className="eb-bank">{d.bank.map(b => <span key={b}>{b}</span>)}</p>}{d.rader.map(r => <p key={r} className="eb-fyll">{r.split("___").map((x, i) => <span key={i}>{i > 0 && <u />}{x}</span>)}</p>)}</>;
   if (d.typ === "tabell") return <>{rubrik}<table className={`eb-tabell eb-fri${d.lag ? " eb-lag" : ""}`}><thead><tr>{d.kol.map(k => <th key={k}>{k}</th>)}</tr></thead><tbody>{d.rader.map((r, i) => { const c = [].concat(r); return <tr key={i}>{d.kol.map((k, j) => <td key={k}>{cell(c[j])}</td>)}</tr>; })}</tbody></table></>;
   if (d.typ === "skriv") return <>{rubrik}<div className={d.kort ? "eb-skriv eb-rad" : "eb-skriv"}>{d.rader.map(r => <div key={r}><strong>{r}</strong>{Array.from({ length: d.antal }, (_, i) => <span key={i} />)}</div>)}</div></>;
-  if (d.typ === "rita") return <>{rubrik}<div className="eb-rita" style={{ gridTemplateColumns: `repeat(${d.rutor.length},1fr)` }}>{d.rutor.map(r => <div key={r}><strong>{r}</strong></div>)}</div></>;
+  if (d.typ === "rita") return <>{rubrik}<div className="eb-rita" style={{ gridTemplateColumns: `repeat(${d.rutor.length},minmax(0,1fr))` }}>{d.rutor.map(r => <div key={r}><strong>{r}</strong></div>)}</div></>;
   if (d.typ === "prickar") return <>{rubrik}{d.rader.map(n => <div key={n} className="eb-prickar" role="img" aria-label={`${n} cirklar`}>{Array.from({ length: n }, (_, i) => <i key={i} />)}</div>)}</>;
   if (d.typ === "monster") return <>{rubrik}{d.rader.map(r => <div key={r} className="eb-monster">{[...r].map((f, i) => f === "_" ? <i key={i} /> : <Form key={i} f={f} />)}</div>)}</>;
   if (d.typ === "streck") return <>{rubrik}{d.rader.map(cm => <div key={cm} className="eb-streck"><b style={{ "--cm": cm }} /><span><u /> cm</span></div>)}</>;
@@ -33,13 +34,14 @@ function Del({ d }) {
 // Ett elevblad. Eleven ser symbolen, aldrig nivåns namn.
 export default function Elevblad({ rubrik, mal, blad, s }) {
   return (
-    <div className={`eb eb-${s}`}>
+    <div className={`eb eb-${s}${blad.larare ? " eb-omr" : ""}`}>
       <header><div><h3>{rubrik}</h3><p>{mal}</p></div><svg viewBox="0 0 24 24" aria-label={SYMBOL[s][0]} role="img" fill="none" stroke="#16332c" strokeWidth="2.5" strokeLinejoin="round">{FORM[s]}</svg></header>
       <ol className="eb-gor">{blad.gor.map(([id, t], i) => <li key={t}><b>{i + 1}</b><Bild id={id} /><span>{t}</span></li>)}</ol>
       {blad.delar.map((d, i) => <section key={i}><Del d={d} /></section>)}
       <footer>{s === "T"
         ? [["mer", "mer"], ["klar", "klar"]].map(([id, ord]) => <span key={id}><Bild id={id} />{ord}</span>)
         : <><strong>Jag kan det här:</strong>{["Ja", "Nästan", "Inte än"].map(t => <span key={t}><i />{t}</span>)}</>}</footer>
+      {blad.larare && <aside className="eb-larare"><strong>Till läraren: så visade eleven</strong><p>{blad.larare.map(t => <span key={t}><i />{t}</span>)}</p><u /><small>Skriv inte elevens namn här.</small></aside>}
     </div>
   );
 }
