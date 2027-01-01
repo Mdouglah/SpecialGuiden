@@ -313,6 +313,9 @@ const B = {
   plaster: <g transform="rotate(-35 32 32)">{Q(3, 21, 58, 22, 11, HUD)}{Q(21, 21, 22, 22, 1, "#fff")}{prick(28, 28, 1.500)}{prick(36, 28, 1.500)}{prick(28, 36, 1.500)}{prick(36, 36, 1.500)}{prick(11, 32, 1.500)}{prick(53, 32, 1.500)}</g>,
   forband: <>{P("M4 22h56v22H4z", HUD)}{P("M20 19h24v28H20z", "#fff")}<path d="M20 28l24-6M20 36l24-6M20 44l24-6" strokeWidth="1.800" />{pil("M32 2v12M27 9l5 5 5-5")}<path d="M27 52h10" stroke={ROD} strokeWidth="4" /></>,
   hjartstartare: <>{P("M32 57C12 43 6 33 8 22 11 9 27 9 32 21 37 9 53 9 56 22c2 11-4 21-24 35z", "#3c8a4e")}{P("M36 17L22 36h9l-4 14 15-20h-9z", "#fff")}</>,
+  // ── Elevblad
+  droppar: <>{hand(32, 42)}{droppe(14, 18, .8)}{droppe(32, 14, .8)}{droppe(50, 18, .8)}</>,
+  igelkott: <>{P("M8 46c-5-3-5-8 1-10 4-3 7-4 10-4 0 10 2 16 6 18H14c-3 0-5-2-6-4z", HUD)}{P("M18 32l-2-9 8 3-1-11 9 6 2-11 7 9 6-9 3 11 9-5-1 11 7 1-5 7 3 7-6 2c-1 3-3 6-6 6H25c-5-3-7-9-7-18z", BRUN)}<path d="M30 30l4 5M40 27l3 6M49 33l2 6M35 41l3 5M46 43l2 5" />{prick(15, 38)}{C(5, 42, 2.500, M)}<path d="M20 50v6M46 50v6" strokeWidth="4" /></>,
 };
 
 // Bilder som ritas av ett värde: "n:7" prickar i tio rutor, "t:abc" text, "k:3.5" klocka (halv fyra), "m:5" mynt, "s:100" sedel

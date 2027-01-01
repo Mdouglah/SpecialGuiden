@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { BEHOV } from "./behov.js";
 import Bild from "./Bilder.jsx";
 import "./FardigLektion.css";
+import Elevblad, { SYMBOL } from "./Elevblad.jsx";
+import { ELEVBLAD } from "./elevblad.js";
+import "./Elevblad.css";
 
 const DAGAR = [["man", "måndag", "#3c8a4e"], ["tis", "tisdag", "#2f6fb0"], ["ons", "onsdag", "#ffffff"], ["tor", "torsdag", "#8a5a36"], ["fre", "fredag", "#f6d33c"], ["lor", "lördag", "#f2a7c3"], ["son", "söndag", "#c8372d"]];
 const BEDOMNING = ["Visar det", "På väg", "Inte än"];
@@ -69,13 +72,16 @@ function Observation({ l, nivaer }) {
   );
 }
 
+const SPAR = ["T", "G", "U"];
+
 // ─── TEXT ATT KOPIERA ─────────────────────────────────────────────────────────
-function somText(l, amne, nivaer, behov) {
+function somText(l, amne, nivaer, behov, elev, spar) {
   const rad = (t) => t.map(x => `- ${x}`).join("\n");
   let t = `SPECIALGUIDEN – ${l.rubrik}\n${amne} · Lgra22 · ${l.minuter} min · version ${l.version}\n\nMÅL\n${l.mal}\n${l.karna}\n\nUPPLÄGG\n${l.upplagg}\n\nMATERIAL\n${rad(l.material)}\n\nFÖRBERED\n${rad(l.forbered)}\n\nSÄKERHET OCH ATT TÄNKA PÅ\n${rad(l.sakerhet)}\n\nLEKTIONENS GÅNG\n${l.gang.map(g => `${g.min} min – ${g.rubrik}: ${g.text}`).join("\n")}\n`;
   nivaer.forEach(n => { const v = l.nivaer[n]; t += `\n${n.toUpperCase()}\nMål: ${v.mal}\n${v.gor.map((g, i) => `${i + 1}. ${g}`).join("\n")}\nSäg: ${v.sag}\nMinska stödet: ${v.minska}\n${v.visar.map((x, i) => `${BEDOMNING[i]}: ${x}.`).join("\n")}\n`; });
   t += `\nORD, TECKEN OCH BILDER\n${l.akk.ord.join(", ")}\n${rad(l.akk.tips)}\n\nASSISTENTEN\nGör:\n${rad(l.assistent.gor)}\nUndvik:\n${rad(l.assistent.undvik)}\n`;
   if (behov.length) t += `\nANPASSNINGAR\n${behov.map(b => `${b.label}\n${rad(l.behov[b.id])}`).join("\n")}\n`;
+  if (elev) t += `\nFACIT OCH FAKTA\n${rad(elev.fakta)}\nKälla: ${elev.kalla}.\n${spar.map(([s, n]) => `${n}\n${rad(elev.facit[s])}`).join("\n")}\n`;
   t += `\nOM NÅGOT HÄNDER\n${l.omda.map(([o, d]) => `${o}: ${d}`).join("\n")}\n\nPASS FÖR PASS\n${rad(l.serie)}\n\nVIDARE\n${rad(l.vidare)}\n`;
   return t;
 }
@@ -88,7 +94,12 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
   const ref = useRef(null);
   const behov = BEHOV.filter(b => valdaBehov.includes(b.id));
 
+  const elev = ELEVBLAD[l.id];
+  const spar = nivaer.map(n => [SPAR[alla.indexOf(n)], n]);
+  const version = elev ? "1.1" : l.version;
+
   const blad = [
+    ...(elev ? spar.map(([s, n]) => ({ id: `elev-${s}`, titel: `Elevblad ${SYMBOL[s][1]}`, info: n, elevblad: true, innehall: <Elevblad rubrik={l.rubrik} mal={elev.mal} blad={elev[s]} s={s} /> })) : []),
     { id: "kort", titel: "Bildkort", info: `${l.kort.length} kort att klippa ut`, innehall: <div className="fl-kort">{l.kort.map(([id, ord]) => <figure key={id}><Bild id={id} /><figcaption>{ord}</figcaption></figure>)}</div> },
     { id: "schema", titel: "Bildschema", info: "Stegen i ordning", innehall: <ol className="fl-schema">{l.schema.map(([id, ord], i) => <li key={id + i}><b>{i + 1}</b><Bild id={id} /><strong>{ord}</strong></li>)}</ol> },
     ...l.blad.map(b => ({ id: b.id, titel: b.titel, info: "Ett blad", innehall: <Blad b={b} /> })),
@@ -105,9 +116,9 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
     return () => { window.removeEventListener("beforeprint", fore); window.removeEventListener("afterprint", efter); document.documentElement.removeAttribute("data-utskrift"); };
   }, []);
 
-  function kopiera() { navigator.clipboard.writeText(somText(l, amne, nivaer, behov)).then(() => { setKopierad(true); setTimeout(() => setKopierad(false), 2500); }); }
+  function kopiera() { navigator.clipboard.writeText(somText(l, amne, nivaer, behov, elev, spar)).then(() => { setKopierad(true); setTimeout(() => setKopierad(false), 2500); }); }
   const farg = (n) => `color-mix(in srgb, ${farger[alla.indexOf(n)]} var(--sg-niva-andel), #ece7da)`;
-  const mejl = `mailto:kontakt@norvayapp.se?subject=${encodeURIComponent(`Synpunkter: ${l.rubrik} (v${l.version})`)}&body=${encodeURIComponent("Vad fungerade?\n\nVad behöver ändras?\n\n(Skriv inte elevers namn.)")}`;
+  const mejl = `mailto:kontakt@norvayapp.se?subject=${encodeURIComponent(`Synpunkter: ${l.rubrik} (v${version})`)}&body=${encodeURIComponent("Vad fungerade?\n\nVad behöver ändras?\n\n(Skriv inte elevers namn.)")}`;
 
   return (
     <div className="fl" ref={ref}>
@@ -120,7 +131,7 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
             <p className="fl-mal">{l.mal}</p>
           </div>
         </header>
-        <p className="fl-status">Version {l.version}. Ännu inte granskad av speciallärare. <a href={mejl}>Lämna synpunkter</a></p>
+        <p className="fl-status">Version {version}. Ännu inte granskad av speciallärare. <a href={mejl}>Lämna synpunkter</a></p>
 
         <div className="fl-knappar fl-skarm">
           <button onClick={() => skrivUt("lektion")}>🖨️ Skriv ut lektionen</button>
@@ -197,6 +208,12 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
           <h4>Använd det på riktigt</h4><ul>{l.vidare.map(t => <li key={t}>{t}</li>)}</ul>
         </details>
 
+        {elev && <details className="fl-ruta fl-facit"><summary><h3>Facit och fakta för dig</h3></summary>
+          <h4>Bra att veta</h4><ul>{elev.fakta.map(t => <li key={t}>{t}</li>)}</ul>
+          <p className="fl-liten">Källa: {elev.kalla}.</p>
+          {spar.map(([s, n]) => <div key={s}><h4><span aria-hidden="true">{SYMBOL[s][1]}</span> Facit, {n.toLowerCase()}</h4><ul>{elev.facit[s].map(t => <li key={t}>{t}</li>)}</ul></div>)}
+        </details>}
+
         <details className="fl-ruta"><summary><h3>Koppling till Lgra22</h3></summary>
           <p><strong>Centralt innehåll, årskurs 7–9:</strong> {l.lgra.rubriker.join(" och ")}. Med egna ord: {l.lgra.innehall}</p>
           <p><strong>Ur syftet:</strong> ”{lgra.citat}” <span className="fl-liten">{lgra.kalla}</span></p>
@@ -214,7 +231,7 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
               <button aria-label={`Skriv ut ${b.titel}`} onClick={() => skrivUt(b.id)}>Skriv ut</button>
             </div>
             <div className={`fl-blad${visatBlad === b.id ? " fl-oppen" : ""}`} data-blad={b.id}>
-              {!["kort"].includes(b.id) && <h3 className="fl-bladtitel">{b.titel}</h3>}
+              {b.id !== "kort" && !b.elevblad && <h3 className="fl-bladtitel">{b.titel}</h3>}
               {b.innehall}
             </div>
           </div>

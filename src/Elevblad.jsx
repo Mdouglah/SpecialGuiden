@@ -1,0 +1,36 @@
+import Bild from "./Bilder.jsx";
+
+export const SYMBOL = { T: ["cirkel", "●"], G: ["fyrkant", "■"], U: ["triangel", "▲"] };
+const FORM = { T: <circle cx="12" cy="12" r="9" />, G: <rect x="3.5" y="3.5" width="17" height="17" />, U: <path d="M12 3l10 18H2z" /> };
+
+function Del({ d }) {
+  const rubrik = d.fraga && <h4 className="eb-fraga">{d.fraga}</h4>;
+  if (d.typ === "valj") return <>{rubrik}<div className="eb-valj" style={{ gridTemplateColumns: `repeat(${d.bilder.length},1fr)` }}>{d.bilder.map(([id, ord]) => <figure key={ord}><Bild id={id} /><figcaption>{ord}</figcaption></figure>)}</div></>;
+  if (d.typ === "klistra") return (
+    <>{rubrik}<div className="eb-rutor" style={{ gridTemplateColumns: `repeat(${d.rutor.length},1fr)` }}>{d.rutor.map(r => <div key={r}><strong>{r}</strong></div>)}</div>
+      <div className={`eb-klipp${d.rutor.length > 3 || d.kort.length > 3 ? " eb-sma" : ""}`}><span aria-hidden="true">✂</span>{d.kort.map(([id, ord]) => <figure key={ord}><Bild id={id} /><figcaption>{ord}</figcaption></figure>)}</div></>
+  );
+  if (d.typ === "kryss") return <>{rubrik}<table className="eb-tabell eb-kryss"><thead><tr><th><span className="eb-gomd">Påstående</span></th>{d.kol.map(k => <th key={k}>{k}</th>)}</tr></thead><tbody>{d.rader.map(r => <tr key={r}><td>{r}</td>{d.kol.map(k => <td key={k}><i /></td>)}</tr>)}</tbody></table></>;
+  if (d.typ === "racker") return <>{rubrik}<table className="eb-tabell eb-racker"><thead><tr><th>Jag vill köpa</th><th>Jag har</th><th>Ja</th><th>Nej</th></tr></thead><tbody>{d.rader.map(([id, pris, har]) => <tr key={id}><td><Bild id={id} /><strong>{pris}</strong></td><td>{har.map(h => <Bild key={h} id={h} />)}</td><td><i /></td><td><i /></td></tr>)}</tbody></table></>;
+  if (d.typ === "ringa") return <>{rubrik}{d.rader.map(([f, val]) => <div key={f} className="eb-ringa"><strong>{f}</strong>{val.map(([id, ord]) => <figure key={ord}><Bild id={id} /><figcaption>{ord}</figcaption></figure>)}</div>)}</>;
+  if (d.typ === "text") return <div className="eb-text"><Bild id={d.bild} /><div>{d.stycken.map(([r, t]) => <p key={r}><strong>{r}</strong>{t}</p>)}</div></div>;
+  if (d.typ === "fyll") return <>{rubrik}<p className="eb-bank">{d.bank.map(b => <span key={b}>{b}</span>)}</p>{d.rader.map(r => <p key={r} className="eb-fyll">{r.split("___").map((x, i) => <span key={i}>{i > 0 && <u />}{x}</span>)}</p>)}</>;
+  if (d.typ === "tabell") return <>{rubrik}<table className={`eb-tabell eb-fri${d.lag ? " eb-lag" : ""}`}><thead><tr>{d.kol.map(k => <th key={k}>{k}</th>)}</tr></thead><tbody>{d.rader.map((r, i) => { const c = [].concat(r); return <tr key={i}>{d.kol.map((k, j) => <td key={k}>{c[j] || ""}</td>)}</tr>; })}</tbody></table></>;
+  if (d.typ === "skriv") return <>{rubrik}<div className={d.kort ? "eb-skriv eb-rad" : "eb-skriv"}>{d.rader.map(r => <div key={r}><strong>{r}</strong>{Array.from({ length: d.antal }, (_, i) => <span key={i} />)}</div>)}</div></>;
+  if (d.typ === "info") return <p className="eb-info">{d.text}</p>;
+  return null;
+}
+
+// Ett elevblad. Eleven ser symbolen, aldrig nivåns namn.
+export default function Elevblad({ rubrik, mal, blad, s }) {
+  return (
+    <div className={`eb eb-${s}`}>
+      <header><div><h3>{rubrik}</h3><p>{mal}</p></div><svg viewBox="0 0 24 24" aria-label={SYMBOL[s][0]} role="img" fill="none" stroke="#16332c" strokeWidth="2.5" strokeLinejoin="round">{FORM[s]}</svg></header>
+      <ol className="eb-gor">{blad.gor.map(([id, t], i) => <li key={t}><b>{i + 1}</b><Bild id={id} /><span>{t}</span></li>)}</ol>
+      {blad.delar.map((d, i) => <section key={i}><Del d={d} /></section>)}
+      <footer>{s === "T"
+        ? [["mer", "mer"], ["klar", "klar"]].map(([id, ord]) => <span key={id}><Bild id={id} />{ord}</span>)
+        : <><strong>Jag kan det här:</strong>{["Ja", "Nästan", "Inte än"].map(t => <span key={t}><i />{t}</span>)}</>}</footer>
+    </div>
+  );
+}

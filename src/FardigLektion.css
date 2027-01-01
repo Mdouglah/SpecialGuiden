@@ -84,6 +84,7 @@
 .fl-blad{display:none;background:#fff;color:#16332c;border:1px solid var(--sg-gron-kant);border-radius:10px;padding:1rem;margin-bottom:.9rem}
 .fl-blad.fl-oppen{display:block}
 .fl-blad .fl-bladtitel{color:#16332c}
+.fl-ruta .fl-blad li{color:#16332c}
 .fl-blad svg{display:block;width:100%;height:auto}
 .fl-kort{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
 .fl-kort figure,.fl-stora figure{margin:0;border:1.5px solid #16332c;border-radius:8px;padding:.5rem;text-align:center}
