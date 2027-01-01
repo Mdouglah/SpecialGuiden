@@ -307,6 +307,12 @@ const B = {
   kylskap: <>{Q(14, 4, 36, 56, 4, "#fff")}<path d="M14 24h36M20 12v7M20 30v11" strokeWidth="3" />{text("4°", 36, 48, 15)}</>,
   spargris: <>{P("M10 34c0-14 12-20 24-20s22 8 22 20c0 7-4 11-7 13v9h-9v-5H27v5h-9v-9c-3-2-5-4-6-6H5v-9z", "#f2a7c3")}{P("M20 17l-4-9 12 5z", "#f2a7c3")}{prick(20, 30)}<path d="M31 21h12" strokeWidth="4" />{C(37, 8, 6, GUL)}</>,
   mal_ram: <>{P("M6 52V14h52v38", "#fff")}<path d="M6 52V14h52v38" strokeWidth="4.500" /><path d="M6 27h52M6 40h52M19 14v38M32 14v38M45 14v38" strokeWidth="1.300" />{C(32, 48, 9, ROD)}</>,
+  livboj: <>{C(32, 32, 26, ROD)}<path d="M32 6v15M32 43v15M6 32h15M43 32h15" stroke="#fff" strokeWidth="9" strokeLinecap="butt" /><circle cx="32" cy="32" r="26" />{C(32, 32, 11, "#fff")}</>,
+  vast: <>{P("M17 8h9c0 8 12 8 12 0h9l5 18v30H12V26z", "#e08a3c")}<path d="M32 15v41M12 34h40M12 45h40" />{Q(28, 31, 8, 6, 1, "#fff")}{Q(28, 42, 8, 6, 1, "#fff")}</>,
+  simma: <>{C(46, 22, 7, HUD)}<path d="M10 34l16-10 14 10M26 24l-8-8" strokeWidth="5" /><path d="M4 43c7-6 11 6 18 0s11 6 18 0 11 6 20 0M4 54c7-6 11 6 18 0s11 6 18 0 11 6 20 0" stroke="#2f6fb0" strokeWidth="3.400" /></>,
+  plaster: <g transform="rotate(-35 32 32)">{Q(3, 21, 58, 22, 11, HUD)}{Q(21, 21, 22, 22, 1, "#fff")}{prick(28, 28, 1.500)}{prick(36, 28, 1.500)}{prick(28, 36, 1.500)}{prick(36, 36, 1.500)}{prick(11, 32, 1.500)}{prick(53, 32, 1.500)}</g>,
+  forband: <>{P("M4 22h56v22H4z", HUD)}{P("M20 19h24v28H20z", "#fff")}<path d="M20 28l24-6M20 36l24-6M20 44l24-6" strokeWidth="1.800" />{pil("M32 2v12M27 9l5 5 5-5")}<path d="M27 52h10" stroke={ROD} strokeWidth="4" /></>,
+  hjartstartare: <>{P("M32 57C12 43 6 33 8 22 11 9 27 9 32 21 37 9 53 9 56 22c2 11-4 21-24 35z", "#3c8a4e")}{P("M36 17L22 36h9l-4 14 15-20h-9z", "#fff")}</>,
 };
 
 // Bilder som ritas av ett värde: "n:7" prickar i tio rutor, "t:abc" text, "k:3.5" klocka (halv fyra), "m:5" mynt, "s:100" sedel
