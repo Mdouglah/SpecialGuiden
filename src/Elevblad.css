@@ -31,6 +31,8 @@
 .eb-skriv div{margin-bottom:.6rem;break-inside:avoid}.eb-skriv strong{font-weight:600}.eb-skriv div>span{display:block;border-bottom:1.5px solid #16332c;height:1.9rem}
 .eb-rad{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .fl-ruta .eb-info{border:2px solid #16332c;border-radius:8px;padding:.4rem .7rem;font-weight:600;margin:0}
+.eb-rita{display:grid;gap:.6rem}.eb-rita div{border:2px solid #16332c;border-radius:10px;height:17rem;padding:.3rem .6rem}.eb-rita strong{font-weight:600}
+.eb-prickar{display:flex;gap:.7rem;border:1.5px solid #16332c;border-radius:10px;padding:.6rem .8rem;margin-bottom:.5rem}.eb-prickar i{flex:0 1 2.3rem;aspect-ratio:1;border:2.5px solid #16332c;border-radius:50%}
 .eb footer{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center;border-top:2px solid #16332c;padding-top:.5rem;font-weight:600}
 .eb footer span{display:flex;align-items:center;gap:.4rem}.fl-blad .eb footer svg{width:3.2rem;height:3.2rem}
 .eb-T footer{justify-content:center;gap:3rem;font-size:1.2rem}

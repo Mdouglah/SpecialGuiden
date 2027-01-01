@@ -340,7 +340,7 @@ const B = {
   kedja: <>{[10, 25, 40].map((x, i) => <rect key={x} x={x} y={i % 2 ? 26 : 22} width="18" height="12" rx="6" fill={i % 2 ? "#fff" : GRA} strokeWidth="3" />)}<path d="M4 46h56M54 41l6 5-6 5" /></>,
   broms: <><path d="M5 20h30c8 0 10 6 8 14" strokeWidth="6" stroke="#3d4f49" /><path d="M12 36h20c8 0 12-4 14-10" strokeWidth="5" stroke="#8fa39b" />{pil("M20 58V44M14 50l6-6 6 6")}</>,
   ringklocka: <>{P("M10 42C10 12 54 12 54 42z", GUL)}{Q(6, 42, 52, 7, 3, GRA)}{C(32, 16, 4, ROD)}<path d="M6 20l-4-6M58 20l4-6M12 11L9 5M52 11l3-6" strokeWidth="3" /></>,
-  ensam: <>{person(14, 30, GRA, 1)}{person(44, 12, GUL, .8)}{person(56, 24, BLA, .8)}{person(38, 28, ROD, .8)}<path d="M25 8v50" strokeDasharray="4 5" strokeWidth="1.800" /></>,
+  ensam: <>{person(14, 30, GRA, 1)}{person(44, 11, GUL, .7)}{person(52, 27, BLA, .7)}{person(36, 30, ROD, .7)}<path d="M25 8v50" strokeDasharray="4 5" strokeWidth="1.800" /></>,
 };
 
 // Bilder som ritas av ett värde: "n:7" prickar i tio rutor, "t:abc" text, "k:3.5" klocka (halv fyra), "m:5" mynt, "s:100" sedel

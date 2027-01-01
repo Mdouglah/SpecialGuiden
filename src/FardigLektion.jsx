@@ -4,6 +4,7 @@ import Bild from "./Bilder.jsx";
 import "./FardigLektion.css";
 import Elevblad, { SYMBOL } from "./Elevblad.jsx";
 import { ELEVBLAD } from "./elevblad.js";
+import { ELEVBLAD_YNGRE } from "./elevblad-yngre.js";
 import "./Elevblad.css";
 
 const DAGAR = [["man", "måndag", "#3c8a4e"], ["tis", "tisdag", "#2f6fb0"], ["ons", "onsdag", "#ffffff"], ["tor", "torsdag", "#8a5a36"], ["fre", "fredag", "#f6d33c"], ["lor", "lördag", "#f2a7c3"], ["son", "söndag", "#c8372d"]];
@@ -96,7 +97,7 @@ export default function FardigLektion({ l, amne, lgra, nivaer, alla, beskrivning
 
   const namn = arskurser.find(s => s.id === arskurs).namn;
   const kurs = anpassning?.lgra || l.lgra;
-  const elev = arskurs === "H" ? ELEVBLAD[l.id] : null; // elevbladen är skrivna för årskurs 7–9
+  const elev = l.stadium ? ELEVBLAD_YNGRE[l.id] : arskurs === "H" ? ELEVBLAD[l.id] : null; // elevbladen är skrivna för en bestämd ålder
   const spar = nivaer.map(n => [SPAR[alla.indexOf(n)], n]);
   const version = elev ? "1.1" : l.version;
 

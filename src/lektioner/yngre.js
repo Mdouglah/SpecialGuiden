@@ -179,7 +179,7 @@ export default {
     lgra: [LT, "Utanförskap, kränkningar och vilken hjälp barn kan få av samhället."],
     material: "Tre bilder: någon ensam, någon som retas, någon som ser på|Kort: säg stopp, bjud in, berätta|Skolans plan mot kränkande behandling",
     forbered: "Ta reda på om något pågår i gruppen.|Kom överens med trygghetsteamet om hur ni tar emot om någon berättar.|Välj slut som är möjliga för eleverna.",
-    sakerhet: "Skolan är skyldig att agera när en elev berättar om kränkningar. Anmäl till rektorn enligt rutin.|Låt ingen spela den utsatta mot sin vilja. Använd dockor eller vuxna.|Lägg aldrig ansvaret på den som är utsatt.",
+    sakerhet: "All personal ska uppmärksamma och motverka kränkningar. Informera rektorn när de är allvarliga eller upprepade, och alltid när en vuxen på skolan har kränkt en elev. Följ skolans rutin om den går längre.|Låt ingen spela den utsatta mot sin vilja. Använd dockor eller vuxna.|Lägg aldrig ansvaret på den som är utsatt.",
     gang: "2::Start::Bilden: ”Vad ser du? Hur känns det för Kim?”|5::Jag visar::Två vuxna spelar upp: Kim får inte vara med.|10::Nytt slut::Välj kort och spela upp ett nytt slut.|3::Avslut::Peka ut tre vuxna som man kan berätta för.",
     serie: "Pass 1: se det.|Pass 2: bjuda in.|Pass 3: säga stopp och berätta.|Pass 4: på nätet.",
     T: n("Eleven får vara med och blir inbjuden av andra.", "Låt en kompis komma fram och säga elevens namn.|Kompisen visar en sak och väntar.|De gör något kort ihop.|Du backar.", "”Sam kommer till dig!” (Vänta.)", "Låt kompisen starta utan dig.", "Visar glädje eller söker kompisen|Accepterar att kompisen är nära|Drar sig undan. Lugnare kompis, kortare stund"),
@@ -190,7 +190,7 @@ export default {
     schema: "titta=Se,stopp=Säg stopp,tillsammans=Bjud in,prata=Berätta,klar=Klar", kort: "ensam=ensam,ledsen=ledsen,stopp=säg stopp,hej=kom,tillsammans=vara med,prata=berätta,person=vuxen,mobil=på nätet,nej=inte okej",
     blad: "text::Vad kan man göra?::Kim får inte vara med i spelet./Någon härmar hur Sam pratar./Någon tar Alex mössa varje dag./Ingen sitter bredvid Robin./Någon skriver elakt i chatten./Alla skrattar, men inte Kim.|mall::Om någon är elak mot mig::Jag kan säga/Jag går till/Jag berättar för/Om det inte slutar",
     behov: ["Se till att eleven kan berätta vem, vad och var med sitt hjälpmedel.", "Tre steg: stopp, gå och berätta. Förklara att vuxna vill veta.", "Spela upp korta scener i stället för att prata länge.", "Kolla att lekar och platser är tillgängliga. Utanförskap kan bero på en trappa.", "Säg vem som är i rummet, så att eleven vet vilka som är med.", "Att vilja vara ifred är inte att vara utanför. Ta reda på vilket det är.", "Prata med gruppen om hjälpmedel och sjukdom bara om eleven och hemmet vill.", "Gör en undersökning om rasten och föreslå förbättringar."],
-    omda: "En elev säger: ”Det där händer mig.”::Tacka, lyssna enskilt och anmäl enligt rutin samma dag.|En elev känner igen sig som den som retas::Prata enskilt. Alla kan ändra vad de gör.|Gruppen skrattar åt scenen::Pausa och fråga vad Kim känner.",
+    omda: "En elev säger: ”Det där händer mig.”::Tacka, lyssna enskilt och följ skolans rutin samma dag.|En elev känner igen sig som den som retas::Prata enskilt. Alla kan ändra vad de gör.|Gruppen skrattar åt scenen::Pausa och fråga vad Kim känner.",
     vidare: "Bestäm två raster i veckan med en gemensam lek som alla kan vara med i.|Nästa steg: Att bry sig om andra och Meddelanden på nätet.",
   }),
   "Historia/Vikingatiden": L({

@@ -17,6 +17,8 @@ function Del({ d }) {
   if (d.typ === "fyll") return <>{rubrik}<p className="eb-bank">{d.bank.map(b => <span key={b}>{b}</span>)}</p>{d.rader.map(r => <p key={r} className="eb-fyll">{r.split("___").map((x, i) => <span key={i}>{i > 0 && <u />}{x}</span>)}</p>)}</>;
   if (d.typ === "tabell") return <>{rubrik}<table className={`eb-tabell eb-fri${d.lag ? " eb-lag" : ""}`}><thead><tr>{d.kol.map(k => <th key={k}>{k}</th>)}</tr></thead><tbody>{d.rader.map((r, i) => { const c = [].concat(r); return <tr key={i}>{d.kol.map((k, j) => <td key={k}>{c[j] || ""}</td>)}</tr>; })}</tbody></table></>;
   if (d.typ === "skriv") return <>{rubrik}<div className={d.kort ? "eb-skriv eb-rad" : "eb-skriv"}>{d.rader.map(r => <div key={r}><strong>{r}</strong>{Array.from({ length: d.antal }, (_, i) => <span key={i} />)}</div>)}</div></>;
+  if (d.typ === "rita") return <>{rubrik}<div className="eb-rita" style={{ gridTemplateColumns: `repeat(${d.rutor.length},1fr)` }}>{d.rutor.map(r => <div key={r}><strong>{r}</strong></div>)}</div></>;
+  if (d.typ === "prickar") return <>{rubrik}{d.rader.map(n => <div key={n} className="eb-prickar" role="img" aria-label={`${n} cirklar`}>{Array.from({ length: n }, (_, i) => <i key={i} />)}</div>)}</>;
   if (d.typ === "info") return <p className="eb-info">{d.text}</p>;
   return null;
 }
