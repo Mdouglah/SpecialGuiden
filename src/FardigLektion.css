@@ -60,7 +60,7 @@
 .fl-arskurs{margin-bottom:1.2rem}
 .fl-arskurs h2{font-size:1.1rem;color:var(--sg-text);margin:0 0 .5rem}
 .fl-arskurs>div{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
-.fl-arskurs button{font:600 1.05rem var(--sg-font);color:var(--sg-text);background:var(--sg-kort);border:2px solid var(--sg-gron-kant);border-radius:12px;min-height:48px;cursor:pointer}
+.fl-arskurs button{font:600 1.05rem var(--sg-font);color:var(--sg-text);background:var(--sg-kort);border:2px solid var(--sg-falt-kant);border-radius:12px;min-height:48px;cursor:pointer}
 .fl-arskurs button:hover{border-color:var(--sg-t-gron)}
 .fl-arskurs button[aria-pressed="true"]{background:var(--sg-gron);border-color:var(--sg-gron);color:#fff}
 .fl-arskurs-liten{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem;font-weight:600}
@@ -86,7 +86,7 @@
 .sg-bokmarke{fill:none;stroke:var(--sg-t-gron);flex:none}[aria-pressed="true"]>.sg-bokmarke{fill:var(--sg-t-gron)}
 .fl-knappar .fl-sparknapp{display:inline-flex;align-items:center;gap:.45rem}.fl-sparknapp .sg-bokmarke{width:14px;height:17px}
 .fl-sok{position:relative;margin-bottom:1.1rem}.fl-sok svg{position:absolute;left:.9rem;top:15px;fill:none;stroke:var(--sg-t-gron);stroke-width:2.4;stroke-linecap:round;pointer-events:none}
-.fl-sok input{width:100%;box-sizing:border-box;font:500 1rem var(--sg-font);color:var(--sg-text);background:var(--sg-kort);border:2px solid var(--sg-gron-kant);border-radius:12px;height:52px;padding:0 5rem 0 2.9rem}
+.fl-sok input{width:100%;box-sizing:border-box;font:500 1rem var(--sg-font);color:var(--sg-text);background:var(--sg-kort);border:2px solid var(--sg-falt-kant);border-radius:12px;height:52px;padding:0 5rem 0 2.9rem}
 .fl-sok input::placeholder{color:var(--sg-text-dampad);opacity:1;text-overflow:ellipsis}.fl-sok input:placeholder-shown{padding-right:.8rem}.fl-sok input:focus{border-color:var(--sg-t-gron)}
 .fl-sok button{position:absolute;right:4px;top:4px;height:44px;padding:0 .8rem;border:0;background:none;color:var(--sg-t-gron);font:600 .9rem var(--sg-font);cursor:pointer}
 .fl-start>p{margin:0 0 .6rem;font-size:.9rem;color:var(--sg-text-dampad)}.fl-start>p:empty{display:none}.fl-start .fl-sparinfo{font-size:.8rem;line-height:1.5;margin-bottom:1.2rem}
@@ -146,6 +146,20 @@
 .fl-bingo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.fl-bingo div{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid #16332c}.fl-bingo b{aspect-ratio:1;border:1px solid #16332c;display:grid;place-items:center;font-size:1.5rem;font-weight:600}
 .fl-start h3{font-size:1.05rem;color:var(--sg-text);margin:1rem 0 .5rem}
 
+/* Guidat läge */
+.sg-liten-rubrik{margin:0;font:700 .95rem var(--sg-font);color:var(--sg-t-gron-mork)}
+.sg-etikett{display:block;font-weight:600;font-size:.88rem;color:var(--sg-text);margin-bottom:.3rem}
+.sg-falt{width:100%;box-sizing:border-box;padding:.8rem 1rem;border:2px solid var(--sg-falt-kant);border-radius:10px;font:1rem var(--sg-font);color:var(--sg-text);background:var(--sg-kort)}
+.sg-falt::placeholder{color:var(--sg-text-dampad);opacity:1}
+.sg-faltinfo{margin:.35rem 0 .7rem;font-size:.8rem;line-height:1.5;color:var(--sg-text-dampad)}
+.sg-niva{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;font-family:var(--sg-font);background:var(--sg-kort);border:2px solid var(--sg-falt-kant);border-radius:10px;padding:.7rem 1rem;cursor:pointer}
+.sg-niva strong{display:block;font-size:.88rem}.sg-niva small{display:block;font-size:.76rem;line-height:1.45;color:var(--sg-text-dampad)}
+.sg-niva-bock{margin-left:auto;font-size:1.1rem;color:var(--sg-t-gron)}
+.sg-gomd{display:none}.sg-laddar{padding:3rem 1rem;text-align:center;color:var(--sg-text-dampad)}
+.fl-varna{margin:-.3rem 0 .9rem;font-size:.85rem;color:var(--sg-text)}
+:is(.cbtn,.sg-niva,.gbtn,.sg-falt,.fl-arskurs button,.fl-sok input,.fl-knappar button,.fl-flikar button,.fl-val button,.fl-bladhuvud button,summary):focus-visible{outline:3px solid var(--sg-t-gron);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+
 @media (max-width:480px){
   .fl-topp{align-items:flex-start;padding:1rem}.fl-topp-bild svg{width:52px;height:52px}.fl-topp h2{font-size:1.45rem}
   .fl-par{grid-template-columns:1fr;gap:.3rem}
@@ -156,7 +170,8 @@
 
 @media print{
   @page{size:A4;margin:14mm}
-  .fl-skarm,.norvay-bar,body:has(.fl) .sg-skarmhuvud{display:none!important}
+  .fl-skarm,.norvay-bar,.sg-skarmhuvud{display:none!important}
+  .sg-gomd{display:block}
   #root>div:has(.fl){min-height:0!important;padding:0!important}
   #root>div:has(.fl)>div{max-width:none!important}
   #root .fi{animation:none}

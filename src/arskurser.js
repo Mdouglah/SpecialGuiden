@@ -3,7 +3,8 @@
 // och vilket centralt innehåll de hör till där. En lektion visas bara i en årskurs om båda finns.
 // KURS: sammanfattning med egna ord av Lgra22 (SKOLFS 2011:28), kontrollerad mot Skolverkets kursplaner 2027-01-01. Inte citat.
 // GOR: nyckeln är lektionens id. "|" skiljer punkterna åt.
-export const STADIER = [{ id: "L", namn: "Årskurs 1–3" }, { id: "M", namn: "Årskurs 4–6" }, { id: "H", namn: "Årskurs 7–9" }];
+import { STADIER } from "./stadier.js";
+export { STADIER };
 
 const SV = { lasa: "Läsa och skriva", tala: "Tala, lyssna och samtala", text: "Texter", sprak: "Språkbruk", sok: "Informationssökning och källkritik" };
 const MA = { tal: "Taluppfattning och tals användning", alg: "Algebra", geo: "Geometri", stat: "Statistik", statM: "Sannolikhet och statistik", pro: "Problemlösning" };

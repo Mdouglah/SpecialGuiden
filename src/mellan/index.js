@@ -2,7 +2,6 @@
 import omraden from "./omraden.js";
 import sprakMatte from "./sprak-matte.js";
 import noSoPraktiska from "./no-so-praktiska.js";
-import { bladMellan } from "./blad.js";
 export const MELLAN = { ...omraden, ...sprakMatte, ...noSoPraktiska };
 
 // Råd som bara gäller högstadiet tas bort. NYTT lägger till det som behövs för den här versionen, BYT ersätter hela listan.
@@ -58,7 +57,6 @@ const sakerhet = (l, e) => {
   return !SMATT.test(e.material.join(" ")) || t.some(x => /mun|halsen|svälj|ätas/i.test(x)) ? t : [...t, "Stoppar någon saker i munnen: välj stora saker och sitt alldeles intill."];
 };
 export const rubrikMellan = (l) => EGET[l.id]?.rubrik || l.rubrik;
-export const elevbladMellan = (l) => bladMellan(l.id, MELLAN[l.id].karna);
 export function lektionMellan(l, tips) {
   const e = MELLAN[l.id], eget = EGET[l.id] || {}, egna = (x, reserv) => passande(x).length ? passande(x) : reserv;
   return {

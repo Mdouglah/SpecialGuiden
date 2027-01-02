@@ -2,9 +2,8 @@
 import omraden from "./omraden.js";
 import sprakMatte from "./sprak-matte.js";
 import noSoPraktiska from "./no-so-praktiska.js";
-import { bladLag } from "./blad.js";
-import { MELLAN, rubrikMellan, elevbladMellan, lektionMellan } from "../mellan/index.js";
-const LAG = { ...omraden, ...sprakMatte, ...noSoPraktiska };
+import { MELLAN, rubrikMellan, lektionMellan } from "../mellan/index.js";
+export const LAG = { ...omraden, ...sprakMatte, ...noSoPraktiska };
 
 // Råd som bara gäller äldre elever tas bort. SAKERT lägger till eller ersätter det som behövs för de yngsta.
 const ALDRE = /tonår|små barn|lösenord|låttext|plattång|underskrift|mobilkalender|nakenbild|tågvagn|partipolit|personnummer|begå brott|utsatt för brott|telefonnummer till en trygg|Åka ensam|får gå själv|När eleven får|barnsligt|Hota med polisen|Ropa aldrig i burk|Blås bara i eget|Tung last|Ta fram ett sätt|plåten|magneter|ättik|Massage/i;
@@ -50,7 +49,6 @@ const RUBRIK = {
 export const rubrik = (l, stadium) => !harEgen(l.id, stadium) ? l.rubrik : stadium === "M" ? rubrikMellan(l) : RUBRIK[l.id] || l.rubrik;
 export const harEgen = (id, stadium) => Boolean({ L: LAG, M: MELLAN }[stadium]?.[id]);
 export const minuter = (l, stadium) => harEgen(l.id, stadium) ? (stadium === "M" ? MELLAN : LAG)[l.id].minuter : l.minuter;
-export const egnaBlad = (l, stadium) => stadium === "M" ? elevbladMellan(l) : bladLag(l.id, LAG[l.id].karna);
 const SMATT = /kloss|pärl|ärtpås|knapp|frön|lera|leksak|sten|kula|piprens|glitter|gummi|ris på/i; // material som kan hamna i munnen
 const sakerhet = (l) => { const t = SAKERT[l.id] || passande(l.sakerhet); return !SMATT.test(LAG[l.id].material.join(" ")) || t.some(x => /mun|halsen|ätas|pärl/i.test(x)) ? t : [...t, MUN]; };
 export function egenLektion(l, tips, stadium) {

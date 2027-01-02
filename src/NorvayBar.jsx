@@ -30,11 +30,11 @@ function TemaKnapp() {
 
 export default function NorvayBar() {
   return (
-    <div className="norvay-bar">
+    <header className="norvay-bar">
       <a className="norvay-bar-back" href="https://norvayapp.se/#verktyg">← Alla verktyg</a>
       <span className="norvay-bar-right">
         <a className="norvay-bar-brand" href="https://norvayapp.se/" aria-label="Norvay startsida">
-          <span className="norvay-bar-mark">N</span>
+          <span className="norvay-bar-mark" aria-hidden="true">N</span>
           <span>NORVAY</span>
         </a>
         <a className="norvay-bar-stod" href="https://norvayapp.se/#stod" target="_blank" rel="noopener" aria-label="Stöd Norvay (öppnas i ny flik)">
@@ -43,7 +43,7 @@ export default function NorvayBar() {
         </a>
         <TemaKnapp />
       </span>
-    </div>
+    </header>
   )
 }
 

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { BEHOV } from "./behov.js";
 import Bild from "./Bilder.jsx";
-import "./FardigLektion.css";
+import { BehovVal } from "./BehovVal.jsx";
+import { kopieraText } from "./kopiera.js";
 import Elevblad, { SYMBOL } from "./Elevblad.jsx";
 import { ELEVBLAD } from "./elevblad.js";
 import { ELEVBLAD_SVENSKA } from "./elevblad-svenska.js";
@@ -12,27 +13,13 @@ import { ELEVBLAD_ENGELSKA_TEKNIK } from "./elevblad-engelska-teknik.js";
 import { ELEVBLAD_PRAKTISKA } from "./elevblad-praktiska.js";
 import { ELEVBLAD_OMRADEN } from "./elevblad-omraden.js";
 import { Bokmarke } from "./Startsida.jsx";
-import { harEgen, egenLektion, egnaBlad } from "./lag/index.js";
+import { harEgen, egenLektion } from "./lag/index.js";
+import { egnaBlad } from "./egnablad.js";
 import { ELEVBLAD_YNGRE } from "./elevblad-yngre.js";
 import "./Elevblad.css";
 
 const DAGAR = [["man", "måndag", "#3c8a4e"], ["tis", "tisdag", "#2f6fb0"], ["ons", "onsdag", "#ffffff"], ["tor", "torsdag", "#8a5a36"], ["fre", "fredag", "#f6d33c"], ["lor", "lördag", "#f2a7c3"], ["son", "söndag", "#c8372d"]];
 const BEDOMNING = ["Visar det", "På väg", "Inte än"];
-
-// ─── VÄLJ BEHOV ───────────────────────────────────────────────────────────────
-export function BehovVal({ valda, onByt }) {
-  return (
-    <div className="fl-val">
-      {BEHOV.map(b => (
-        <button key={b.id} type="button" aria-pressed={valda.includes(b.id)} onClick={() => onByt(b.id)}>
-          <span className="fl-val-ikon" aria-hidden="true">{b.ikon}</span>
-          <span><strong>{b.label}</strong><small>{b.forklaring}</small></span>
-          <span className="fl-val-bock" aria-hidden="true">{valda.includes(b.id) ? "✓" : ""}</span>
-        </button>
-      ))}
-    </div>
-  );
-}
 
 // ─── UTSKRIFTSBLAD ────────────────────────────────────────────────────────────
 function Blad({ b }) {
@@ -99,14 +86,15 @@ function somText(l, amne, nivaer, behov, elev, spar, namn, anpassning) {
 }
 
 // ─── FÄRDIG LEKTION ───────────────────────────────────────────────────────────
-export default function FardigLektion({ l: grund, amne, lgra, nivaer, alla, beskrivning, farger, ikoner, valdaBehov, onBehov, resurser, arAmne, arskurs, onArskurs, anpassning: tips, arskurser, sparad, onSpara }) {
+export default function FardigLektion({ l: grund, amne, lgra, nivaer, alla, beskrivning, farger, ikoner, valdaBehov, onBehov, resurser, arAmne, arskurs, onArskurs, anpassning: tips, arskurser, sparad, onSpara, kanSpara }) {
   const egen = harEgen(grund.id, arskurs); // lektionen finns i en egen version för årskurs 1–3 eller 4–6
   const l = egen ? egenLektion(grund, tips.gor, arskurs) : grund;
   const anpassning = egen ? null : tips;
   const [niva, setNiva] = useState(nivaer[0]);
   const [visatBlad, setVisatBlad] = useState(null);
-  const [kopierad, setKopierad] = useState(false);
-  const ref = useRef(null);
+  const [kopierad, setKopierad] = useState("nej");
+  const ref = useRef(null), rubrikRef = useRef(null);
+  useEffect(() => { rubrikRef.current?.focus({ preventScroll: true }); }, []);
   const behov = BEHOV.filter(b => valdaBehov.includes(b.id));
 
   const namn = arskurser.find(s => s.id === arskurs).namn;
@@ -133,7 +121,7 @@ export default function FardigLektion({ l: grund, amne, lgra, nivaer, alla, besk
     return () => { window.removeEventListener("beforeprint", fore); window.removeEventListener("afterprint", efter); document.documentElement.removeAttribute("data-utskrift"); };
   }, []);
 
-  function kopiera() { navigator.clipboard.writeText(somText(l, amne, nivaer, behov, elev, spar, namn, anpassning)).then(() => { setKopierad(true); setTimeout(() => setKopierad(false), 2500); }); }
+  function kopiera() { kopieraText(somText(l, amne, nivaer, behov, elev, spar, namn, anpassning)).then(ok => { setKopierad(ok ? "ja" : "fel"); setTimeout(() => setKopierad("nej"), ok ? 2500 : 6000); }); }
   const farg = (n) => `color-mix(in srgb, ${farger[alla.indexOf(n)]} var(--sg-niva-andel), #ece7da)`;
   const mejl = `mailto:kontakt@norvayapp.se?subject=${encodeURIComponent(`Synpunkter: ${l.rubrik} (v${version})`)}&body=${encodeURIComponent("Vad fungerade?\n\nVad behöver ändras?\n\n(Skriv inte elevers namn.)")}`;
 
@@ -144,7 +132,7 @@ export default function FardigLektion({ l: grund, amne, lgra, nivaer, alla, besk
           <span className="fl-topp-bild"><Bild id={l.bild} storlek={72} /></span>
           <div>
             <p>{amne} · {namn} · {l.minuter} min · Lgra22</p>
-            <h2>{l.rubrik}</h2>
+            <h2 ref={rubrikRef} tabIndex={-1}>{l.rubrik}</h2>
             <p className="fl-mal">{l.mal}</p>
           </div>
         </header>
@@ -153,9 +141,10 @@ export default function FardigLektion({ l: grund, amne, lgra, nivaer, alla, besk
         <div className="fl-knappar fl-skarm">
           <button onClick={() => skrivUt("lektion")}>🖨️ Skriv ut lektionen</button>
           <button onClick={() => { const el = document.getElementById("fl-material"); el.scrollIntoView({ block: "start" }); }}>🖼️ Bildkort och blad</button>
-          <button onClick={kopiera}>{kopierad ? "✅ Kopierat!" : "📋 Kopiera"}</button>
+          <button onClick={kopiera}>{{ ja: "✅ Kopierat!", fel: "⚠️ Det gick inte att kopiera", nej: "📋 Kopiera" }[kopierad]}</button>
           <button className="fl-sparknapp" aria-pressed={sparad} onClick={onSpara}><Bokmarke /> {sparad ? "Sparad" : "Spara"}</button>
         </div>
+        {sparad && !kanSpara && <p className="fl-skarm fl-varna" role="status">Din webbläsare låter inte sidan spara. Lektionen försvinner ur listan när du stänger sidan.</p>}
 
         {arskurser.length > 1 && <div className="fl-arskurs fl-arskurs-liten fl-skarm"><span id="fl-byt">Årskurs</span>
           <div role="group" aria-labelledby="fl-byt">{arskurser.map(s => <button key={s.id} type="button" aria-pressed={arskurs === s.id} onClick={() => onArskurs(s.id)}>{s.namn.replace("Årskurs ", "")}</button>)}</div></div>}

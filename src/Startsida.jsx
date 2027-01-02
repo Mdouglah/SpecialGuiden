@@ -1,5 +1,7 @@
+import { useEffect, useRef, useState } from "react";
 import Bild from "./Bilder.jsx";
-import { sok, andraArskurser, uppgift, sparId, delaId } from "./sok.js";
+import { uppgift } from "./oversikt.js";
+import { sparId, delaId } from "./sparade.js";
 
 // Specialguidens symbol: samma tre former som på elevbladen
 export const Symbol3 = ({ storlek = 52 }) => (
@@ -34,7 +36,10 @@ export function Sokruta({ text, onText }) {
 }
 
 export function Traffar({ text, arskurs, arskursNamn, onArskurs, ...rad }) {
-  const traffar = sok(text, arskurs), andra = !traffar.length ? andraArskurser(text, arskurs) : [];
+  const [motor, setMotor] = useState(null); // sökningen laddas när någon börjar söka
+  useEffect(() => { let kvar = true; import("./sok.js").then(m => { if (kvar) setMotor(m); }, () => { if (kvar) setMotor({ fel: true }); }); return () => { kvar = false; }; }, []);
+  if (arskurs && !motor?.sok) return <section className="fl-start" aria-label="Sökresultat"><p role="status">{motor?.fel ? "Sökningen kunde inte laddas. Kontrollera nätet och ladda om sidan." : "Söker …"}</p></section>;
+  const svar = motor?.sok?.(text, arskurs) || { traffar: [], andra: [] }, traffar = svar.traffar, andra = traffar.length ? [] : svar.andra;
   return (
     <section className="fl-start" aria-label="Sökresultat">
       <p role="status">{!arskurs ? "Välj årskurs här ovanför, så söker du bland lektionerna som passar." : traffar.length ? `${traffar.length} ${traffar.length === 1 ? "lektion" : "lektioner"} i ${arskursNamn.toLowerCase()}` : `Ingen lektion i ${arskursNamn.toLowerCase()} passar sökningen. Prova ett kortare eller annat ord.`}</p>
@@ -45,12 +50,19 @@ export function Traffar({ text, arskurs, arskursNamn, onArskurs, ...rad }) {
 }
 
 export function MinaSparade({ borttagen, onAngra, kanSpara, ...rad }) {
+  // När en rad tas bort försvinner knappen man tryckte på. Flytta då till Ångra, och till rubriken efter Ångra.
+  const angra = useRef(null), rubrik = useRef(null), iListan = useRef(false);
+  useEffect(() => {
+    if (iListan.current) (borttagen ? angra : rubrik).current?.focus({ preventScroll: true });
+    iListan.current = false;
+  }, [borttagen]);
+  const spara = (id) => { iListan.current = true; rad.onSpara(id); };
   if (!rad.sparade.length && !borttagen) return null;
   return (
     <section className="fl-start" aria-labelledby="fl-sparade-rubrik">
-      <h2 id="fl-sparade-rubrik">Mina sparade</h2>
-      {rad.sparade.map(id => { const [n, s] = delaId(id); return <LektionsRad key={id} nyckel={n} stadium={s} visaArskurs {...rad} />; })}
-      <p role="status">{borttagen && <>{uppgift(...delaId(borttagen)).rubrik} är borttagen. <button type="button" className="fl-angra" onClick={onAngra}>Ångra</button></>}</p>
+      <h2 id="fl-sparade-rubrik" ref={rubrik} tabIndex={-1}>Mina sparade</h2>
+      {rad.sparade.map(id => { const [n, s] = delaId(id); return <LektionsRad key={id} nyckel={n} stadium={s} visaArskurs {...rad} onSpara={spara} />; })}
+      <p role="status">{borttagen && <>{uppgift(...delaId(borttagen)).rubrik} är borttagen. <button type="button" className="fl-angra" ref={angra} onClick={() => { iListan.current = true; onAngra(); }}>Ångra</button></>}</p>
       <p className="fl-sparinfo">{kanSpara ? "Listan sparas bara i den här webbläsaren. Den följer inte med till en annan dator, och den försvinner om du rensar webbläsaren." : "Din webbläsare låter inte sidan spara. Listan försvinner när du stänger sidan."}</p>
     </section>
   );
