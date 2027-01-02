@@ -261,7 +261,7 @@ export const ELEVBLAD_OMRADEN = {
     [Tb("Klappa och stampa", "1|2|3|4", "@klappa/@klappa/@klappa/@paus|@stampa/@paus/@klappa/@paus"), D("Jag var med", "sjunga=sjöng,klappa=klappade,knapp=tryckte på knappen")],
     [K("Vår rytm. Du väljer ordning", "1|2|3|4", "paus=paus,stampa=stampa,sjunga=sjunga,klappa=klappa"), V("Så ska gruppen sjunga. Ringa in", "starkt=starkt,svagt=svagt,snabbt=snabbt,sakta=långsamt"), D("Jag gjorde", "valj=valde låt,musik=startade,stopp=stoppade")],
     "Starkt: ropa. Svagt: viska.", "Rad 1: klapp, klapp, klapp, tyst. Rad 2: stamp, tyst, klapp, tyst.", EGET,
-    "Välj låtar som passar tonåringar.|Stanna före ordet som återkommer och vänta. Där kommer elevens tur.|Ingen behöver sjunga ensam."),
+    "Välj låtar som gruppen gillar och som passar åldern.|Stanna före ordet som återkommer och vänta. Där kommer elevens tur.|Ingen behöver sjunga ensam."),
   "danslek": w("Jag kan berätta med kroppen.",
     V("Vad vill du vara?", "groda=groda,robot=robot"), K("Hoppar eller flyger?", "Hoppar|Flyger", "fagel=fågel,groda=groda"),
     [D("Jag var", "groda=groda,fagel=fågel,robot=robot"), R("Vem simmar?::hast=häst,fisk=fisk,hona=höna|Vem hoppar?::groda=groda,bil=bil,hus=hus")],

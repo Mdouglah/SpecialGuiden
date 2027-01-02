@@ -8,6 +8,24 @@ const Form = ({ f }) => <svg className="eb-form" viewBox="0 0 24 24" role="img" 
 // "@id" i en tabellcell är en bild och "#c" är en form
 const cell = (t = "") => t[0] === "@" ? <span className={`eb-cell eb-cell-${t[2] === ":" ? t[1] : "b"}`}><Bild id={t.slice(1)} /></span> : t[0] === "#" ? <Form f={t[1]} /> : t;
 
+// ─── STEGEN ÖVERST PÅ BLADET ──────────────────────────────────────────────────
+// Allmänna steg räknas fram ur uppgifterna, så att de alltid stämmer. Steg som är skrivna för just ett blad behålls,
+// men "Klistra" tas bort om inget ska klistras, och "Ringa in" eller "Kryssa" läggs till om det saknas.
+const STEG = {
+  klistra: ["lim", "Klistra"], ringa: ["penna", "Ringa in"], valj: ["penna", "Ringa in"], prickar: ["penna", "Ringa in"], kryss: ["ja", "Kryssa"], racker: ["ja", "Kryssa"], gora: ["ja", "Kryssa det du har gjort"],
+  tabell: ["penna", "Fyll i"], skriv: ["penna", "Skriv"], fyll: ["penna", "Skriv"], rita: ["rita", "Rita"], monster: ["rita", "Rita"], streck: ["linjal", "Mät"], text: ["bok", "Läs eller lyssna"], info: ["bok", "Läs eller lyssna"],
+};
+const ALLMANNA = ["Klistra|Gör", "Klistra eller ringa in|Gör", "Välj|Gör|Visa", "Välj|Gör|Visa eller berätta", "Läs eller lyssna|Gör uppgiften|Berätta"];
+export function stegFor(blad, s) {
+  const typer = [...new Set(blad.delar.map(d => d.typ))], ord = blad.gor.map(g => g[1]);
+  if (s === "T") return [["titta", "Titta"], ["hand", "Visa vad du väljer"], ...typer.filter(t => t !== "valj" && t !== "ringa").map(t => STEG[t])].slice(0, 4);
+  const behovs = typer.map(t => STEG[t]).filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i);
+  if (ALLMANNA.includes(ord.filter(o => o !== "Titta").join("|"))) return behovs[0][0] === "bok" ? behovs.slice(0, 4) : [["titta", "Titta"], ...behovs].slice(0, 4);
+  const kvar = blad.gor.filter(([, o]) => !(o.startsWith("Klistra") && !typer.includes("klistra"))), text = kvar.map(g => g[1]).join(" ").toLowerCase();
+  const saknas = behovs.filter(([, o]) => (o === "Ringa in" && !/ringa/.test(text)) || (o === "Klistra" && !/klistra|lim|lägg/.test(text)) || (o === "Kryssa" && !/kryss|räcker/.test(text)));
+  return [...kvar.slice(0, 4 - saknas.length), ...saknas];
+}
+
 function Del({ d }) {
   const rubrik = d.fraga && <h4 className="eb-fraga">{d.fraga}</h4>;
   if (d.typ === "valj") return <>{rubrik}<div className={`eb-valj${d.bilder.length > 2 ? " eb-fler" : ""}`} style={{ gridTemplateColumns: `repeat(${d.bilder.length},minmax(0,1fr))` }}>{d.bilder.map(([id, ord]) => <figure key={id + ord}><Bild id={id} />{ord && <figcaption>{ord}</figcaption>}</figure>)}</div></>;
@@ -36,7 +54,7 @@ export default function Elevblad({ rubrik, mal, blad, s }) {
   return (
     <div className={`eb eb-${s}${blad.larare ? " eb-omr" : blad.tat ? " eb-tat" : ""}`}>
       <header><div><h3>{rubrik}</h3><p>{mal}</p></div><svg viewBox="0 0 24 24" aria-label={SYMBOL[s][0]} role="img" fill="none" stroke="#16332c" strokeWidth="2.5" strokeLinejoin="round">{FORM[s]}</svg></header>
-      <ol className="eb-gor">{blad.gor.map(([id, t], i) => <li key={t}><b>{i + 1}</b><Bild id={id} /><span>{t}</span></li>)}</ol>
+      <ol className="eb-gor">{stegFor(blad, s).map(([id, t], i) => <li key={t}><b>{i + 1}</b><Bild id={id} /><span>{t}</span></li>)}</ol>
       {blad.delar.map((d, i) => <section key={i}><Del d={d} /></section>)}
       <footer>{s === "T"
         ? [["mer", "mer"], ["klar", "klar"]].map(([id, ord]) => <span key={id}><Bild id={id} />{ord}</span>)

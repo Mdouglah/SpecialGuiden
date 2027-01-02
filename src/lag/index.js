@@ -31,6 +31,8 @@ const SAKERT = {
   "lyssna": ["Inga höga eller plötsliga ljud. Förvarna alltid.", "Musik kan väcka starka minnen. Fråga hemmet om något ska undvikas.", "Den som vill får gå undan."],
   "har": ["Fråga innan du rör håret. För många är det privat, och det kan ha med religion att göra.", "Varje barn har sin egen borste. Dela aldrig.", "Inga kommentarer om hur någon ”borde” se ut."],
 };
+// Bildkort ur grundlektionen som inte används i 1–3.
+const EJKORT = { "fy-ljud": ["burktelefon"], "id-vatten": ["is"] };
 const MUN = "Stoppar någon saker i munnen: välj stora saker och sitt alldeles intill.";
 const OMDA = [
   ["Barnet vill inte vara med", "Att titta på räknas. Lägg en sak nära barnet och fortsätt leken. Fråga igen om en stund."],
@@ -55,7 +57,7 @@ export function egenLektion(l, tips, stadium) {
   if (stadium === "M") return lektionMellan(l, tips);
   const e = LAG[l.id];
   return {
-    ...l, ...e, rubrik: RUBRIK[l.id] || l.rubrik, version: "1.0", upplagg: tips.join(" "), omda: OMDA,
+    ...l, ...e, kort: l.kort.filter(k => !(EJKORT[l.id] || []).includes(k[1])), rubrik: RUBRIK[l.id] || l.rubrik, version: "1.0", upplagg: tips.join(" "), omda: OMDA,
     sakerhet: sakerhet(l),
     akk: { ord: l.akk.ord, tips: passande(l.akk.tips) }, assistent: { gor: passande(l.assistent.gor), undvik: passande(l.assistent.undvik).length ? passande(l.assistent.undvik) : ["Göra saken åt barnet.", "Fråga samma sak om och om igen."] },
     behov: Object.fromEntries(Object.entries(l.behov).map(([k, v]) => [k, passande(v).length ? passande(v) : v])),

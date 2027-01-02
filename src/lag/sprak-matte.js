@@ -2,7 +2,7 @@
 import { y } from "./mall.js";
 export default {
   // ── Svenska
-  "sv-lasa-ord": y("läsa små ord med våra första ljud.", "Jag säger ljuden och drar ihop dem till ett ord.", "Bokstäverna s, o, l och m i plast eller på kort|Saker: sol, mos, ros på bild|En spegel",
+  "sv-lasa-ord": y("läsa små ord med våra första ljud.", "Jag säger ljuden och drar ihop dem till ett ord.", "Bokstäverna s, o, l, t och k i plast eller på kort|Bilder: sol, ost, ko|En spegel",
     "1::Start::Väs som en orm: sss. Titta i spegeln.::spegel=Ljudet|2::Jag visar::Dra ihop: s … o … l. Sol!::titta=Titta|8::Läs::Bygg och läs två eller tre små ord.::bok=Läs|1::Avslut::Hitta bilden till ordet.::sol=Hitta bilden",
     "Barnet lyssnar och leker med ljud.;;Gör ljudet nära, med tydlig mun.|Vänta.|Härma barnets ljud.;;”Mmm … (vänta) … mmm!”",
     "Barnet säger ljudet och hittar bokstaven.;;Barnet väljer mellan två bokstäver.|Barnet säger eller trycker ljudet.|Du drar ihop ordet och barnet hittar bilden.;;”Vilken bokstav säger sss?”",

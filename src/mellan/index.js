@@ -35,7 +35,7 @@ const NYTT = {
   "re-tro": "Vid studiebesök: fråga hemmet i förväg och ha något annat att göra för den som inte ska med.",
   "te-uppfinna": "Börja med papper, kartong och tejp. Då behövs få verktyg.",
 };
-const EGET = { "so-forr": { rubrik: "Livet på en bondgård förr" }, // delar av grundlektionen som inte stämmer med den egna texten
+const EGET = { "ke-blandningar": { rubrik: "Blanda och lösa upp" }, "so-forr": { rubrik: "Livet på en bondgård förr" }, // delar av grundlektionen som inte stämmer med den egna texten
   "hi-handelser": {
     rubrik: "Varför sjönk Vasa?", bild: "skepp", upplagg: "Berätta kort om skeppet som sjönk i Stockholm år 1628. Bygg sedan båtar, lasta dem högt och lågt och se vad som händer. Spela till sist upp berättelsen.",
     kort: [["skepp", "skepp"], ["vind", "vind"], ["vatten", "vatten"], ["sjunker", "sjunker"], ["flyter", "flyter"], ["sten", "tungt"], ["ett", "först"], ["tva", "sedan"], ["klar", "klar"]],
